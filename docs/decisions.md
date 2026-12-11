@@ -26,3 +26,4 @@
 | D18 | 실물 시험·논문 플랫폼 | 기존 로봇(ARTI-H1) / 새 로봇이 나올 때까지 실물 시험 안 함 | test-stages.md R 단계, 논문 계획(humanoid-journals), 안전 장치 범위 | 지금 | 결정 (2026-12-11): ARTI-H1. 시뮬레이션은 여러 로봇, 실물은 ARTI-H1 ([robots/arti-h1.md](robots/arti-h1.md)) |
 | D19 | ARTI-H1의 독립 안전 계층 | 안전 MCU 보드를 붙임 / 하네스 + 물리 비상 정지 + 워치독으로 대체 | B2 시험, R 단계 시작 조건, safety-concept.md | R1 전 | 미정 |
 | D20 | 5단계 자체 클라이언트에서도 MCP를 쓸지 | MCP 클라이언트로 만듦 / Claude API 도구 호출을 직접 씀 | humanoid-llm-gateway의 도구 제공 방식 | 5단계 시작 | 미정. 어느 쪽이든 LLM 게이트웨이의 역할(도구 제공, 명령 검사)은 같다 |
+| D21 | 안전 기준 | ISO 25785-1만 / ISO 25785-1 + ISO 13482 보완 / ISO 13482만 | safety-concept.md, criteria.md | 지금 | 결정 (2026-12-11): ISO 25785-1(초안)을 주 기준으로, 비산업 환경은 ISO 13482로 보완 |
