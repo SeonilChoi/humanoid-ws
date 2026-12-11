@@ -30,7 +30,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
 | 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |
 | 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
-| 하드웨어 (센서, 모터, 배선) | [hardware.md](docs/hardware.md) |
+| 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서, 로봇을 정하면 만든다) |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
 
 ### 3. 결정과 검토 기록
@@ -49,7 +49,7 @@ flowchart TD
     CL --> TS[test-stages.md<br/>시험 단계]
     ARCH --> SC[safety-concept.md<br/>위험 분석]
     ARCH --> IF[interfaces.md<br/>인터페이스]
-    ARCH --> HW[hardware.md<br/>하드웨어]
+    ARCH --> HW[hardware.md<br/>하드웨어 요구사항]
     ARCH --> OP[operations.md<br/>운영 절차]
     SC --> PCB[pcb-safety-mcu-prompt.md<br/>안전 MCU 보드]
     TS --> CR
@@ -59,6 +59,6 @@ flowchart TD
 ## 문서 작성 규칙
 
 - 아키텍처 문서는 목표와 원칙을 적는다. 값은 실험으로 정하고 설정 파일이나 `criteria.md`에 둔다.
-- 하드웨어의 모델, 수량, 연결은 `hardware.md`에만 적는다.
+- 공통 문서에는 로봇 이름, 모터·센서 모델 이름을 쓰지 않는다. 그런 내용은 로봇을 정한 뒤 `docs/robots/`의 로봇별 문서에 적는다.
 - 정하지 않은 것은 `decisions.md`에 올리고, 결정하면 관련 문서를 함께 고친다.
 - 문서는 검토가 끝날 때까지 한국어로 쓴다.
