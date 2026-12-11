@@ -8,7 +8,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 학습된 정책(ONNX)을 실행 |
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
 | `humanoid-interfaces` | 구성 요소들이 함께 쓰는 메시지 정의 (조이스틱 형식 명령, 이벤트, 상태, 버전) |
-| `humanoid-journals` | 논문 원고 (IEEE LaTeX 양식). 계획은 [docs/journal.md](docs/journal.md) |
+| `humanoid-journals` | 논문 원고와 계획 (비공개, IEEE LaTeX 양식) |
 
 ## 문서 읽는 순서
 
@@ -34,7 +34,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
 | 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서. 지금: [arti-h1.md](docs/robots/arti-h1.md)) |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
-| 논문 | [journal.md](docs/journal.md) (계층별 논문 세 편 계획), [robots/arti-h1.md](docs/robots/arti-h1.md) (실물 플랫폼) |
+| 논문 | `humanoid-journals` 저장소 (비공개), [robots/arti-h1.md](docs/robots/arti-h1.md) (실물 플랫폼) |
 
 ### 3. 결정과 검토 기록
 
@@ -58,7 +58,7 @@ flowchart TD
     TS --> CR
     DEC[decisions.md<br/>결정 대기 목록] -.-> ARCH
     HW --> RB[robots/arti-h1.md<br/>로봇별 문서]
-    TS --> JN[journal.md<br/>논문 계획]
+    TS --> JN[humanoid-journals<br/>논문 원고와 계획, 비공개]
     RB --> JN
 ```
 
