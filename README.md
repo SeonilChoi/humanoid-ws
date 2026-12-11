@@ -4,9 +4,10 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 
 | 저장소 | 역할 |
 |---|---|
-| `humanoid-mcp` | Claude에게 로봇 도구를 제공하는 MCP 서버 |
+| `humanoid-llm-gateway` | LLM 게이트웨이. Claude에게 로봇 도구를 제공하고(MCP 서버), 받은 명령을 검사해 로봇 쪽으로 넘김 |
 | `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 학습된 정책(ONNX)을 실행 |
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
+| `humanoid-interfaces` | 구성 요소들이 함께 쓰는 메시지 정의 (조이스틱 형식 명령, 이벤트, 상태, 버전) |
 
 ## 문서 읽는 순서
 
@@ -25,7 +26,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 
 | 작업 | 읽을 문서 |
 |---|---|
-| humanoid-mcp, Claude 도구 | [system-architecture.md](docs/system-architecture.md) 4~5장, [interfaces.md](docs/interfaces.md) I1·I2 |
+| humanoid-llm-gateway, Claude 도구 | [system-architecture.md](docs/system-architecture.md) 4~5장, [interfaces.md](docs/interfaces.md) I1·I2 |
 | 행동 관리자, 상태 머신 | [system-architecture.md](docs/system-architecture.md) 6~10장, [interfaces.md](docs/interfaces.md) I2·I3·I5 |
 | 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
 | 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |

@@ -23,7 +23,7 @@
 | 정책 | 보행(WALK)과 서기(STAND) ONNX 정책 | `config/robot/ARTI-H1/robot_olaf.yaml` (`model_file`, `olaf.stand_model_file`) |
 | 명령 제한값 | 보행·서기 명령 범위 | `config/robot/ARTI-H1/robot_olaf.yaml` (`olaf.walk_command_range`, `olaf.stand_command_range`) |
 
-- 시험 코드와 humanoid-mcp는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](../criteria.md) 일반 규칙).
+- 시험 코드와 humanoid-llm-gateway는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](../criteria.md) 일반 규칙).
 - 정책 학습 환경은 humanoid-sim에 있다.
 
 ## 공통 설계와 다른 점
@@ -41,5 +41,5 @@
 - [ ] 하네스나 갠트리
 - [ ] 물리 비상 정지 (누르면 모터 전원이 끊긴다)
 - [ ] 조이스틱 우선 (조이스틱 입력이 MCP 명령보다 우선한다)
-- [ ] MCP 워치독 (humanoid-mcp가 멈추면 0 명령)
+- [ ] MCP 워치독 (humanoid-llm-gateway가 멈추면 0 명령)
 - [ ] 시험 담당 두 명 (조작자와 비상 정지 담당)

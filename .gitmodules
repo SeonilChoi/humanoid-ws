@@ -2,9 +2,12 @@
 	path = humanoid-controller
 	url = https://github.com/SeonilChoi/humanoid-controller.git
 	branch = arti-h1-olaf
-[submodule "humanoid-mcp"]
-	path = humanoid-mcp
-	url = https://github.com/SeonilChoi/humanoid-mcp.git
+[submodule "humanoid-llm-gateway"]
+	path = humanoid-llm-gateway
+	url = https://github.com/SeonilChoi/humanoid-llm-gateway.git
 [submodule "humanoid-sim"]
 	path = humanoid-sim
 	url = https://github.com/SeonilChoi/humanoid-sim.git
+[submodule "humanoid-interfaces"]
+	path = humanoid-interfaces
+	url = https://github.com/SeonilChoi/humanoid-interfaces.git
