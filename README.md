@@ -1,1 +1,64 @@
 # humanoid-ws
+
+Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동, 서기, 감정 표현)을 보내는 작업 공간이다.
+
+| 저장소 | 역할 |
+|---|---|
+| `humanoid-mcp` | Claude에게 로봇 도구를 제공하는 MCP 서버 |
+| `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 학습된 정책(ONNX)을 실행 |
+| `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
+
+## 문서 읽는 순서
+
+모든 문서는 `docs/`에 있다.
+
+### 1. 처음 보는 사람 (전체 그림)
+
+| 순서 | 문서 | 내용 |
+|---|---|---|
+| 1 | [claude.md](docs/claude.md) | 프로젝트 구성, 대상 플랫폼, 단계(1~6), 안전·이름·Git 규칙 |
+| 2 | [system-architecture.md](docs/system-architecture.md) 0~2장 | 목표와 범위, 핵심 원칙, 운영 모드, 계층 구성, 배치 구조 |
+| 3 | [test-stages.md](docs/test-stages.md) | 어느 환경에서 어떤 순서로 시험하는지 |
+| 4 | [criteria.md](docs/criteria.md) | 단계별 완료 기준 |
+
+### 2. 역할별로 더 볼 문서
+
+| 작업 | 읽을 문서 |
+|---|---|
+| humanoid-mcp, Claude 도구 | [system-architecture.md](docs/system-architecture.md) 4~5장, [interfaces.md](docs/interfaces.md) I1·I2 |
+| 행동 관리자, 상태 머신 | [system-architecture.md](docs/system-architecture.md) 6~10장, [interfaces.md](docs/interfaces.md) I2·I3·I5 |
+| 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
+| 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |
+| 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
+| 하드웨어 (센서, 모터, 배선) | [hardware.md](docs/hardware.md) |
+| 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
+
+### 3. 결정과 검토 기록
+
+| 문서 | 내용 |
+|---|---|
+| [decisions.md](docs/decisions.md) | 아직 정하지 않은 설계 결정 목록. 결정이 필요할 때 먼저 본다 |
+| [architecture-review.md](docs/architecture-review.md) | 문서 전체에 대한 전문가 기준 평가 (2026-12-11) |
+
+## 문서 관계
+
+```mermaid
+flowchart TD
+    CL[claude.md<br/>프로젝트 규칙과 단계] --> ARCH[system-architecture.md<br/>아키텍처]
+    CL --> CR[criteria.md<br/>단계별 기준]
+    CL --> TS[test-stages.md<br/>시험 단계]
+    ARCH --> SC[safety-concept.md<br/>위험 분석]
+    ARCH --> IF[interfaces.md<br/>인터페이스]
+    ARCH --> HW[hardware.md<br/>하드웨어]
+    ARCH --> OP[operations.md<br/>운영 절차]
+    SC --> PCB[pcb-safety-mcu-prompt.md<br/>안전 MCU 보드]
+    TS --> CR
+    DEC[decisions.md<br/>결정 대기 목록] -.-> ARCH
+```
+
+## 문서 작성 규칙
+
+- 아키텍처 문서는 목표와 원칙을 적는다. 값은 실험으로 정하고 설정 파일이나 `criteria.md`에 둔다.
+- 하드웨어의 모델, 수량, 연결은 `hardware.md`에만 적는다.
+- 정하지 않은 것은 `decisions.md`에 올리고, 결정하면 관련 문서를 함께 고친다.
+- 문서는 검토가 끝날 때까지 한국어로 쓴다.
