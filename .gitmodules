@@ -11,3 +11,6 @@
 [submodule "humanoid-interfaces"]
 	path = humanoid-interfaces
 	url = https://github.com/SeonilChoi/humanoid-interfaces.git
+[submodule "humanoid-journals"]
+	path = humanoid-journals
+	url = https://github.com/SeonilChoi/humanoid-journals.git

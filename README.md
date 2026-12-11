@@ -8,6 +8,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 학습된 정책(ONNX)을 실행 |
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
 | `humanoid-interfaces` | 구성 요소들이 함께 쓰는 메시지 정의 (조이스틱 형식 명령, 이벤트, 상태, 버전) |
+| `humanoid-journals` | 논문 원고 (IEEE LaTeX 양식). 계획은 [docs/journal.md](docs/journal.md) |
 
 ## 문서 읽는 순서
 
