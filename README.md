@@ -21,7 +21,7 @@
 | 순서 | 문서 | 내용 |
 |---|---|---|
 | 1 | [claude.md](docs/claude.md) | 프로젝트 구성, 대상 플랫폼, 단계(1~6), 안전·이름·Git 규칙 |
-| 2 | [system-architecture.md](docs/system-architecture.md) 0~2장 | 목표와 범위, 핵심 원칙, 운영 모드, 계층 구성, 배치 구조 |
+| 2 | [system-architecture.md](docs/system-architecture.md) | 전체 구조. 문서 첫머리의 목차에 무엇부터 읽을지 적어 두었다 |
 | 3 | [test-stages.md](docs/test-stages.md) | 어느 환경에서 어떤 순서로 시험하는지 |
 | 4 | [criteria.md](docs/criteria.md) | 단계별 완료 기준 |
 
