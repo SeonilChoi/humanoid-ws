@@ -16,13 +16,13 @@
 
 Claude에게 로봇 도구를 제공하고, 받은 명령을 검사한다. 1~3단계에서는 명령을 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다. 4단계부터는 행동 관리자에 작업을 보낸다.
 
-## 행동 관리자 (4단계부터)
+## humanoid-behavior (행동 관리자, 4단계부터)
 
-로봇 온보드에서 도는 상태 머신이다. Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다. 어느 저장소에 둘지는 4단계를 시작할 때 정한다.
+로봇 온보드에서 도는 상태 머신이다. Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다. 코드는 4단계에서 시작한다.
 
 ## humanoid-interfaces
 
-구성 요소들이 함께 쓰는 메시지 정의다(조이스틱 형식 명령, 작업 이벤트, 상태 알림, 메시지 버전). humanoid-llm-gateway, humanoid-controller, humanoid-sim, 행동 관리자가 모두 이 정의를 가져다 쓴다. 메시지를 바꿀 때는 여기만 고친다.
+구성 요소들이 함께 쓰는 메시지 정의다(조이스틱 형식 명령, 작업 이벤트, 상태 알림, 메시지 버전). humanoid-llm-gateway, humanoid-behavior, humanoid-controller, humanoid-sim이 모두 이 정의를 가져다 쓴다. 메시지를 바꿀 때는 여기만 고친다.
 
 ## humanoid-sim
 
@@ -32,7 +32,7 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 - **클라이언트**: Claude. 1~4단계에는 Claude Code나 Claude Desktop을 MCP 클라이언트로 쓴다. 5단계부터는 Claude API로 만든 자체 클라이언트를 쓴다.
 - **LLM 게이트웨이**: humanoid-llm-gateway. Claude와 로봇 사이의 관문이다. Claude에게 로봇 도구를 제공하고(1~4단계는 MCP 서버), 받은 명령을 검사해 로봇 쪽으로 넘긴다.
-- **행동 관리자**: 4단계부터 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
+- **행동 관리자**: humanoid-behavior. 4단계부터 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
 - **시뮬레이터**: 2단계부터 humanoid-sim이 로봇 역할을 한다.
 - **컨트롤러**: humanoid-controller가 명령을 받아 정책을 실행한다.
 

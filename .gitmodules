@@ -17,3 +17,6 @@
 [submodule "humanoid-people"]
 	path = humanoid-people
 	url = https://github.com/SeonilChoi/humanoid-people.git
+[submodule "humanoid-behavior"]
+	path = humanoid-behavior
+	url = https://github.com/SeonilChoi/humanoid-behavior.git
