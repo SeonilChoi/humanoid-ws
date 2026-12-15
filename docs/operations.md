@@ -89,7 +89,7 @@
 
 ## 10. 인물 등록과 삭제
 
-얼굴 인식 규칙은 [system-architecture.md](system-architecture.md) 2장 얼굴 인식을 따른다. 등록 인물의 목록과 이름은 인물 문서에 두고, 공개 저장소에 두지 않는다.
+얼굴 인식 규칙은 [system-architecture.md](system-architecture.md) 2장 얼굴 인식을 따른다. 등록 인물의 목록과 이름은 비공개 저장소 `humanoid-people`에 두고, 공개 저장소에 두지 않는다.
 
 **등록**
 
@@ -99,7 +99,7 @@
 
 **삭제**
 
-- 인물이 요청하면 바로 특징값과 이름을 지우고, 인물 문서에서도 지운다. 인물별 기억이 있으면 함께 지운다.
+- 인물이 요청하면 바로 특징값과 이름을 지우고, `humanoid-people` 목록에서도 지운다. 인물별 기억이 있으면 함께 지운다.
 - 정한 보관 기간이 지나면 지운다([decisions.md](decisions.md)).
 
 **운영 중**

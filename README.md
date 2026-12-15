@@ -9,6 +9,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
 | `humanoid-interfaces` | 구성 요소들이 함께 쓰는 메시지 정의 (조이스틱 형식 명령, 이벤트, 상태, 버전) |
 | `humanoid-journals` | 논문 원고와 계획 (비공개, IEEE LaTeX 양식) |
+| `humanoid-people` | 얼굴 인식 등록 인물 목록과 동의 기록 (비공개) |
 
 ## 문서 읽는 순서
 
@@ -34,6 +35,7 @@ Claude가 MCP를 통해 이족 휴머노이드 로봇에 고수준 명령(이동
 | 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
 | 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서. 지금: [arti-h1.md](docs/robots/arti-h1.md)) |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
+| 얼굴 인식, 등록 인물 | [system-architecture.md](docs/system-architecture.md) 2장 얼굴 인식, `humanoid-people` 저장소 (비공개) |
 | 논문 | `humanoid-journals` 저장소 (비공개), [robots/arti-h1.md](docs/robots/arti-h1.md) (실물 플랫폼) |
 
 ### 3. 결정과 검토 기록
@@ -60,11 +62,13 @@ flowchart TD
     HW --> RB[robots/arti-h1.md<br/>로봇별 문서]
     TS --> JN[humanoid-journals<br/>논문 원고와 계획, 비공개]
     RB --> JN
+    OP --> PP[humanoid-people<br/>등록 인물, 비공개]
 ```
 
 ## 문서 작성 규칙
 
 - 아키텍처 문서는 목표와 원칙을 적는다. 값은 실험으로 정하고 설정 파일이나 `criteria.md`에 둔다.
 - 공통 문서에는 로봇 이름, 모터·센서 모델 이름을 쓰지 않는다. 그런 내용은 로봇을 정한 뒤 `docs/robots/`의 로봇별 문서에 적는다.
+- 공통 문서에는 등록 인물의 이름을 쓰지 않는다. 등록 인물은 비공개 저장소 `humanoid-people`에 둔다.
 - 정하지 않은 것은 `decisions.md`에 올리고, 결정하면 관련 문서를 함께 고친다.
 - 문서는 검토가 끝날 때까지 한국어로 쓴다.
