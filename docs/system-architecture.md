@@ -2,8 +2,6 @@
 
 추론 모델(Claude), 행동 관리자, 정책 계층의 역할을 나누고, 행동 관리자의 상태 머신을 정의한다.
 
-관련 문서: [hardware.md](hardware.md) (하드웨어 구성), [safety-concept.md](safety-concept.md) (위험 분석과 안전 기능), [interfaces.md](interfaces.md) (인터페이스), [operations.md](operations.md) (운영 절차), [decisions.md](decisions.md) (결정 대기 목록), [test-stages.md](test-stages.md) (시험 단계), [criteria.md](criteria.md) (단계별 기준)
-
 ## 목차
 
 처음 읽는다면 0장과 1장, 2장의 앞부분(계층 구성 그림과 배치 구조)으로 전체 모양을 잡고, 11장 예시 시나리오로 요청 하나가 처리되는 흐름을 본다. 3~10장은 구성 요소별 상세 설계이므로 맡은 일에 맞춰 골라 읽어도 된다. 처음부터 끝까지 순서대로 읽어도 된다.
