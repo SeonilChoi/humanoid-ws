@@ -1,6 +1,6 @@
 # humanoid-ws
 
-이 작업 공간은 이족 휴머노이드 로봇을 제어한다. Claude는 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다. 도구는 LLM 게이트웨이(humanoid-llm-gateway)가 제공하고, 게이트웨이는 받은 명령을 검사해 로봇 쪽으로 넘긴다.
+이 작업 공간은 이족 휴머노이드 로봇을 제어한다. Claude는 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다.
 
 ## 대상 플랫폼
 
@@ -14,11 +14,11 @@
 
 ## humanoid-llm-gateway (LLM 게이트웨이)
 
-Claude에게 로봇 도구를 제공하고, 받은 명령을 검사한다. 1~3단계에서는 명령을 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다. 4단계부터는 행동 관리자에 작업을 보낸다.
+Claude와 로봇 사이의 관문이다. Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다.
 
-## humanoid-behavior (행동 관리자, 4단계부터)
+## humanoid-behavior (행동 관리자)
 
-로봇 온보드에서 도는 상태 머신이다. Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다. 코드는 4단계에서 시작한다.
+로봇 온보드에서 도는 상태 머신이다. Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다.
 
 ## humanoid-interfaces
 
@@ -30,11 +30,7 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 ## 구조
 
-- **클라이언트**: Claude. 1~4단계에는 Claude Code나 Claude Desktop을 MCP 클라이언트로 쓴다. 5단계부터는 Claude API로 만든 자체 클라이언트를 쓴다.
-- **LLM 게이트웨이**: humanoid-llm-gateway. Claude와 로봇 사이의 관문이다. Claude에게 로봇 도구를 제공하고(1~4단계는 MCP 서버), 받은 명령을 검사해 로봇 쪽으로 넘긴다.
-- **행동 관리자**: humanoid-behavior. 4단계부터 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
-- **시뮬레이터**: 2단계부터 humanoid-sim이 로봇 역할을 한다.
-- **컨트롤러**: humanoid-controller가 명령을 받아 정책을 실행한다.
+명령은 Claude(클라이언트) → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. 시뮬레이션에서는 humanoid-sim이 로봇 역할을 한다. 단계마다 어디까지 쓰는지는 아래 "단계"에 있다.
 
 **핵심 설계**: 로봇에 가는 명령은 조이스틱 명령과 같은 형식이다. 그래서 humanoid-controller의 조이스틱 로직을 그대로 다시 쓸 수 있다. humanoid-sim도 같은 메시지를 쓰므로, 주소만 바꿔서 시뮬레이터와 실제 로봇을 오갈 수 있다.
 
@@ -42,10 +38,10 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 ## 단계
 
-1. 모의 로봇으로 humanoid-llm-gateway를 만든다. (현재)
+1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. (현재)
 2. humanoid-sim으로 humanoid-llm-gateway를 시험한다.
-3. humanoid-llm-gateway를 humanoid-controller에 연결한다.
-4. 로봇 상태와 안전 검사를 추가한다 (행동 관리자).
+3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
+4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior(행동 관리자)가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
 5. Claude API와 음성으로 자체 클라이언트를 만든다.
 6. 실제 로봇에서 시험한다.
 
