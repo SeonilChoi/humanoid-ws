@@ -12,13 +12,13 @@
 
 하드웨어(예: 모터, IMU, 조이스틱)를 제어하고, 학습된 ONNX 정책을 실행한다. 명령 중재(모드, 조이스틱 우선)와 정책 전환도 여기서 한다.
 
-## humanoid-llm-gateway (LLM 게이트웨이)
+## humanoid-llm-gateway
 
-Claude와 로봇 사이의 관문이다. Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다.
+LLM 게이트웨이다. Claude와 로봇 사이의 관문으로, Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다.
 
-## humanoid-behavior (행동 관리자)
+## humanoid-behavior
 
-로봇 온보드에서 도는 상태 머신이다. Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다.
+행동 관리자다. 로봇 온보드에서 도는 상태 머신으로, Claude의 작업(예: `go_to`, `express`)을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다.
 
 ## humanoid-interfaces
 
@@ -41,7 +41,7 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. (현재)
 2. humanoid-sim으로 humanoid-llm-gateway를 시험한다.
 3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
-4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior(행동 관리자)가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
+4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
 5. Claude API와 음성으로 자체 클라이언트를 만든다.
 6. 실제 로봇에서 시험한다.
 
