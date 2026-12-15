@@ -59,7 +59,6 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 - 폴더와 저장소 이름은 `-`를 쓴다 (예: `humanoid-ws`, `humanoid-llm-gateway`).
 - 코드는 `_`를 쓴다 (예: Python 패키지 `humanoid_llm_gateway`, C++ 파일 `zmq_joy.cpp`).
-- humanoid-controller에서는 기존 코드 스타일을 따른다.
 
 ## Git 규칙
 
