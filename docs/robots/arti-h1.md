@@ -2,9 +2,16 @@
 
 실물 시험과 논문 실험에 쓰는 로봇이다 ([decisions.md](../decisions.md) D18, 2026-12-11 결정). 시뮬레이션 시험(S1)의 기존 모델도 이 로봇이다 (D02).
 
-공통 요구사항은 [hardware.md](../hardware.md)에 있다. 사야 할 부품은 [arti-h1-parts.md](arti-h1-parts.md)에 있다. 이 문서는 ARTI-H1에만 해당하는 것을 적는다. 값은 이 문서에 옮겨 적지 않고 설정 파일을 가리킨다.
+공통 요구사항은 [hardware.md](../hardware.md)에 있다. 사야 할 부품은 [arti-h1-parts.md](arti-h1-parts.md)에, 직접 만드는 보드는 [boards/](../boards/)에 있다. 이 문서는 ARTI-H1에만 해당하는 구성, 위치, 연결을 적는다. 값은 옮겨 적지 않고 설정 파일을 가리킨다.
 
-## 역할
+출처 표시:
+- **[CAD]** SolidWorks 모델 `D:\ARTI-H1\ARTI-H1.SLDASM`
+- **[설정]** humanoid-controller 설정: `config/robot/ARTI-H1/motor.yaml`, `sensor.yaml`, `sensor_exp.yaml`, `requirements/udev-rules.sh`
+- **[이전 정보]** 사용자가 전에 준 센서 표
+- **[추정]** 위 자료로 추정한 것
+- **[미확인]** 확인이 필요한 것
+
+## 1. 역할
 
 | 용도 | 내용 |
 |---|---|
@@ -12,14 +19,14 @@
 | R1~R6 실물 시험 | 실물 로봇 |
 | 논문 | 실물 검증 플랫폼 (계획은 humanoid-journals 저장소) |
 
-## 구성
+## 2. 구성
 
 | 항목 | 내용 | 설정 파일 (humanoid-controller) |
 |---|---|---|
-| 관절 | 다리 12관절 (한쪽에 고관절 3, 무릎 1, 발목 2) | `config/robot/ARTI-H1/robot.urdf` |
-| 모터 | Unitree 모터(RS-485)와 CubeMars 모터(CAN) | `config/robot/ARTI-H1/motor.yaml` |
+| 관절 | 다리 12관절. 다리마다 hip_yaw, hip_roll, hip_pitch, knee, ankle_pitch, ankle_roll | `config/robot/ARTI-H1/robot.urdf` |
+| 모터 | Unitree 모터(RS-485)와 CubeMars 모터(CAN) (4장) | `config/robot/ARTI-H1/motor.yaml` |
 | 몸통 IMU | Xsens MTi-3, 골반. 정책 입력 | `config/robot/ARTI-H1/sensor.yaml` |
-| 다리 IMU | iAHRS ×8, 다리마다 엉덩이·정강이·발목·발. 정책 입력 아님. 지금 설정은 2개만 씀 | `config/robot/ARTI-H1/sensor_exp.yaml` |
+| 다리 IMU | iAHRS ×8. 정책 입력 아님. 지금 설정은 2개만 씀 | `config/robot/ARTI-H1/sensor_exp.yaml` |
 | LiDAR | Unitree L2 ×1, 골반 맨 위 | 미정 |
 | 깊이 카메라 | Orbbec Gemini 335Lg ×1, 골반 앞쪽 위, 정면을 봄 | 미정 |
 | 마이크, 스피커 | ReSpeaker XVF3800 + 스피커 4Ω 5W, 골반 뒤쪽 | 미정 |
@@ -28,71 +35,122 @@
 | 정책 | 보행(WALK)과 서기(STAND) ONNX 정책 | `config/robot/ARTI-H1/robot_olaf.yaml` (`model_file`, `olaf.stand_model_file`) |
 | 명령 제한값 | 보행·서기 명령 범위 | `config/robot/ARTI-H1/robot_olaf.yaml` (`olaf.walk_command_range`, `olaf.stand_command_range`) |
 
-- **정면은 Xsens MTi가 달린 쪽이고, 카메라가 보는 방향이다.** 카메라 영상이 곧 로봇이 정면을 볼 때의 화면이다. 위치, 연결, 좌우 다리 구분은 [arti-h1-hardware.md](arti-h1-hardware.md)에 있다.
 - 시험 코드와 humanoid-llm-gateway는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](../criteria.md) 일반 규칙).
-- 정책 학습 환경은 humanoid-sim에 있다.
+- 정책 학습 환경은 humanoid-sim에 있다. 관절 정의는 `D:\ARTI-H1\arti_h1.urdf`에도 있다.
 
-## 전원
+## 3. 좌표와 방향 [CAD]
+
+- 어셈블리 좌표계는 +Y가 위다. 골반 중심은 x≈47, z≈1143 mm이고, 다리는 x≈-23(asm-1)과 x≈117(asm-2)에 좌우 대칭으로 있다.
+- **정면은 +Z다(사용자 확인).** 정면은 Xsens MTi가 달린 쪽이고 카메라가 보는 방향이다. 카메라 영상이 곧 로봇이 정면을 볼 때의 화면이다. 골반 중심 z≈1143, MTi z≈1209, 카메라 z≈1257.
+- +Y가 위이고 +Z가 정면이므로 **+X가 왼쪽**이다. 그래서 **asm-2(x≈117)가 왼쪽 다리, asm-1(x≈-23)이 오른쪽 다리**다.
+- 두 다리는 같은 어셈블리를 수직축으로 180° 돌려 배치했다. 그래서 엉덩이와 발의 iAHRS가 한쪽 다리에서는 앞에, 다른 쪽 다리에서는 뒤에 있다.
+
+| 다리 | 부품 [CAD] |
+|---|---|
+| 왼쪽 (asm-2) | 엉덩이 GO-M8010 ×2, 엉덩이 iAHRS(뒤쪽, z≈1033), 무릎 GO-M8010, 정강이 iAHRS, 발목 AK45 ×2 + iAHRS, 발 iAHRS(뒤쪽, z≈1102) |
+| 오른쪽 (asm-1) | 엉덩이 GO-M8010 ×2, 엉덩이 iAHRS(앞쪽, z≈1253), 무릎 GO-M8010, 정강이 iAHRS, 발목 AK45 ×2 + iAHRS, 발 iAHRS(앞쪽, z≈1184) |
+
+## 4. 센서와 모터
+
+| 센서 | 수량 | 위치 [CAD] | 연결 |
+|---|---|---|---|
+| Xsens MTi-3 (몸통 IMU) | 1 | 골반, 전용 마운트(09 mount, 10 bar ×3, 11 part) | USB, `/dev/Xsens`(vid 2639), 115200, 1 ms. 정책 입력 [설정] |
+| iAHRS RB-SDA-v1 (다리 IMU) | 8 (다리당 4) | 엉덩이(IMU_holder), 정강이(03 shin IMU holder), 발목 회전부(03 AK45 IMU holder), 발(08 iAHRS foot mount) | USB-시리얼 CP2102. 시리얼 번호가 모두 0001이라 USB 포트로 이름을 붙인다: iAHRS2=1-1.1, iAHRS0=1-1.2, iAHRS1=1-1.3, iAHRS3=1-1.4. udev에는 4개만 등록되어 있고, `sensor_exp.yaml`은 iAHRS0과 iAHRS1만 쓴다 [설정] |
+| Unitree L2 LiDAR | 1 | 골반 맨 위(34 lidar top plate) | 전원 12V(DC3.5-1.35, 약 10W, 히터 켜짐 최대 약 13W), 데이터 RJ45 → Jetson [이전 정보] |
+| Orbbec Gemini 335Lg (깊이 카메라) | 1 | 골반 앞쪽 위, 정면을 봄 | **[미확인]** |
+| ReSpeaker XVF3800 + 스피커 4Ω 5W | 1 | 골반 뒤쪽(30 respeaker asm) | USB → 허브 [이전 정보] |
+| ToF (Adafruit #6574, VL53L7CX) | 2 | 골반판 아래 앞, 뒤 (CAD에 없음) | 안전 MCU 보드 ([boards/safety-board.md](../boards/safety-board.md) 8장) |
+| 모터 엔코더 | 12 | 각 관절 | 모터 버스 |
+
+| 모터 | 수량 | 관절 | 버스 |
+|---|---|---|---|
+| Unitree GO-M8010-6 | 8 | 엉덩이 yaw ×2(골반), 엉덩이 roll·pitch ×4(hip asm), 무릎 ×2(shin asm) | RS485, `/dev/Unitree`(FTDI vid 0403 pid 6014), master 0, 주기 8 ms(125 Hz), 기어비 6.33 |
+| CubeMars AK45-36 KV80 | 4 | 발목 pitch·roll ×2(foot rotation asm) | CAN, CANable2(SLCAN) → can1, 1 Mbps, master 1, 주기 1 ms, 기어비 36. 온보드 mttcan이 can0을 쓰므로 can1 |
+
+- CAD에 모델 상태가 꺼진(suppressed) iAHRS와 IMU_holder 인스턴스가 따로 있다. 다른 장착 위치 후보로 보인다.
+- CAD에 없는 것: ToF, 안전 MCU, 비상정지, Logitech F710 수신기, USB-CAN(CANable), USB-RS485 어댑터.
+- udev에 `/dev/Dynamixel`(FTDI)도 등록되어 있지만 지금 모델에는 Dynamixel이 없다. 예전 설정으로 보인다.
+- CAN 모터가 4개뿐이라 CAN은 1채널(USB-CAN)이면 된다(D12).
+
+## 5. 컴퓨터와 데이터 연결
+
+| 부품 | 수량 | 위치 [CAD] |
+|---|---|---|
+| Jetson Orin Nano | 1 | 골반(07 part, 08 mount) |
+| StarTech ST7300USBME (USB 허브) | 1 | 배터리 어셈블리 안. 7포트, 최대 5Gbps, 외부 전원 입력 7~48V |
+
+```
+Jetson ─ USB ─ StarTech USB 허브 ─ Xsens, ReSpeaker, 다리 iAHRS (어느 장치가 어느 포트인지 [미확인])
+       ─ USB ─ USB-RS485 (/dev/Unitree) ─ GO-M8010-6 ×8
+       ─ USB ─ CANable2 ─ can1 ─ AK45-36 ×4
+       ─ RJ45 ─ L2 LiDAR
+       ─ USB ─ F710 수신기
+       ─ UART + 정지 신호선 ─ 안전 MCU 보드
+       ─ I2C + 경보 ─ ② 전원·제어 보드
+```
+
+- udev의 iAHRS 포트 이름(1-1.1~1-1.4)은 허브 하나의 포트 4개다. 8개를 모두 쓰려면 허브 구성에 맞춰 나머지 포트 경로도 등록해야 한다.
+
+## 6. 전원
 
 | 항목 | 내용 |
 |---|---|
-| 배터리 | 삼성 50S(21700) 셀, 7S4P. 만충 약 29.4V, 방전 하한 약 17.5V, 약 20Ah |
-| BMS | 통신 없는 BMS. 잔량, 온도, 장애를 읽을 수 없다 |
-| 잔량 | 배터리 감시 장치(전류 적산)가 필요하다. BMS가 예고 없이 끊는 경우에 대비한다([system-architecture.md](../system-architecture.md) 2장 하드웨어 운영) |
-| 안전 MCU 보드 | 공통 보드를 그대로 쓴다. 문턱 값만 7S로 설정 |
-| 기존 전원 부품 | 메인 퓨즈, 배터리 스위치, 단자대형 분배기 SG-PD-100A-6P ×2(+용 1, −용 1), 퓨즈박스 SZH-JA027 ×2, 블레이드 퓨즈(암페어별), USB 허브 StarTech ST7300USBME, 12V DC-DC RSD-60G-12 ×1 |
+| 배터리 | 삼성 50S(21700) 셀, 7S4P. 만충 약 29.4V, 방전 하한 약 17.5V, 약 20Ah. 12 battery asm(앞뒤 케이스) [CAD] |
+| BMS | 통신 없는 BMS. 잔량, 온도, 장애를 읽을 수 없다. 읽지 않는다(D13) |
+| 잔량 | ③-B의 분류기와 감시 IC로 전류를 적산한다. 배터리 온도는 NTC 2개 |
+| 보드 | ① 안전 MCU 보드, ② 전원·제어 보드, ③-A 모터 분배 모듈 ×2, ③-B 메인 입력 보드 ([boards/](../boards/), D31). 안전 MCU 보드 문턱 값만 7S로 설정 |
+| 충전기 | FY2945000 (29.4V 5A), 출력 XT90 |
 
-- **최종 배선 (2026-12-16 사용자 확정)**. 지금 배선에 분류기와 컨택터를 넣고, 온보드 컴퓨터와 LiDAR 전원을 전원 분배 보드에서 받게 바꾼다.
+**목표 배선 (2026-12-16 결정, 보드가 완성되면)**
 
-  ```
-  배터리 + ─ 메인 퓨즈 ─ 배터리 스위치 ─ 분류기 ─ SG-PD + ─┬─ 컨택터 ─┬─ 퓨즈박스 SZH-JA027 (왼쪽 다리) ─ 모터 6개
-                                                            │          └─ 퓨즈박스 SZH-JA027 (오른쪽 다리) ─ 모터 6개
-                                                            ├─ 전원 분배 보드 J1 + ─┬─ J5 ─ RSD-60G-12 ─ J6 ─ J7 ─┬─ Jetson
-                                                            │                       │                             └─ 인라인 퓨즈 ─ L2 LiDAR
-                                                            │                       ├─ J2 ─ 안전 MCU 보드
-                                                            │                       ├─ J4 ─ StarTech USB 허브 (7~48V 입력)
-                                                            │                       └─ J10 ◀─ 분류기 감지 나사 3가닥
-                                                            └─ 전원 분배 보드 J9 + ◀─ J8 ◀─ 충전기
-  
-  배터리 − ─ SG-PD − ─┬─ 퓨즈박스 − ─ 모터 −
-                      ├─ 전원 분배 보드 J1 −
-                      └─ 전원 분배 보드 J9 −
-  ```
+```
+배터리 + ─ 메인 퓨즈 ─ 배터리 스위치 ─ [③-B 분류기] ─┬─ 프리차지 ┐
+                                                      ├─ 컨택터 ──┴─ [③-A] ─ 왼쪽 다리 모터 6개
+                                                      │               [③-A] ─ 오른쪽 다리 모터 6개
+                                                      └─ ③-B 보드 출력 15A ─ [② 전원·제어 보드]
+                                                            ├─ 12V 5A ─ Jetson
+                                                            ├─ 12V 3A ─ L2 LiDAR
+                                                            ├─ 배터리 전압 1A ─ ① 안전 MCU 보드
+                                                            ├─ 배터리 전압 2A ─ StarTech USB 허브 (7~48V 입력)
+                                                            └─ J9 충전 출력 ─ ③-B + 버스 ◀─ J8 ◀─ 몸 충전 입구 XT90 ◀─ 충전기
+배터리 − ─ ③-B − 버스 (한 점) ─ ③-A −, ② −, 충전 −
 
-  | 부분 | 지금 | 바꾸는 것 |
-  |---|---|---|
-  | + 쪽 | 메인 퓨즈 → 배터리 스위치 → SG-PD + | 배터리 스위치와 SG-PD + 사이에 **분류기** |
-  | 모터 | SG-PD + → 퓨즈박스 → 모터 | SG-PD +와 퓨즈박스 사이에 **컨택터**. 퓨즈박스(SZH-JA027, 있음)는 다리마다 1개, 모터마다 퓨즈 1개 |
-  | 온보드 컴퓨터 | SG-PD → RSD-60G-12 → Jetson | 기존 RSD-60G-12를 전원 분배 보드 J5/J6에 연결 → J7 → Jetson |
-  | LiDAR | 전원 없음 | J7 12V를 나눠 인라인 퓨즈(1.5~2A)를 거쳐 L2로. RSD-60G-12 1대를 Jetson과 같이 쓴다 |
-  | − 쪽 | SG-PD − → 퓨즈박스 − → 모터 | 그대로. 전원 분배 보드 J1 −, J9 −도 SG-PD −에 연결 |
-  | USB 허브 | [미확인] | StarTech ST7300USBME(외부 전원 7~48V)를 전원 분배 보드 J4(배터리 전압, 2A)에서 받는다 |
-  | 충전 | — | 충전기 FY2945000(29.4V 5A) → 보드 J8 → J9 → SG-PD +. 충전 전류도 분류기를 지난다. 5A는 보드 충전 경로(퓨즈 10A) 안이고, 20Ah 팩에 약 0.25C다. 충전 중 부하(온보드 컴퓨터, 센서 약 1~2A)를 빼면 실제 충전 전류는 약 3~4A다. 충전기 출력은 XT90이고 보드 J8은 XT30이다. 몸통에 XT90 충전 입구(패널형)를 두고 J8까지 XT90→XT30 선(AWG16 이상)으로 잇는다. 충전기를 배터리 XT90에 직접 꽂으면 충전 전류가 분류기를 지나지 않아 잔량이 틀어지므로 그렇게 하지 않는다 |
+① 안전 MCU 보드 J12 COIL_POS ─ 유선 비상정지 접점 1 ─ 컨택터 코일 ─ COIL_NEG
+                 J12 MOTOR_V ─ ③-B MOTOR_V 탭
+                 J10 ─ 유선 비상정지 접점 2,  J9 ─ 무선 비상정지 수신기
+                 ToF 커넥터 ─ ToF 앞, 뒤
+```
 
-  - 메인 퓨즈를 배터리 스위치보다 배터리 쪽에 두어 배터리와 스위치 사이 선까지 보호한다.
-  - 분류기는 + 쪽, 나뉘기 전에 둔다. 모든 부하 전류와 충전 전류가 지나간다. 감지선은 분류기의 감지 나사에서 뽑아 꼬아서 J10으로 가져가고, 분류기 쪽 끝에 0.5A 퓨즈를 단다.
-  - 컨택터는 모터 쪽에만 둔다. 모터 전원이 끊겨도 온보드 컴퓨터와 안전 MCU는 살아 있다.
-  - − 쪽은 모두 SG-PD − 한 점에 모은다. USB-RS485와 CANable이 온보드 컴퓨터 GND와 모터 GND를 잇기 때문에, 모터 −선이 빠지면 모터 전류가 USB 신호선으로 돌아올 수 있다. 모터 −선은 굵고 단단하게 연결한다.
-  - RSD-60G-12 1대 부하: Jetson 최대 약 2.1A(25W) + L2 최대 약 1.1A(13W) ≈ 3.2A. 모듈 정격 5A, J7 퓨즈 5A 안이다. LiDAR 쪽 인라인 퓨즈는 LiDAR 합선 때 온보드 컴퓨터를 지킨다. 이 모듈은 전원 분배 보드의 3.3V(잔량 측정)도 만든다.
-  - 전원 분배 보드 J3(센서 분기 5A급)는 ARTI-H1에서 쓰지 않는다.
+- 메인 퓨즈를 배터리 스위치보다 배터리 쪽에 두어 배터리와 스위치 사이 선까지 보호한다.
+- 분류기는 + 쪽, 나뉘기 전에 둔다. 모든 부하 전류와 충전 전류가 지나간다.
+- 컨택터는 모터 쪽에만 둔다. 모터 전원이 끊겨도 온보드 컴퓨터와 안전 MCU는 살아 있다. 컨택터 후보 TE EV200HAANA는 코일 억제 회로가 내장되어 있어 안전 보드의 외부 클램프를 쓰지 않는다.
+- − 쪽은 모두 한 점에 모은다. USB-RS485와 CANable이 온보드 컴퓨터 GND와 모터 GND를 잇기 때문에, 모터 −선이 빠지면 모터 전류가 USB 신호선으로 돌아올 수 있다. 모터 −선은 굵고 단단하게 연결한다.
+- **충전은 항상 몸의 충전 입구(XT90 패널형)로 한다.** 충전기를 배터리 XT90에 바로 꽂으면 충전 전류가 분류기를 지나지 않아 잔량이 틀어진다. 충전 입구에서 ② J8(XT30)까지는 AWG16 이상. 5A는 20Ah 팩에 약 0.25C이고, 충전 중 부하(약 1~2A)를 빼면 실제 충전 전류는 약 3~4A다.
 
-- SG-PD-100A-6P는 퓨즈나 스위치가 없는 **단자대형 전원 분배기**다. 100A, 6극은 [추정] 모델 이름 기준이고, 정격 전류·전압과 전선 굵기는 확인하지 못했다.
-- [x] RSD-60G-12 입력 범위: 9~36V DC(제조사 자료). 7S 15~29.4V를 덮는다
-- [ ] 퓨즈박스 SZH-JA027 ×2(있음): 전체 정격과 − 버스 유무 확인. 모터별 퓨즈 값은 모터 최대 전류와 선 굵기로 정한다
-- [ ] USB 허브 소비 전력이 J4(2A) 안인지(7포트를 모두 쓸 때)
-- [ ] Unitree L2 허용 입력 전압 범위 [미확인]. 12V DC, 약 10W(히터 켜짐 최대 약 13W), 전원 커넥터 DC3.5-1.35
-- [ ] SG-PD-100A-6P 실제 정격(전류, 전압, 전선 굵기). 모터 연속 전류(가정 100A)를 감당하는지 확인한다
+**보드가 완성되면 쓰지 않는 기존 부품**: 단자대형 분배기 SG-PD-100A-6P ×2, 퓨즈박스 SZH-JA027 ×2(블레이드 퓨즈는 ③-A 미니 퓨즈로 바뀜), 12V DC-DC RSD-60G-12. 보드가 완성될 때까지는 지금 배선(배터리 → 메인 퓨즈 → 스위치 → SG-PD → 퓨즈박스 → 모터, SG-PD → RSD-60G-12 → Jetson)을 그대로 쓴다.
 
-## 공통 설계와 다른 점
+**확인할 것**
+- [ ] USB 허브 소비 전력이 ② 배터리 전압 분기(2A) 안인지(7포트를 모두 쓸 때). 허브 전원 커넥터
+- [ ] Unitree L2 허용 입력 전압 범위 [미확인]
+- [ ] 모터 입력 커패시터와 전원 커넥터(프리차지와 ③-A 출력 커넥터용, ③ 계획에서 조사)
 
-공통 아키텍처는 [system-architecture.md](../system-architecture.md)와 [safety-concept.md](../safety-concept.md)를 따른다. ARTI-H1에서 아직 갖추지 못한 것은 다음과 같다.
+## 7. 공통 설계와 다른 점
 
-- [ ] **독립 안전 계층**: 안전 MCU, ToF, 무선 비상 정지, 접촉기. ARTI-H1에 그대로 붙일지, 대체 수단으로 시험할지 정해야 한다 (D19).
+공통 아키텍처는 [system-architecture.md](../system-architecture.md)와 [safety-concept.md](../safety-concept.md)를 따른다.
+
+- [ ] **독립 안전 계층**: 안전 MCU 보드를 붙인다(D19 결정). 보드 설계 완료, 주문 전.
 - [ ] **팔과 머리**: 없음. 표현(`express`)은 몸통 자세로만 할 수 있다.
-- [x] **LiDAR와 카메라**: 모델에 L2 LiDAR 1대와 깊이 카메라 1대가 있다. 카메라를 바꿀지(검토 후보: ZED X One S Wide ×2)는 정하지 않았다.
-- [ ] **ToF**: 모델에 없다. 독립 안전 계층(D19)과 함께 정한다.
+- [x] **LiDAR와 카메라**: L2 LiDAR 1대와 깊이 카메라 1대. 카메라를 바꿀지(검토 후보: ZED X One S Wide ×2)는 정하지 않았다.
+- [x] **ToF**: Adafruit #6574(VL53L7CX) 앞 1, 뒤 1로 정했다.
 
-## 실물 시험 전 최소 안전 장치
+## 8. 확인할 것 (구성)
+
+- [x] 정면 방향(+Z)과 왼쪽·오른쪽 다리: 사용자 확인
+- [ ] 깊이 카메라 연결 방식
+- [ ] LiDAR 수량(CAD 1대, 이전 정보 2대)
+- [ ] 다리 IMU 8개를 모두 쓸지, udev에 나머지 포트를 등록할지
+
+## 9. 실물 시험 전 최소 안전 장치
 
 논문 실험을 포함한 모든 실물 시험 전에 확인한다. [test-stages.md](../test-stages.md)의 R 단계 공통 요구조건에 더한다.
 

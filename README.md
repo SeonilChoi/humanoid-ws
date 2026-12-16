@@ -33,18 +33,18 @@
 | 행동 관리자, 상태 머신 (`humanoid-behavior`) | [system-architecture.md](docs/system-architecture.md) 6~10장, [interfaces.md](docs/interfaces.md) I2·I3·I5 |
 | 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
 | 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |
-| 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
+| 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [boards/safety-board.md](docs/boards/safety-board.md) |
 | 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서. 지금: [arti-h1.md](docs/robots/arti-h1.md), [arti-h2.md](docs/robots/arti-h2.md). 구매 목록: [arti-h1-parts.md](docs/robots/arti-h1-parts.md), [arti-h2-parts.md](docs/robots/arti-h2-parts.md)) |
+| 직접 만드는 보드 | [boards/safety-board.md](docs/boards/safety-board.md) (① 안전 MCU), [boards/power-board.md](docs/boards/power-board.md) (② 전원·제어), [boards/motor-power-board.md](docs/boards/motor-power-board.md) (③ 모터 전원) |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
 | 얼굴 인식, 등록 인물 | [system-architecture.md](docs/system-architecture.md) 2장 얼굴 인식, `humanoid-people` 저장소 (비공개) |
 | 논문 | `humanoid-journals` 저장소 (비공개), [robots/arti-h1.md](docs/robots/arti-h1.md) (실물 플랫폼) |
 
-### 3. 결정과 검토 기록
+### 3. 결정 기록
 
 | 문서 | 내용 |
 |---|---|
 | [decisions.md](docs/decisions.md) | 아직 정하지 않은 설계 결정 목록. 결정이 필요할 때 먼저 본다 |
-| [architecture-review.md](docs/architecture-review.md) | 문서 전체에 대한 전문가 기준 평가 (2026-12-11) |
 
 ## 문서 관계
 
@@ -57,7 +57,8 @@ flowchart TD
     ARCH --> IF[interfaces.md<br/>인터페이스]
     ARCH --> HW[hardware.md<br/>하드웨어 요구사항]
     ARCH --> OP[operations.md<br/>운영 절차]
-    SC --> PCB[pcb-safety-mcu-prompt.md<br/>안전 MCU 보드]
+    SC --> PCB[boards/<br/>안전 보드, 전원 보드, 모터 전원 보드]
+    HW --> PCB
     TS --> CR
     DEC[decisions.md<br/>결정 대기 목록] -.-> ARCH
     HW --> RB[robots/arti-h1.md<br/>로봇별 문서]

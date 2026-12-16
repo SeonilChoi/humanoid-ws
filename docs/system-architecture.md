@@ -357,7 +357,7 @@ flowchart LR
   - 행동 관리자에서 보내면, 행동 관리자를 쓰지 않는 조이스틱 모드에서 신호가 끊겨 MCU가 로봇을 멈춰 버린다.
   - 행동 관리자가 살아 있는지는 컨트롤러가 따로 감시한다(7장 장애 처리).
 - 안전 MCU는 온보드 컴퓨터와 같은 이유로 멈추면 안 된다. 그래서 OS 없이 동작하고, 모든 모터 CAN 버스에 접근할 수 있어야 한다. Linux 보드는 이 목표에 맞지 않는다.
-- 부품 선택과 보드 설계는 [pcb-safety-mcu-prompt.md](pcb-safety-mcu-prompt.md)에 있다.
+- 보드 요구 사항과 회로 기준은 [boards/safety-board.md](boards/safety-board.md)에 있다.
 
 **MCU를 CAN 버스에 연결하는 방법**
 
