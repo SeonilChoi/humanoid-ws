@@ -34,7 +34,7 @@
 | 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
 | 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |
 | 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층, [pcb-safety-mcu-prompt.md](docs/pcb-safety-mcu-prompt.md) |
-| 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서. 지금: [arti-h1.md](docs/robots/arti-h1.md)) |
+| 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항), `docs/robots/` (로봇별 문서. 지금: [arti-h1.md](docs/robots/arti-h1.md), [arti-h2.md](docs/robots/arti-h2.md)) |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
 | 얼굴 인식, 등록 인물 | [system-architecture.md](docs/system-architecture.md) 2장 얼굴 인식, `humanoid-people` 저장소 (비공개) |
 | 논문 | `humanoid-journals` 저장소 (비공개), [robots/arti-h1.md](docs/robots/arti-h1.md) (실물 플랫폼) |

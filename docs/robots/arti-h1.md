@@ -26,6 +26,15 @@
 - 시험 코드와 humanoid-llm-gateway는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](../criteria.md) 일반 규칙).
 - 정책 학습 환경은 humanoid-sim에 있다.
 
+## 전원
+
+| 항목 | 내용 |
+|---|---|
+| 배터리 | 삼성 50S(21700) 셀, 7S4P. 만충 약 29.4V, 방전 하한 약 17.5V, 약 20Ah |
+| BMS | 통신 없는 BMS. 잔량, 온도, 장애를 읽을 수 없다 |
+| 잔량 | 배터리 감시 장치(전류 적산)가 필요하다. BMS가 예고 없이 끊는 경우에 대비한다([system-architecture.md](../system-architecture.md) 2장 하드웨어 운영) |
+| 안전 MCU 보드 | 공통 보드를 그대로 쓴다. 문턱 값만 7S로 설정 |
+
 ## 공통 설계와 다른 점
 
 공통 아키텍처는 [system-architecture.md](../system-architecture.md)와 [safety-concept.md](../safety-concept.md)를 따른다. ARTI-H1에서 아직 갖추지 못한 것은 다음과 같다.
