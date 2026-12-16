@@ -2,7 +2,7 @@
 
 독립 안전 계층 보드의 **요구 사항과 회로 설계 기준**이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(독립 안전 계층, LiDAR와 ToF, 정지 방법), 위험 분석은 [safety-concept.md](../safety-concept.md), 메시지는 [interfaces.md](../interfaces.md) I4에 있다. 다른 보드는 [power-board.md](power-board.md)(② 전원·제어 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다.
 
-- **상태 (2026-12-16)**: 설계 완료(DRC 오류 0, 미배선 0, 제조 파일 있음), 주문 전. 주문 전 변경(코일 MOSFET 교체, 클램프 미장착, 프리차지 출력, 정지 신호선 되읽기, 테스트 패드)과 확인 항목(11장)을 반영하는 중이다. 반영 후 설계를 동결하고 주문한다. 설계 결과, 핀 맵, 가정의 확인 결과는 `humanoid-safety-board/`의 `PINMAP.md`와 `DESIGN_NOTES.md`에 있다.
+- **상태 (2026-12-16)**: 설계 완료(DRC 오류 0, 미배선 0, 제조 파일 있음), 주문 전. 주문 전 변경(코일 MOSFET 교체, 클램프 미장착, 프리차지 출력, 정지 신호선 되읽기, 테스트 패드)과 확인 항목(11장)을 반영하는 중이다. 반영 후 설계를 동결하고 주문한다. 설계 결과, 핀 맵, 가정의 확인 결과는 `hardware/humanoid-safety-board/`의 `PINMAP.md`와 `DESIGN_NOTES.md`에 있다.
 - 값(전압, 전류, 시간)은 가정이다. 가정은 "가정"으로 표시하고, 설계 메모에 확인 결과를 남긴다.
 - 하나의 보드로 6S와 7S 배터리 로봇을 모두 지원한다. 로봇마다 다른 것은 펌웨어 설정으로 둔다.
 
@@ -149,7 +149,7 @@ CAN 버스 ×3 ─ 트랜시버(기본 silent) ─ MCU FDCAN ×3   MCU ─ UART 
 - 부저 1개(선택). 펌웨어 업로드는 SWD로만 한다(USB 없음).
 - 커넥터는 진동에 강한 잠금형(JST GH 등). 배터리 입력과 컨택터 코일은 전류에 맞는 잠금형 단자.
 - **테스트 패드**: 게이트, 차지 펌프 출력, NRST/워치독 출력, 워치독 입력, 5V, 3.3V, CAN TX/RX와 silent 핀, 비상정지 입력 2개, ESTOP_OK, PSTOP_OK, MOTOR_V 분압, COIL- (아랫면 가능). 떨어지는 시간, 돌입 전류 측정과 고장 주입에 쓴다.
-- MCU: STM32G474(LQFP64). FDCAN 3개를 모두 쓴다. 최종 핀 맵은 `humanoid-safety-board/PINMAP.md`다(핀마다 기능, 방향, 기본 상태, 연결 대상).
+- MCU: STM32G474(LQFP64). FDCAN 3개를 모두 쓴다. 최종 핀 맵은 `hardware/humanoid-safety-board/PINMAP.md`다(핀마다 기능, 방향, 기본 상태, 연결 대상).
 
 ## 10. 기판 외형: Arduino Uno 형태
 
@@ -184,7 +184,7 @@ CAN 버스 ×3 ─ 트랜시버(기본 silent) ─ MCU FDCAN ×3   MCU ─ UART 
 
 ## 11. 설계 전 확인 항목
 
-설계 요청 때 열어 두었던 항목이다. 결과는 `humanoid-safety-board/DESIGN_NOTES.md`에 있다.
+설계 요청 때 열어 두었던 항목이다. 결과는 `hardware/humanoid-safety-board/DESIGN_NOTES.md`에 있다.
 
 | # | 항목 | 정한 것 |
 |---|---|---|

@@ -12,7 +12,7 @@ ARTI-H2에 붙이거나 사야 하는 부품이다. 로봇 구성은 [arti-h2.md
 
 | 보드 | 조건 (근거) | 수량 | 상태 |
 |---|---|---|---|
-| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 로봇당 1 (+예비 1) | 설계 완료, 컨택터 관련 변경 반영 중 |
+| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 로봇당 1 (+예비 1) | 설계 완료, 컨택터 관련 변경 반영 중 |
 | ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 로봇당 1 (+예비 1) | 설계 완료, 주문 전 |
 | ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 계획 대기 |
 | ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) | 1 (+예비) | 계획 대기 |

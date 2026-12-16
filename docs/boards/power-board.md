@@ -2,7 +2,7 @@
 
 두 로봇이 함께 쓰는 **작은 전류 전원 보드**의 회로 설계 기준이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(하드웨어 운영: 배터리 잔량, BMS, 전원 분리)과 9장(충전대 설계 목표), [hardware.md](../hardware.md), [interfaces.md](../interfaces.md) I6에 있다. 보드 구성 결정은 [decisions.md](../decisions.md) D31이다. 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다. 로봇별 배선은 [robots/arti-h1.md](../robots/arti-h1.md), [robots/arti-h2.md](../robots/arti-h2.md)에 있다.
 
-- **상태 (2026-12-16)**: 설계 완료(ERC 0, DRC 오류 0, 미배선 0), 주문 전. KiCad 프로젝트, 핀 맵, 설계 메모, 제조 파일은 `humanoid-power-board-v2/`에 있다. 이전 전원 분배 보드(`humanoid-power-board/`, 12V를 보드 밖 모듈로 만드는 방식)는 이 보드로 대체되어 주문하지 않는다.
+- **상태 (2026-12-16)**: 설계 완료(ERC 0, DRC 오류 0, 미배선 0), 주문 전. KiCad 프로젝트, 핀 맵, 설계 메모, 제조 파일은 `hardware/humanoid-power-board-v2/`에 있다. 이전 전원 분배 보드(12V를 보드 밖 모듈로 만드는 방식)는 이 보드로 대체되어 주문하지 않았고, 폴더는 지웠다(git 이력 95e8658에 남아 있음).
 - 값(전압, 전류, 시간)은 가정이다. 가정은 "가정"으로 표시하고, 설계 메모에 확인 결과를 남긴다.
 - **하나의 보드로 6S와 7S 배터리 로봇을 모두 지원한다.** 분기 퓨즈는 보드에 납땜하는 부품이라 두 로봇이 같은 값을 쓴다. 로봇마다 다른 것은 온보드 컴퓨터 설정으로 둔다.
 - 이 보드는 **안전 기능이 아니다.** 보드가 고장 나도 로봇은 안전 MCU 보드와 BMS로 멈춘다. 다만 고장이 잔량을 잘못 알리면 충전 복귀가 늦어지므로, 고장을 알아챌 수 있게 만든다.
@@ -98,4 +98,4 @@ I2C 커넥터 ─ ③-B 감시 IC
 
 ## 10. 결과물
 
-KiCad 프로젝트(`humanoid-power-board-v2/`), BOM(LCSC 부품 번호, 위탁 부품 표시), 거버·드릴·부품 위치 파일, 핀 맵과 커넥터 표, 설계 메모(가정, 공간 결과, 이 기준과 다른 점), ERC·DRC 결과.
+KiCad 프로젝트(`hardware/humanoid-power-board-v2/`), BOM(LCSC 부품 번호, 위탁 부품 표시), 거버·드릴·부품 위치 파일, 핀 맵과 커넥터 표, 설계 메모(가정, 공간 결과, 이 기준과 다른 점), ERC·DRC 결과.

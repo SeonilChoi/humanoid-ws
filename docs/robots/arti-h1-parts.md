@@ -15,8 +15,8 @@ ARTI-H2 몫과 함께 한 번에 주문한다(PCB 제작처 최소 수량, 보�
 
 | 보드 | 근거 | 수량 | 상태 |
 |---|---|---|---|
-| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `humanoid-safety-board/fab/bom.csv`. 문턱 값만 7S로 설정 | 1 | 설계 완료, 컨택터 관련 변경 반영 중 |
-| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압(8A) 보드 위, 12V 분기 Jetson·L2, 배터리 전압 분기 안전 보드·USB 허브, 충전 입구. `humanoid-power-board-v2/` | 1 | 설계 완료, 주문 전 |
+| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 7S로 설정 | 1 | 설계 완료, 컨택터 관련 변경 반영 중 |
+| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압(8A) 보드 위, 12V 분기 Jetson·L2, 배터리 전압 분기 안전 보드·USB 허브, 충전 입구. `hardware/humanoid-power-board-v2/` | 1 | 설계 완료, 주문 전 |
 | ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). Uno 크기, XT30 출력 6개, 58V DC 정격 블레이드 퓨즈(크기는 ③ 계획에서). 다리마다 1장 | 2 | 계획 대기 |
 | ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md). 분류기와 감시 IC, 프리차지, 컨택터 연결, − 한 점 | 1 | 계획 대기 |
 

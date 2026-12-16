@@ -1,6 +1,6 @@
 # 안전 보드 설계 메모
 
-기준 문서: [docs/boards/safety-board.md](../docs/boards/safety-board.md) (요구 사항과 회로 기준). 장 번호는 그 문서 기준이다(전원 4, 비상정지 5, 컨택터 6, CAN 7, ToF 8, 외형 10, 시험 12).
+기준 문서: [docs/boards/safety-board.md](../../docs/boards/safety-board.md) (요구 사항과 회로 기준). 장 번호는 그 문서 기준이다(전원 4, 비상정지 5, 컨택터 6, CAN 7, ToF 8, 외형 10, 시험 12).
 핀과 커넥터는 [PINMAP.md](PINMAP.md)에 있다.
 
 ## 1. 현재 상태 (2026-12-16)
@@ -461,7 +461,7 @@ VBAT – COIL_POS 단락은 보드 MOSFET이 여전히 끊을 수 있으므로 �
 
 ## 8. 시험 순서
 
-요구 문서([docs/boards/safety-board.md](../docs/boards/safety-board.md) 12장)와 같다: 전원 → MCU(SWD 연결, 클럭) → CAN 1채널 수신(S High 유지, silent) → 송신 → ToF → 무선 비상정지 → 유선 비상정지 → 프리차지 → 컨택터.
+요구 문서([docs/boards/safety-board.md](../../docs/boards/safety-board.md) 12장)와 같다: 전원 → MCU(SWD 연결, 클럭) → CAN 1채널 수신(S High 유지, silent) → 송신 → ToF → 무선 비상정지 → 유선 비상정지 → 프리차지 → 컨택터.
 
 추가 시험 (2026-12-16):
 
