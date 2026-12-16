@@ -32,13 +32,13 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 명령은 Claude(클라이언트) → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. 시뮬레이션에서는 humanoid-sim이 로봇 역할을 한다. 단계마다 어디까지 쓰는지는 아래 "단계"에 있다.
 
-**핵심 설계**: 로봇에 가는 명령은 조이스틱 명령과 같은 형식이다. 그래서 humanoid-controller의 조이스틱 로직을 그대로 다시 쓸 수 있다. humanoid-sim도 같은 메시지를 쓰므로, 주소만 바꿔서 시뮬레이터와 실제 로봇을 오갈 수 있다.
+**핵심 설계**: 로봇에 가는 명령은 연속값(속도, 자세), 확장 가능한 이산 요청(정책·자세 종류), 출처로 이루어지며 조이스틱 입력과 같은 형식이다. 그래서 humanoid-controller의 조이스틱 로직을 다시 쓸 수 있다. humanoid-sim은 컨트롤러 자리(I3)나 모터 자리(I7)에 붙으므로, 주소만 바꿔서 시뮬레이터와 실제 로봇을 오갈 수 있다.
 
 자세한 구조는 `docs/system-architecture.md`에 있다. 문서를 읽는 순서는 `README.md`에 있다.
 
 ## 단계
 
-1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. (현재)
+1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/interfaces.md` 1장)을 쓴다. (현재)
 2. humanoid-sim으로 humanoid-llm-gateway를 시험한다.
 3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
 4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
@@ -58,7 +58,7 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 ## 이름 규칙
 
 - 폴더와 저장소 이름은 `-`를 쓴다 (예: `humanoid-ws`, `humanoid-llm-gateway`).
-- 코드는 `_`를 쓴다 (예: Python 패키지 `humanoid_llm_gateway`, C++ 파일 `zmq_joy.cpp`).
+- 코드는 `_`를 쓴다 (예: Python 패키지 `humanoid_llm_gateway`, C++ 파일 `joy_command_node.cpp`).
 
 ## Git 규칙
 
