@@ -1,2 +1,9 @@
 .humanoid-llm-gateway/
 logs/
+
+# KiCad local state and tool backups
+.mcp-backups/
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck

@@ -1,0 +1,7 @@
+(version 1)
+
+# U7's footprint has 0.5 mm pitch with 0.35 mm pads, so its own pads are
+# 0.15 mm apart. This only covers pad-to-pad gaps inside U7.
+(rule "U7 fine pitch pads"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U7') && B.memberOfFootprint('U7')")
+  (constraint clearance (min 0.15mm)))
