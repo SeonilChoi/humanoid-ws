@@ -13,7 +13,7 @@ ARTI-H2에 붙이거나 사야 하는 부품이다. 로봇 구성은 [arti-h2.md
 | 보드 | 조건 (근거) | 수량 | 상태 |
 |---|---|---|---|
 | ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 로봇당 1 (+예비 1) | 설계 완료, 컨택터 관련 변경 반영 중 |
-| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 로봇당 1 (+예비 1) | 설계 중 |
+| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 로봇당 1 (+예비 1) | 설계 완료, 주문 전 |
 | ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 계획 대기 |
 | ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) | 1 (+예비) | 계획 대기 |
 | CAN 인터페이스 (4채널) | 다리 3채널 + 팔 1채널 (D12). **CANable**(USB-CAN)을 버스마다 1개. 전용 CAN 보드는 만들지 않는다. 모터 도착 후 버스 부하를 실측한다 | 4 | 결정 |
@@ -72,9 +72,9 @@ PCB 조립처 재고에 없어 따로 사서 조립처에 보내거나(위탁) �
 | 카메라 캡처 장치 | ZED X One은 GMSL2 연결이라 Jetson에 GMSL2 캡처 카드가 필요하다(2대용). Jetson Orin Nano와 맞는지 확인 | 미정 (제조사 캡처 카드) | 1 | 확인 필요 |
 | 마이크 어레이 (5단계부터) | 음성 인식, 소리 방향, 에코 제거 (hardware.md) | 미정 | 1 | 미정 |
 
-## 충전대 (9장, 아직 구조 미정)
+## 충전대 (아키텍처 9장, 거치형 D15)
 
 | 부품 | 조건 (근거) | 후보 제품 | 수량 | 상태 |
 |---|---|---|---|---|
 | 충전 접점 | 거치됐을 때만 전원, 정렬 오차 흡수, 10A급 (아키텍처 9장 충전대 설계 목표) | 미정 | 1식 | 미정 (거치형, D15) |
-| 비콘 | 멀리서 방향, 실내 반사에 강함 (D28) | 미정 | 1 | 미정 (D28) |
+| 충전대 표식 | 능동 LED 표식, 카메라로 봄 (D28) | 미정 | 1 | 미정 |

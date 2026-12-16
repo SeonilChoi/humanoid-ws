@@ -44,7 +44,7 @@
 
 | 문서 | 내용 |
 |---|---|
-| [decisions.md](docs/decisions.md) | 아직 정하지 않은 설계 결정 목록. 결정이 필요할 때 먼저 본다 |
+| [decisions.md](docs/decisions.md) | 설계 결정 기록과 미정 항목. 다른 문서가 결정 번호(D01 등)로 근거를 가리킨다 |
 
 ## 문서 관계
 
@@ -60,8 +60,8 @@ flowchart TD
     SC --> PCB[boards/<br/>안전 보드, 전원 보드, 모터 전원 보드]
     HW --> PCB
     TS --> CR
-    DEC[decisions.md<br/>결정 대기 목록] -.-> ARCH
-    HW --> RB[robots/arti-h1.md<br/>로봇별 문서]
+    DEC[decisions.md<br/>결정 기록] -.-> ARCH
+    HW --> RB[robots/로봇이름.md<br/>로봇별 문서]
     TS --> JN[humanoid-journals<br/>논문 원고와 계획, 비공개]
     RB --> JN
     OP --> PP[humanoid-people<br/>등록 인물, 비공개]

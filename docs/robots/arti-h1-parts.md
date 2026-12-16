@@ -16,8 +16,8 @@ ARTI-H2 몫과 함께 한 번에 주문한다(PCB 제작처 최소 수량, 보�
 | 보드 | 근거 | 수량 | 상태 |
 |---|---|---|---|
 | ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `humanoid-safety-board/fab/bom.csv`. 문턱 값만 7S로 설정 | 1 | 설계 완료, 컨택터 관련 변경 반영 중 |
-| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압(8A) 보드 위, 12V 분기 Jetson·L2, 배터리 전압 분기 안전 보드·USB 허브, 충전 입구. `humanoid-power-board-v2/` | 1 | 설계 중 |
-| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). Uno 크기, XT30 출력 6개, 미니 블레이드 퓨즈. 다리마다 1장 | 2 | 계획 대기 |
+| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압(8A) 보드 위, 12V 분기 Jetson·L2, 배터리 전압 분기 안전 보드·USB 허브, 충전 입구. `humanoid-power-board-v2/` | 1 | 설계 완료, 주문 전 |
+| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). Uno 크기, XT30 출력 6개, 58V DC 정격 블레이드 퓨즈(크기는 ③ 계획에서). 다리마다 1장 | 2 | 계획 대기 |
 | ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md). 분류기와 감시 IC, 프리차지, 컨택터 연결, − 한 점 | 1 | 계획 대기 |
 
 ### 따로 구해 조립처에 보내는 보드 부품 (위탁)
@@ -70,7 +70,7 @@ PCB 조립처 재고에 없는 부품이다. 2026-12-16 확인. 수량은 보드
 | 단자대형 전원 분배기 | SG-PD-100A-6P ×2 (+용 1, −용 1). 보드(③)가 완성되면 쓰지 않음 | 있음 |
 | 12V DC-DC | Mean Well RSD-60G-12 ×1. 지금 Jetson 전원. ② 보드가 완성되면 쓰지 않음 | 있음 |
 | 메인 퓨즈, 배터리 스위치 | 배터리 + 쪽 | 있음 |
-| 퓨즈박스, 블레이드 퓨즈 | SZH-JA027 ×2(다리마다 1개), 블레이드 퓨즈 암페어별. ③-A가 완성되면 쓰지 않음(③-A는 미니 블레이드 퓨즈) | 있음 |
+| 퓨즈박스, 블레이드 퓨즈 | SZH-JA027 ×2(다리마다 1개), 블레이드 퓨즈 암페어별. ③-A가 완성되면 쓰지 않음(③-A는 58V DC 정격 블레이드 퓨즈) | 있음 |
 | 충전기 | 리튬 이온 충전기 FY2945000 (7S, 29.4V 5A, 판매처 표기 "24V 5A") | 있음 |
 | 조이스틱 | 게임패드 | 있음 |
 | 메인 배터리 | 삼성 50S, 7S4P | 있음 |
