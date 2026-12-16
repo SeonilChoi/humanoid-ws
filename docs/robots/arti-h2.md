@@ -1,6 +1,6 @@
 # ARTI-H2
 
-메인 배터리가 6S3P인 로봇이다. 공통 요구사항은 [hardware.md](../hardware.md)에 있다. 이 문서는 ARTI-H2에만 해당하는 것을 적는다. 아직 정해진 것은 전원뿐이고, 나머지는 정해지면 [arti-h1.md](arti-h1.md)와 같은 형식으로 채운다.
+메인 배터리가 6S3P인 로봇이다. 공통 요구사항은 [hardware.md](../hardware.md)에 있다. 사야 할 부품은 [arti-h2-parts.md](arti-h2-parts.md)에 있다. 이 문서는 ARTI-H2에만 해당하는 것을 적는다. 아직 정해진 것은 전원뿐이고, 나머지는 정해지면 [arti-h1.md](arti-h1.md)와 같은 형식으로 채운다.
 
 ## 전원
 

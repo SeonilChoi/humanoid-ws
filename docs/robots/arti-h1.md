@@ -2,7 +2,7 @@
 
 실물 시험과 논문 실험에 쓰는 로봇이다 ([decisions.md](../decisions.md) D18, 2026-12-11 결정). 시뮬레이션 시험(S1)의 기존 모델도 이 로봇이다 (D02).
 
-공통 요구사항은 [hardware.md](../hardware.md)에 있다. 이 문서는 ARTI-H1에만 해당하는 것을 적는다. 값은 이 문서에 옮겨 적지 않고 설정 파일을 가리킨다.
+공통 요구사항은 [hardware.md](../hardware.md)에 있다. 사야 할 부품은 [arti-h1-parts.md](arti-h1-parts.md)에 있다. 이 문서는 ARTI-H1에만 해당하는 것을 적는다. 값은 이 문서에 옮겨 적지 않고 설정 파일을 가리킨다.
 
 ## 역할
 
