@@ -9,6 +9,7 @@
 | `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 학습된 정책(ONNX)을 실행 |
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고, 시뮬레이션 로봇 역할을 함 |
 | `humanoid-interfaces` | 구성 요소들이 함께 쓰는 메시지 정의 (조이스틱 형식 명령, 이벤트, 상태, 버전) |
+| `humanoid-ui` | 운영자 웹 화면. 로봇 상태를 보여 주고, 텍스트 명령을 Claude와 게이트웨이를 거쳐 보냄 |
 | `humanoid-journals` | 논문 원고와 계획 (비공개, IEEE LaTeX 양식) |
 | `humanoid-people` | 얼굴 인식 등록 인물 목록과 동의 기록 (비공개) |
 

@@ -22,7 +22,11 @@ LLM 게이트웨이다. Claude와 로봇 사이의 관문으로, Claude에게 �
 
 ## humanoid-interfaces
 
-구성 요소들이 함께 쓰는 메시지 정의다(조이스틱 형식 명령, 작업 이벤트, 현황 알림, 메시지 버전). humanoid-llm-gateway, humanoid-behavior, humanoid-controller, humanoid-sim이 모두 이 정의를 가져다 쓴다. 메시지를 바꿀 때는 여기만 고친다.
+구성 요소들이 함께 쓰는 메시지 정의다(조이스틱 형식 명령, 작업 이벤트, 현황 알림, 메시지 버전). humanoid-llm-gateway, humanoid-behavior, humanoid-controller, humanoid-sim, humanoid-ui가 모두 이 정의를 가져다 쓴다. 메시지를 바꿀 때는 여기만 고친다.
+
+## humanoid-ui
+
+운영자 웹 화면이다. 로봇 상태를 보여 주고, 텍스트 명령을 Claude에게 보낸다. Claude는 humanoid-llm-gateway의 도구로만 로봇을 움직이고, 움직이는 도구는 화면에서 운영자가 승인한다. 화면에는 로봇을 직접 조종하는 기능도, 안전 기능도 없다.
 
 ## humanoid-sim
 
