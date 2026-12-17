@@ -6,7 +6,8 @@
 
 - **기준은 이족 보행 휴머노이드 로봇이다.** 시스템은 특정 로봇에 묶이지 않는다.
 - 로봇마다 다른 것(관절 수, 모터, 센서, 제한값, 정책)은 로봇별 설정 파일과 로봇별 문서에 둔다. 공통 문서에는 로봇 이름이나 부품 이름을 쓰지 않는다.
-- 로봇별 문서는 그 로봇을 쓰기로 했을 때 `docs/robots/`에 만든다.
+- **기준 문서는 `docs/roadmap.md`다.** 요소별 커리큘럼과 세대(ARTI-H1 → ARTI-H2 → ARTI-H3)를 정한다. 로드맵만 예외로 로봇 이름을 쓴다.
+- 로봇별 문서, 구매 목록, 보드, 펌웨어는 그 세대 브랜치(`arti-h1`, `arti-h2`, `arti-h3`)의 `docs/robots/` 등에 둔다. `main`에는 로드맵과 공통 문서만 둔다.
 
 ## humanoid-controller
 
@@ -42,14 +43,14 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 
 ## 단계
 
-1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/interfaces.md` 1장)을 쓴다. (현재)
-2. humanoid-sim으로 humanoid-llm-gateway를 시험한다.
+1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/interfaces.md` 1장)을 쓴다.
+2. humanoid-sim으로 humanoid-llm-gateway를 시험한다. (현재)
 3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
 4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
 5. Claude API와 음성으로 자체 클라이언트를 만든다.
 6. 실제 로봇에서 시험한다.
 
-- 로봇 세대(ARTI-H1 → ARTI-H2 → ARTI-H3)와 세대 안의 단계, 위 단계를 어느 로봇에서 끝내는지는 `docs/robots/roadmap.md`에 있다.
+- 위 단계를 어느 세대에서 끝내는지와 세대 안의 단계는 `docs/roadmap.md`에 있다.
 - 단계를 시작하거나 끝내기 전에 `docs/criteria.md`를 읽는다. 단계는 모든 기준을 통과해야만 끝난다.
 - 각 단계를 어느 환경(시뮬레이션, 벤치, 실물)에서 시험하는지는 `docs/test-stages.md`에 있다.
 
@@ -68,6 +69,8 @@ Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시�
 ## Git 규칙
 
 - 내가 요청할 때만 커밋하고 push한다.
-- main 브랜치에서 작업하지 않는다. 작업마다 새 브랜치를 만든다.
-- 별도의 요청이 없으면 main에 push한다. 작업 브랜치를 main에 합쳐 push하고, 작업 브랜치는 지운다.
+- 오래 가는 브랜치는 `main`(로드맵, 공통 문서, 공통 코드)과 세대 브랜치 `arti-h1`, `arti-h2`, `arti-h3`(그 세대에만 필요한 것)다. 서브모듈도 같은 이름을 쓴다. 세대 브랜치는 지우지 않는다.
+- 이 브랜치들에서 직접 작업하지 않는다. 작업마다 작업 브랜치를 만든다.
+- 공통 내용은 `main`에서 고치고 세대 브랜치로 합친다. 한 세대에만 필요한 내용은 그 세대 브랜치에만 넣는다.
+- 별도의 요청이 없으면 작업 브랜치를 갈라 나온 브랜치(`main` 또는 세대 브랜치)에 합쳐 push하고, 작업 브랜치는 지운다.
 - 커밋 메시지는 영어로 짧고 명확하게 쓴다.
