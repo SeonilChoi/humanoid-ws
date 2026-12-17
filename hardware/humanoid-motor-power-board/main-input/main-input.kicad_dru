@@ -1,6 +1,6 @@
 (version 1)
 
-# The VSSOP-8 / TSSOP-10 ICs (U2, U3, U5, U7, U8, U9) have 0.5-0.65 mm pitch,
+# The VSSOP-8 / TSSOP-10 ICs (U2, U7, U8, U9) have 0.5-0.65 mm pitch,
 # so their own pads are 0.15 mm apart. This only covers pad-to-pad gaps
 # between pads of the same IC package family (refs U*).
 (rule "IC fine pitch pads"
@@ -13,9 +13,17 @@
   (condition "A.NetName == '/GND'")
   (constraint min_resolved_spokes 1))
 
-# M6 bolt pads (J1 B+, J15 SW1, J2 SW2, J3 MOTOR_V, J4 B-): ring lugs, washers
-# and nuts overlap the area around the pad on both sides. No copper of another
-# net within 3.5 mm of the pad edge (pad 11 mm -> 18 mm free circle).
+# REDCUBE M6 press-fit terminals (J1 B+, J15 SW1, J2 SW2, J3 MOTOR_V, J4 B-): no copper of another net
+# within 3.5 mm of a press-fit pad, so nothing of another net lies under the
+# 10 x 10 mm brass body.
 (rule "bolt lug clearance"
   (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J15') || A.memberOfFootprint('J2') || A.memberOfFootprint('J3') || A.memberOfFootprint('J4')) && A.NetName != B.NetName")
   (constraint clearance (min 3.5mm)))
+
+# M3 mounting holes (MH*): no copper of any net within 2.4 mm of the hole
+# edge (4 mm from the centre: washer 7 mm + margin). Screws and standoffs
+# are metal; solder mask alone is not insulation. Rule areas in the
+# board enforce the same on all layers.
+(rule "M3 hole washer keepout"
+  (condition "A.memberOfFootprint('MH*')")
+  (constraint hole_clearance (min 2.4mm)))

@@ -31,7 +31,7 @@ MCU: STM32G474RETx (LQFP64). 이 표는 회로도(`humanoid-safety-board.kicad_s
 | 36 | PB14 | ESTOP_RB | 입력 | ESTOP_OK 되읽기, R41 100k 직렬. 풀 없음 |
 | 37 | PB15 | WDT_SET1 | 입력 | 워치독 설정 감시 (정상 1) |
 | 38 | PC6 | EXP_LPN6 | 출력 | 측면 ToF 확장 |
-| 39 | PC7 | EXP_INT6 | 입력 | 측면 ToF 확장 |
+| 39 | PC7 | EXP_INT6 | 입력 | **③-C BRAKE_FAULT**(J21-8, 2026-12-17). 내부 풀업을 켠다. 측면 ToF 6은 쓰지 않는다 |
 | 40 | PC8 | I2C_SCL | I2C3 | 680 Ω 풀업 (JP3, 기본 연결), 1 MHz |
 | 41 | PC9 | I2C_SDA | I2C3 | |
 | 42 | PA8 | CAN3_RX | FDCAN3 | |
@@ -61,7 +61,7 @@ MCU: STM32G474RETx (LQFP64). 이 표는 회로도(`humanoid-safety-board.kicad_s
 
 | 참조 | 이름 | 형식 | 위치 | 핀 |
 |---|---|---|---|---|
-| J1 | BATT_IN | Molex Micro-Fit 3.0, 2핀, 수평 | 왼쪽 가장자리 | 1 VBAT_IN, 2 GND |
+| J1 | BATT_IN | Molex Micro-Fit 3.0, 2핀, 수평 | 왼쪽 가장자리 | 1 VBAT_IN, 2 GND. ② J2(SAFETY_BOARD_PWR, F2 1 A)에서. GND 선은 컨택터 코일 귀환도 나르므로 AWG20 이상 |
 | J12 | CONTACTOR | Micro-Fit 3.0, 3핀, 수평 | 왼쪽 가장자리 | 1 COIL_POS (유선 버튼 접점 1을 거친 코일+, EV200 빨강), 2 COIL_NEG (코일−, EV200 검정, 보드가 끊음), 3 MOTOR_V (컨택터 모터 측). 코일 전류는 2번(COIL_NEG) → Q5만 지나며 그 경로는 0.5 mm. 1번은 감지용(LED, 분압)이라 전류가 작다. 투입 3.8 A·130 ms. 보드 밖 코일 전원에 T2A 지연형 퓨즈 |
 | J9 | ESTOP1_WIRELESS | JST GH 2핀 | 왼쪽 가장자리 | 1 SRC (+5V, 470 Ω), 2 RET. NC 루프. 무선 수신기(Panasonic @seguro wes)의 릴레이 접점 2개를 **직렬로** 잇는다. 수신기 전원은 ② 보드 12 V 분기(J16) |
 | J10 | ESTOP2_WIRED | JST GH 2핀 | 왼쪽 가장자리 | 1 SRC, 2 RET. 유선 2NC 버튼의 접점 2 |
@@ -69,9 +69,9 @@ MCU: STM32G474RETx (LQFP64). 이 표는 회로도(`humanoid-safety-board.kicad_s
 | J3, J4 | CAN1_A/B | JST GH 4핀 | 위 가장자리 | 1 CANH, 2 CANL, 3 GND, 4 GND (두 커넥터는 통과 연결) |
 | J5, J6 | CAN2_A/B | JST GH 4핀 | 위 가장자리 | 같음 |
 | J7, J8 | CAN3_A/B | JST GH 4핀 | 오른쪽 가장자리 | 같음 |
-| J13–J16 | TOF1_FL, TOF2_FR, TOF3_RL, TOF4_RR | JST SH 4핀 (Qwiic) | 아래 가장자리, 윗면 | 1 GND, 2 +3V3, 3 SDA, 4 SCL |
+| J13–J16 | TOF1_FL, TOF2_FR, TOF3_RL, TOF4_RR | JST SH 4핀 (Qwiic) | 아래 가장자리, 윗면 | 1 GND, 2 +3V3, 3 SDA, 4 SCL. **ToF 센서 전원은 이 보드의 +3V3에서 받지 않는다**(2026-12-17): 하네스에서 핀 2는 잇지 않고, 센서 전원은 따로 둔 3.3 V 강압 모듈에서 받는다(DESIGN_NOTES 4c장) |
 | J17–J20 | TOF1–4_CTL | JST SH 2핀 | 아래 가장자리, **아랫면** (J13–J16 바로 아래) | 1 LPn, 2 INT |
-| J21 | TOF_EXP | 1×8 1.27 mm 헤더 | 오른쪽 안쪽 | GND, +3V3, SDA, SCL, LPN5, INT5, LPN6, INT6 |
+| J21 | TOF_EXP | 1×8 1.27 mm 헤더 | 오른쪽 안쪽 | GND, +3V3, SDA, SCL, LPN5, INT5, LPN6, INT6. **핀 8 = ③-C J12-2 BRAKE_FAULT, 핀 1 = ③-C J12-3 GND**(2026-12-17). **변환 하네스가 필요하다:** ③-C 쪽은 JST GH 3핀(잠금 있음), 이 쪽은 1.27 mm 헤더(잠금 없음). 헤더 쪽 하우징을 접착제나 케이블 타이로 고정하고, 선이 빠지면 High = 고장(안전 쪽)이다 |
 | J2 | SWD | 2×5 1.27 mm (ARM 10핀) | 오른쪽 안쪽 | 표준 Cortex 디버그 배치. 핀 6(SWO)은 무연결(PB3을 되읽기에 씀). JTAG가 아닌 SWD로만 쓴다 |
 | J22 | PRECHARGE | JST GH 2핀, 수평 | **아랫면** 오른쪽 가장자리 (J8 아래) | 1 PRECHG_OUT (3.3 V, 470 Ω, 높음 = 프리차지 켬), 2 GND. ③-B 프리차지 스위치(포토커플러 입력)로. **③-B의 스위치 전원은 유선 비상정지 접점 1 뒤(COIL_POS 쪽)에서 받는다** — 버튼을 누르면 하드웨어로 끊긴다 |
 

@@ -4,7 +4,131 @@
 	(generator_version "10.0")
 	(uuid aedba2ea-be51-44ed-a6a1-31577e903d42)
 	(paper "A2")
+(title_block (title "Power board (2)") (date "2026-12-17") (rev "2.0"))
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -5786,7 +5910,7 @@
 				)
 			)
 		)
-		(property "Value" "50N06"
+		(property "Value" "AOD66923"
 			(at 85.09 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5869,7 +5993,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "220n 50V"
 			(at 72.39 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5950,7 +6074,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470u 50V"
+		(property "Value" "330u 63V"
 			(at 113.03 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8566,7 +8690,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ43CA"
+		(property "Value" "SMBJ33CA"
 			(at 57.15 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8645,7 +8769,7 @@
 				)
 			)
 		)
-		(property "Value" "ME50P06-G"
+		(property "Value" "HSU0195A"
 			(at 85.09 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8965,7 +9089,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BSS138"
+		(property "Value" "BSS123"
 			(at 100.33 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9545,7 +9669,7 @@
 				)
 			)
 		)
-		(property "Value" "50N06"
+		(property "Value" "AOD66923"
 			(at 129.54 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9628,7 +9752,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "220n 50V"
 			(at 118.11 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17942,7 +18066,7 @@
 				)
 			)
 		)
-		(property "Value" "453"
+		(property "Value" "374"
 			(at 259.08 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19226,7 +19350,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Zener")
+		(lib_id "Device:D_TVS")
 		(at 193.04 340.36 90)
 		(unit 1)
 		(body_style 1)
@@ -19246,7 +19370,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ43A"
+		(property "Value" "SMBJ33CA"
 			(at 195.58 340.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21196,7 +21320,7 @@
 				)
 			)
 		)
-		(property "Value" "5A 125V"
+		(property "Value" "7A 125V"
 			(at 43.18 375.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21354,7 +21478,7 @@
 				)
 			)
 		)
-		(property "Value" "2A 63V"
+		(property "Value" "3A 63V"
 			(at 154.94 375.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23854,7 +23978,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470u 50V"
+		(property "Value" "330u 63V"
 			(at 106.68 340.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26440,6 +26564,1335 @@
 			(type default)
 		)
 		(uuid "3ff1f75b-a9c2-4b72-b352-e0895732a708")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 30.48 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8edcb533-34fd-4985-b03d-a16f72163e2b")
+		(property "Reference" "C38"
+			(at 32.98 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n 100V"
+			(at 32.98 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 30.48 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 30.48 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2cad934f-5891-42db-af1d-6c45e898286e")
+		)
+		(pin "2"
+			(uuid "8a3b8d30-c8fe-401c-86a0-508d4882c378")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "C38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VBAT_F"
+		(at 30.48 407.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "76d21c75-4ad4-444b-ae66-e5bf5cd9cd39")
+	)
+	(label "GND"
+		(at 30.48 415.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c424a5e-226f-4765-8fdb-530ded1f36ad")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 40.64 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "36741d24-725f-4ce7-9d94-4087ab750ddb")
+		(property "Reference" "C39"
+			(at 43.14 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n 100V"
+			(at 43.14 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 40.64 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71ed21af-de4c-41a4-83cc-90789fba7d47")
+		)
+		(pin "2"
+			(uuid "b75fed2e-d488-4b31-b690-e22955634f63")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "C39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CHG_A"
+		(at 40.64 407.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "33368774-103c-4f5f-9ec3-a8ba42929c1c")
+	)
+	(label "GND"
+		(at 40.64 415.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e288486-5f46-46f6-b3de-2853f487a65a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 50.80 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4cae601e-fa5f-4c51-aead-b0a239c00d93")
+		(property "Reference" "C40"
+			(at 53.30 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n 100V"
+			(at 53.30 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 50.80 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.80 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.80 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "212306d8-2bea-484a-aafa-b11f41f6639f")
+		)
+		(pin "2"
+			(uuid "269503b9-e187-4770-b298-357da7150499")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "C40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CHG_K"
+		(at 50.80 407.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8e7d649-a706-4ea0-b839-a9460157f165")
+	)
+	(label "GND"
+		(at 50.80 415.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "24ad5f81-fd87-4f36-bc5b-0d4a3f420e47")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 60.96 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "15c88239-095b-424a-af15-bec4878edd19")
+		(property "Reference" "TP1"
+			(at 63.46 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V12"
+			(at 63.46 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 60.96 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c90cc2a2-0108-46d6-ad32-8e5057609454")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "V12"
+		(at 60.96 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b796ae3-71ef-41ab-aeb9-8a8d1f0894d5")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 71.12 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "345d1849-35d9-45d6-9e0d-4c703eb47e8f")
+		(property "Reference" "TP2"
+			(at 73.62 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 73.62 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 71.12 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 71.12 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "afa22bb6-7167-4c99-b824-da0f8f19484b")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+3V3"
+		(at 71.12 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0c26ec68-0c5b-4416-8f21-95f03a625f5e")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 81.28 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "5ce88493-0dd5-4014-9914-c1dadd632e14")
+		(property "Reference" "TP3"
+			(at 83.78 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VT"
+			(at 83.78 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 81.28 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4f12155-a285-4fba-8b2c-be4c3af5fab7")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VT"
+		(at 81.28 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a26dbb3e-d28c-4426-8608-e0a60bc1b847")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 91.44 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "7e31fb71-bd27-4fb2-8016-2062a64d2911")
+		(property "Reference" "TP4"
+			(at 93.94 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BK_VCC"
+			(at 93.94 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 91.44 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ffca6375-0ad8-4323-a307-b8f7169e46ee")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BK_VCC"
+		(at 91.44 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2a386a7-daf5-484f-a327-59ae4a30ac4f")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 101.60 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "9f2ed29a-7454-4823-a8d5-d024400dc10e")
+		(property "Reference" "TP5"
+			(at 104.10 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BK_SW"
+			(at 104.10 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 101.60 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.60 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.60 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "23bd538c-4262-48c7-9f93-1992e5d39f14")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BK_SW"
+		(at 101.60 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "175c6551-4134-419c-8612-3ae1237c88a3")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 111.76 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2208dd10-c474-4da7-a958-9eb58461fe32")
+		(property "Reference" "TP6"
+			(at 114.26 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BK_EN"
+			(at 114.26 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 111.76 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "185f1eef-0faa-476b-bc37-192f6413b247")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BK_EN"
+		(at 111.76 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f421522-1ccf-4fd2-b339-4c936ca9024a")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 132.08 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "21e121cb-cf96-464d-a89b-ac57bf302c10")
+		(property "Reference" "TP8"
+			(at 134.58 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Q2_G"
+			(at 134.58 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 132.08 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 132.08 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e292dba2-d8d2-4528-8a75-9fd2e63ae913")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q2_G"
+		(at 132.08 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "24d559d5-68dc-40c1-b3f8-ba7817cac828")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 142.24 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "18aa3bc6-7f7e-49ed-8971-386d37a97ec8")
+		(property "Reference" "TP9"
+			(at 144.74 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Q3_G"
+			(at 144.74 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 142.24 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dc50efd4-0829-4969-964e-db1016ab73ed")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q3_G"
+		(at 142.24 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4359b48c-d944-475f-95da-172ce18d69fd")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 152.40 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "55d10042-cbfc-4dd6-8f5c-7035748c8587")
+		(property "Reference" "TP10"
+			(at 154.90 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHG_A"
+			(at 154.90 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 152.40 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.40 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.40 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b6e7c6d2-4680-419e-92b6-d6c1d8ec016f")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CHG_A"
+		(at 152.40 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c213271-62b8-4dde-8188-47bb747a155a")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 162.56 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "91488f0a-40ac-4036-8440-faf0835d995e")
+		(property "Reference" "TP11"
+			(at 165.06 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHG_K"
+			(at 165.06 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 162.56 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9896e162-c590-419c-a687-62b1fa80f3fb")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CHG_K"
+		(at 162.56 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a25d9f12-16e8-46b1-a74d-e5e9ee6e3ab1")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 172.72 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "390cb81c-147a-4904-a7b9-929a65f93182")
+		(property "Reference" "TP12"
+			(at 175.22 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.22 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 172.72 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 172.72 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fb0d23f6-b201-460e-a510-ce4919eaf31f")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "GND"
+		(at 172.72 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2232fed8-84bc-4b6b-9aa9-e32de29165bd")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 182.88 411.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "343ee7ae-ae8d-41b8-9c28-c733976010c0")
+		(property "Reference" "TP13"
+			(at 185.38 410.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.38 412.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 182.88 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 411.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0ee7bd2b-8708-4513-a3cb-ab8df68354e4")
+		)
+		(instances
+			(project "humanoid-power-board"
+				(path "/aedba2ea-be51-44ed-a6a1-31577e903d42"
+					(reference "TP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "GND"
+		(at 182.88 411.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "987e6f59-6f58-40f8-b2b9-8c26e99859df")
 	)
 	(sheet_instances
 		(path "/"

@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-12-17T13:18:18+09:00*%
-%TF.ProjectId,humanoid-power-board-v2,68756d61-6e6f-4696-942d-706f7765722d,rev?*%
+%TF.CreationDate,2026-12-17T17:04:36+09:00*%
+%TF.ProjectId,humanoid-power-board-v2,68756d61-6e6f-4696-942d-706f7765722d,2.0*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-17 13:18:18*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-17 17:04:36*
 %MOMM*%
 %LPD*%
 G01*

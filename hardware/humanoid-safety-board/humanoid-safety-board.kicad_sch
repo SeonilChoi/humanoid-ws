@@ -4,6 +4,7 @@
 	(generator_version "10.0")
 	(uuid e644a8d2-efd9-4dcd-a212-01e95a543895)
 	(paper "A2")
+(title_block (title "Safety MCU board (1)") (date "2026-12-17") (rev "1.0"))
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
@@ -10116,7 +10117,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 25V"
 			(at 172.72 51.054 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16028,7 +16029,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NUP2105L"
+		(property "Value" "NUP3105L"
 			(at 515.62 49.276 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16051,7 +16052,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP3105L-D.PDF"
 			(at 518.795 62.865 0)
 			(hide yes)
 			(show_name no)
@@ -16062,7 +16063,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+		(property "Description" "Dual line CAN bus ESD protector, 32 V standoff (NUP3105L)"
 			(at 515.62 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -16703,7 +16704,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NUP2105L"
+		(property "Value" "NUP3105L"
 			(at 515.62 119.126 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16726,7 +16727,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP3105L-D.PDF"
 			(at 518.795 132.715 0)
 			(hide yes)
 			(show_name no)
@@ -16737,7 +16738,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+		(property "Description" "Dual line CAN bus ESD protector, 32 V standoff (NUP3105L)"
 			(at 515.62 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -17378,7 +17379,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NUP2105L"
+		(property "Value" "NUP3105L"
 			(at 515.62 188.976 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17401,7 +17402,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP3105L-D.PDF"
 			(at 518.795 202.565 0)
 			(hide yes)
 			(show_name no)
@@ -17412,7 +17413,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+		(property "Description" "Dual line CAN bus ESD protector, 32 V standoff (NUP3105L)"
 			(at 515.62 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -22653,16 +22654,6 @@
 		)
 		(uuid "2996bf04-277c-4f34-8de7-56f63cfeade4")
 	)
-	(label "+3V3"
-		(at 100.33 237.49 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f9b6dfe9-a4a9-42c5-be26-72ab480a5cf0")
-	)
 	(label "UART_TX_EXT"
 		(at 107.95 245.11 0)
 		(effects
@@ -22712,16 +22703,6 @@
 			(justify left bottom)
 		)
 		(uuid "5edbb841-9f09-402e-b13f-39af800fbbb4")
-	)
-	(label "+3V3"
-		(at 139.7 237.49 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a6cf1a80-2ec2-4dfc-a2b0-dec1edbceef4")
 	)
 	(label "ESTOP_OK"
 		(at 147.32 245.11 0)
@@ -22875,16 +22856,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 240.03) (xy 100.33 237.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "426410a9-5b95-40bb-bd55-b40755cf25b4")
-	)
-	(wire
-		(pts
 			(xy 105.41 245.11) (xy 107.95 245.11)
 		)
 		(stroke
@@ -22932,16 +22903,6 @@
 			(type default)
 		)
 		(uuid "955c7394-7035-4479-a5b2-d345952fc627")
-	)
-	(wire
-		(pts
-			(xy 139.7 240.03) (xy 139.7 237.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ba2be03-f80f-450f-a09b-102bb573d5b7")
 	)
 	(wire
 		(pts
@@ -28361,7 +28322,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "270"
 			(at 533.4 376.174 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33006,6 +32967,14 @@
 			(type default)
 		)
 		(uuid "24e83c6b-9860-4d1a-a6d6-becd08d84996")
+	)
+	(no_connect
+		(at 100.33 240.03)
+		(uuid "428c79f3-05a7-4c3b-aa05-d27b2d39d319")
+	)
+	(no_connect
+		(at 139.7 240.03)
+		(uuid "d9572df8-c469-4614-a11a-5309e3769127")
 	)
 	(sheet_instances
 		(path "/"

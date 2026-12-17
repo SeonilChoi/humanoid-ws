@@ -1,8 +1,16 @@
 (version 1)
 
-# M6 bolt pads (J1 VIN, J2 GND): ring lugs, washers and nuts overlap the area
-# around the pad on both sides. No copper of another net within 3.5 mm of the
-# pad edge (pad 11 mm -> 18 mm free circle).
+# REDCUBE M6 press-fit terminals (J1 VIN, J2 GND): no copper of another net
+# within 3.5 mm of a press-fit pad, so nothing of another net lies under the
+# 10 x 10 mm brass body.
 (rule "bolt lug clearance"
   (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && A.NetName != B.NetName")
   (constraint clearance (min 3.5mm)))
+
+# M3 mounting holes (MH*): no copper of any net within 2.4 mm of the hole
+# edge (4 mm from the centre: washer 7 mm + margin). Screws and standoffs
+# are metal; solder mask alone is not insulation. Rule areas in the
+# board enforce the same on all layers.
+(rule "M3 hole washer keepout"
+  (condition "A.memberOfFootprint('MH*')")
+  (constraint hole_clearance (min 2.4mm)))

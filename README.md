@@ -25,6 +25,7 @@
 | 2 | [system-architecture.md](docs/system-architecture.md) | 전체 구조. 문서 첫머리의 목차에 무엇부터 읽을지 적어 두었다 |
 | 3 | [test-stages.md](docs/test-stages.md) | 어느 환경에서 어떤 순서로 시험하는지 |
 | 4 | [criteria.md](docs/criteria.md) | 단계별 완료 기준 |
+| 5 | [robots/roadmap.md](docs/robots/roadmap.md) | 로봇 세대(ARTI-H1 → H2 → H3)와 세대 안의 단계. 단계마다 실물 결과물 |
 
 ### 2. 역할별로 더 볼 문서
 
