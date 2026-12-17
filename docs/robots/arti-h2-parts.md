@@ -1,6 +1,6 @@
 # ARTI-H2 구매 목록
 
-ARTI-H2에 붙이거나 사야 하는 부품이다. 로봇 구성은 [arti-h2.md](arti-h2.md)에 있다. 두 로봇이 같이 쓰는 부품(직접 만드는 보드, 비상정지 장치 등)은 여기에 적고, [arti-h1-parts.md](arti-h1-parts.md)에서 가리킨다.
+ARTI-H2에 붙이거나 사야 하는 부품이다. 로봇 구성은 [arti-h2.md](arti-h2.md)에 있다. 직접 만드는 보드는 ARTI-H2부터 쓴다(D40). 두 로봇이 같이 쓰는 부품(비상정지 장치 등)은 여기에 적고, [arti-h1-parts.md](arti-h1-parts.md)에서 가리킨다.
 
 상태: **미정**(조건만 있음) / **후보**(제품을 골랐지만 확정 전) / **확정** / **주문** / **받음** / **있음**(이미 가진 것).
 
@@ -12,17 +12,18 @@ ARTI-H2에 붙이거나 사야 하는 부품이다. 로봇 구성은 [arti-h2.md
 
 | 보드 | 조건 (근거) | 수량 | 상태 |
 |---|---|---|---|
-| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 로봇당 1 (+예비 1) | 설계 완료, 컨택터 관련 변경 반영 중 |
-| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 로봇당 1 (+예비 1) | 설계 완료, 주문 전 |
-| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 계획 대기 |
-| ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) | 1 (+예비) | 계획 대기 |
+| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관. ARTI-H1 경험으로 고친 뒤 주문 |
+| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) | 1 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-C 제동 초퍼 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) 3a장. 문턱 값은 ARTI-H2용으로 다시 정함(지금 설계는 7S 전용) | 1 (+예비) | 보관, ARTI-H2 기준값으로 고친 뒤 주문 |
 | CAN 인터페이스 (4채널) | 다리 3채널 + 팔 1채널 (D12). **CANable**(USB-CAN)을 버스마다 1개. 전용 CAN 보드는 만들지 않는다. 모터 도착 후 버스 부하를 실측한다 | 4 | 결정 |
 
-- PCB 제작처의 최소 수량(보통 5장)이 있으므로 두 로봇 몫과 예비를 한 번에 주문한다.
+- **자체 보드는 ARTI-H2부터 쓴다(D40).** ARTI-H1은 시판 부품과 ESP32 서브 보드로 하고, 거기서 배운 것을 반영해 고친 뒤 주문한다([roadmap.md](roadmap.md) E-L4). PCB 제작처의 최소 수량(보통 5장)으로 예비를 함께 받는다.
 
 ## 따로 구해 보내는 부품 (PCB 조립처 재고에 없음)
 
-PCB 조립처 재고에 없어 따로 사서 조립처에 보내거나(위탁) 직접 납땜해야 하는 보드 부품이다. 두 로봇 몫과 예비를 함께 산다. 2026-12-16 확인.
+PCB 조립처 재고에 없어 따로 사서 조립처에 보내거나(위탁) 직접 납땜해야 하는 보드 부품이다. 보드를 주문할 때(ARTI-H2) 예비와 함께 산다. 2026-12-16 확인. 주문 시점에 재고를 다시 본다.
 
 | 보드 | 부품 | 이유 | 수량 (보드당) | 상태 |
 |---|---|---|---|---|

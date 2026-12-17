@@ -1,5 +1,7 @@
 # 안전 MCU 보드: 요구 사항과 회로 기준
 
+> **상태 (2026-12-17, D40)**: 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). **주문하지 않고 보관한다.** 첫 세대 ARTI-H1은 시판 MCU 서브 보드로 하고, 이 보드는 ARTI-H2부터 쓴다([robots/roadmap.md](../robots/roadmap.md) E-L4). 다시 꺼낼 때 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다.
+
 독립 안전 계층 보드의 **요구 사항과 회로 설계 기준**이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(독립 안전 계층, LiDAR와 ToF, 정지 방법), 위험 분석은 [safety-concept.md](../safety-concept.md), 메시지는 [interfaces.md](../interfaces.md) I4에 있다. 다른 보드는 [power-board.md](power-board.md)(② 전원·제어 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다.
 
 - **상태 (2026-12-16)**: 설계 완료(DRC 오류 0, 미배선 0, 제조 파일 있음), 주문 전. 주문 전 변경(코일 MOSFET 교체, 클램프 미장착, 프리차지 출력, 정지 신호선 되읽기, 테스트 패드)과 확인 항목(11장)을 반영하는 중이다. 반영 후 설계를 동결하고 주문한다. 설계 결과, 핀 맵, 가정의 확인 결과는 `hardware/humanoid-safety-board/`의 `PINMAP.md`와 `DESIGN_NOTES.md`에 있다.

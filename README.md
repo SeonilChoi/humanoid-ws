@@ -64,6 +64,9 @@ flowchart TD
     TS --> CR
     DEC[decisions.md<br/>결정 기록] -.-> ARCH
     HW --> RB[robots/로봇이름.md<br/>로봇별 문서]
+    CL --> RM[robots/roadmap.md<br/>요소별 로드맵과 세대]
+    RM --> RB
+    RM --> TS
     TS --> JN[humanoid-journals<br/>논문 원고와 계획, 비공개]
     RB --> JN
     OP --> PP[humanoid-people<br/>등록 인물, 비공개]
