@@ -1,6 +1,6 @@
 # ② 전원·제어 보드: 회로 기준
 
-> **상태 (2026-12-17, D40)**: 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). **주문하지 않고 보관한다.** 첫 세대 ARTI-H1은 시판 MCU 서브 보드로 하고, 이 보드는 ARTI-H2부터 쓴다([robots/roadmap.md](../robots/roadmap.md) E-L4). 다시 꺼낼 때 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다.
+> **상태 (2026-12-17, D40)**: 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). **주문하지 않고 보관한다.** 첫 세대 ARTI-H1은 시판 MCU 서브 보드로 하고, 이 보드는 ARTI-H2부터 쓴다([robots/roadmap.md](../robots/roadmap.md) E4). 다시 꺼낼 때 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다.
 
 두 로봇이 함께 쓰는 **작은 전류 전원 보드**의 회로 설계 기준이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(하드웨어 운영: 배터리 잔량, BMS, 전원 분리)과 9장(충전대 설계 목표), [hardware.md](../hardware.md), [interfaces.md](../interfaces.md) I6에 있다. 보드 구성 결정은 [decisions.md](../decisions.md) D31이다. 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다. 로봇별 배선은 [robots/arti-h1.md](../robots/arti-h1.md), [robots/arti-h2.md](../robots/arti-h2.md)에 있다.
 
