@@ -7367,7 +7367,7 @@
 			)
 		)
 	)
-	(label "VBAT_IN"
+	(label "GND"
 		(at 22.86 39.37 180)
 		(effects
 			(font
@@ -7377,7 +7377,7 @@
 		)
 		(uuid "ac914c13-c2ff-433f-9f60-700597947df7")
 	)
-	(label "GND"
+	(label "VBAT_IN"
 		(at 22.86 41.91 180)
 		(effects
 			(font
@@ -10327,7 +10327,7 @@
 			)
 		)
 	)
-	(label "CHG_RAW"
+	(label "GND"
 		(at 22.86 170.18 180)
 		(effects
 			(font
@@ -10337,7 +10337,7 @@
 		)
 		(uuid "06cdefb5-fe79-4cb5-acac-7f140b6668b3")
 	)
-	(label "GND"
+	(label "CHG_RAW"
 		(at 22.86 172.72 180)
 		(effects
 			(font
@@ -10737,7 +10737,7 @@
 		)
 		(uuid "ea23ca6f-8803-4206-bfc3-b990e0d49829")
 	)
-	(label "GND"
+	(label "CHG_OUT"
 		(at 177.8 162.56 180)
 		(effects
 			(font
@@ -11287,16 +11287,8 @@
 		)
 		(uuid "1b4e8f8e-913c-4d42-a3be-765aad29e6ab")
 	)
-	(wire
-		(pts
-			(xy 180.33999999999997 160.02) (xy 166.37 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bca682b6-c33f-457d-a511-6d90ac1b4ccb")
-	)
+	(wire (pts (xy 180.34 160.02) (xy 177.8 160.02)) (stroke (width 0) (type default)) (uuid "72935783-3209-4a9f-9ecb-feb11ebfddca"))
+	(label "GND" (at 177.8 160.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6c1bff1b-ec4a-44f7-8e7c-c5cc9b639966"))
 	(wire
 		(pts
 			(xy 180.33999999999997 162.56) (xy 177.8 162.56)

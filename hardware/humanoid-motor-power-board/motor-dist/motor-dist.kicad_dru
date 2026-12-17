@@ -1,0 +1,8 @@
+(version 1)
+
+# M6 bolt pads (J1 VIN, J2 GND): ring lugs, washers and nuts overlap the area
+# around the pad on both sides. No copper of another net within 3.5 mm of the
+# pad edge (pad 11 mm -> 18 mm free circle).
+(rule "bolt lug clearance"
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && A.NetName != B.NetName")
+  (constraint clearance (min 3.5mm)))

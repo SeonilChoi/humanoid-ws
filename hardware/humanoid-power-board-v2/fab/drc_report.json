@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-16T18:40:04",
+    "date": "2026-12-17T13:18:20",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -30,38 +30,7 @@
         "exclusion"
     ],
     "kicad_version": "10.0.8",
-    "schematic_parity": [
-        {
-            "description": "Extra footprint",
-            "items": [
-                {
-                    "description": "풋프린트 MH6",
-                    "pos": {
-                        "x": 196.0,
-                        "y": 149.34
-                    },
-                    "uuid": "74029b7a-1b00-4866-8b35-621588d2830e"
-                }
-            ],
-            "severity": "warning",
-            "type": "extra_footprint"
-        },
-        {
-            "description": "Extra footprint",
-            "items": [
-                {
-                    "description": "풋프린트 MH5",
-                    "pos": {
-                        "x": 196.0,
-                        "y": 82.34
-                    },
-                    "uuid": "90c98e4e-9155-46e3-9454-6fd8e9cbf3c1"
-                }
-            ],
-            "severity": "warning",
-            "type": "extra_footprint"
-        }
-    ],
+    "schematic_parity": [],
     "source": "humanoid-power-board-v2.kicad_pcb",
     "unconnected_items": [],
     "violations": [
@@ -204,12 +173,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J2 on F.Silkscreen",
@@ -227,12 +196,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J2 on F.Silkscreen",
@@ -250,12 +219,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J2 on F.Silkscreen",
@@ -273,12 +242,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J16 on F.Silkscreen",
@@ -296,12 +265,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J16 on F.Silkscreen",
@@ -319,12 +288,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J16 on F.Silkscreen",
@@ -342,12 +311,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J14 on F.Silkscreen",
@@ -365,12 +334,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J14 on F.Silkscreen",
@@ -388,12 +357,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J14 on F.Silkscreen",
@@ -411,12 +380,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J3 on F.Silkscreen",
@@ -434,12 +403,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J3 on F.Silkscreen",
@@ -457,12 +426,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J3 on F.Silkscreen",
@@ -480,12 +449,35 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
+                },
+                {
+                    "description": "MH4 의 참조 필드",
+                    "pos": {
+                        "x": 196.0,
+                        "y": 73.19
+                    },
+                    "uuid": "83ca7e32-9134-48c4-95d2-d7e80db70e10"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 73.34
+                    },
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J7 on F.Silkscreen",
@@ -503,12 +495,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J7 on F.Silkscreen",
@@ -526,12 +518,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J7 on F.Silkscreen",
@@ -549,35 +541,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
                         "x": 100.0,
-                        "y": 78.34
+                        "y": 73.34
                     },
-                    "uuid": "a4321d5e-f5e3-4f3f-8d7d-541b46502536"
-                },
-                {
-                    "description": "MH5 의 참조 필드",
-                    "pos": {
-                        "x": 196.0,
-                        "y": 78.19
-                    },
-                    "uuid": "6a9211d9-50ab-4aaf-9ad8-d95487741d67"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "세그먼트 (Edge.Cuts)",
-                    "pos": {
-                        "x": 200.0,
-                        "y": 78.34
-                    },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J15 on F.Silkscreen",
@@ -595,12 +564,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J15 on F.Silkscreen",
@@ -618,12 +587,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 78.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "e7f882e9-21db-4775-b4be-a99124706488"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J15 on F.Silkscreen",
@@ -641,12 +610,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
                         "x": 100.0,
-                        "y": 153.34
+                        "y": 73.34
                     },
-                    "uuid": "f97c04ae-2866-4f14-94c3-e18503af3a8e"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J1 on F.Silkscreen",
@@ -664,12 +633,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
                         "x": 100.0,
-                        "y": 153.34
+                        "y": 73.34
                     },
-                    "uuid": "f97c04ae-2866-4f14-94c3-e18503af3a8e"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J1 on F.Silkscreen",
@@ -687,12 +656,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J9 on F.Silkscreen",
@@ -710,12 +679,12 @@
             "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 (Edge.Cuts)",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 200.0,
-                        "y": 153.34
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "ca0daf1c-528c-4ce5-b088-1399bcae5a37"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
                     "description": "세그먼트 of J9 on F.Silkscreen",
@@ -730,92 +699,46 @@
             "type": "silk_edge_clearance"
         },
         {
-            "description": "Silkscreen clearance",
+            "description": "Silkscreen clipped by board edge",
             "items": [
                 {
-                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "description": "직사각형 (Edge.Cuts)",
                     "pos": {
-                        "x": 143.6,
-                        "y": 99.738
+                        "x": 100.0,
+                        "y": 73.34
                     },
-                    "uuid": "de02f57e-419a-4b24-bab8-4f90c7378fa3"
+                    "uuid": "94b75e7d-8b0e-4660-a544-0f023de781c4"
                 },
                 {
-                    "description": "C30 의 참조 필드",
+                    "description": "MH2 의 참조 필드",
                     "pos": {
-                        "x": 143.7,
-                        "y": 100.0
+                        "x": 104.0,
+                        "y": 73.19
                     },
-                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                    "uuid": "6d88e1e7-8bb7-47da-a57a-4920a63cbb4d"
                 }
             ],
             "severity": "warning",
-            "type": "silk_overlap"
+            "type": "silk_edge_clearance"
         },
         {
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "description": "MH1 의 참조 필드",
                     "pos": {
-                        "x": 143.64,
-                        "y": 99.938
+                        "x": 104.0,
+                        "y": 145.19
                     },
-                    "uuid": "e52102da-fc1d-4c17-a0e4-97503fcbd7ff"
+                    "uuid": "102639a7-38b7-4907-951a-14b0dab4df48"
                 },
                 {
-                    "description": "C30 의 참조 필드",
+                    "description": "PCB 텍스트 'SWITCH OFF' (F.Silkscreen)",
                     "pos": {
-                        "x": 143.7,
-                        "y": 100.0
+                        "x": 109.0,
+                        "y": 144.2
                     },
-                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "세그먼트 of C3 on F.Silkscreen",
-                    "pos": {
-                        "x": 143.68,
-                        "y": 100.201
-                    },
-                    "uuid": "4336463e-f694-4b92-9fc0-4c275be4148c"
-                },
-                {
-                    "description": "C30 의 참조 필드",
-                    "pos": {
-                        "x": 143.7,
-                        "y": 100.0
-                    },
-                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "세그먼트 of C3 on F.Silkscreen",
-                    "pos": {
-                        "x": 143.56,
-                        "y": 99.57
-                    },
-                    "uuid": "253735be-6f1c-4c0f-859a-407b8527eaf8"
-                },
-                {
-                    "description": "C30 의 참조 필드",
-                    "pos": {
-                        "x": 143.7,
-                        "y": 100.0
-                    },
-                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                    "uuid": "ea41e439-42d6-4911-8ddf-18b21ab60de5"
                 }
             ],
             "severity": "warning",
@@ -969,6 +892,98 @@
                         "y": 99.423
                     },
                     "uuid": "17953367-3bd6-4f64-ab23-000516564cfe"
+                },
+                {
+                    "description": "C30 의 참조 필드",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 100.0
+                    },
+                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 99.738
+                    },
+                    "uuid": "de02f57e-419a-4b24-bab8-4f90c7378fa3"
+                },
+                {
+                    "description": "C30 의 참조 필드",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 100.0
+                    },
+                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 143.64,
+                        "y": 99.938
+                    },
+                    "uuid": "e52102da-fc1d-4c17-a0e4-97503fcbd7ff"
+                },
+                {
+                    "description": "C30 의 참조 필드",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 100.0
+                    },
+                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 143.68,
+                        "y": 100.201
+                    },
+                    "uuid": "4336463e-f694-4b92-9fc0-4c275be4148c"
+                },
+                {
+                    "description": "C30 의 참조 필드",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 100.0
+                    },
+                    "uuid": "f3478f32-a934-4985-a6f5-1a041aca464c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 143.56,
+                        "y": 99.57
+                    },
+                    "uuid": "253735be-6f1c-4c0f-859a-407b8527eaf8"
                 },
                 {
                     "description": "C30 의 참조 필드",
@@ -1400,29 +1415,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "F2 의 참조 필드",
-                    "pos": {
-                        "x": 133.6,
-                        "y": 134.97
-                    },
-                    "uuid": "808a0c6d-7800-4f39-a122-662a87a7e4cf"
-                },
-                {
-                    "description": "패드 3 [/CHG_A]의 U3 위F.Cu",
-                    "pos": {
-                        "x": 134.2625,
-                        "y": 134.55
-                    },
-                    "uuid": "df58a272-f62c-4fbe-80c1-d98452348582"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "C32 의 참조 필드",
                     "pos": {
                         "x": 155.8,
@@ -1561,6 +1553,29 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "F2 의 참조 필드",
+                    "pos": {
+                        "x": 133.6,
+                        "y": 134.97
+                    },
+                    "uuid": "808a0c6d-7800-4f39-a122-662a87a7e4cf"
+                },
+                {
+                    "description": "패드 3 [/CHG_A]의 U3 위F.Cu",
+                    "pos": {
+                        "x": 134.2625,
+                        "y": 134.55
+                    },
+                    "uuid": "df58a272-f62c-4fbe-80c1-d98452348582"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "D5 의 참조 필드",
                     "pos": {
                         "x": 120.2,
@@ -1653,75 +1668,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "C26 의 참조 필드",
-                    "pos": {
-                        "x": 163.17,
-                        "y": 107.5
-                    },
-                    "uuid": "9f24060f-4328-4e24-9179-3f526b998ddd"
-                },
-                {
-                    "description": "패드 1 [/BK_SW]의 R37 위F.Cu",
-                    "pos": {
-                        "x": 162.6,
-                        "y": 108.4125
-                    },
-                    "uuid": "cb6c4e63-a5d6-4256-b1f2-f01ab67e9a89"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Q8 의 참조 필드",
-                    "pos": {
-                        "x": 162.4,
-                        "y": 106.5
-                    },
-                    "uuid": "fa2e6c3a-f381-4395-873f-1913767b22c7"
-                },
-                {
-                    "description": "패드 2 [/BK_SN]의 R37 위F.Cu",
-                    "pos": {
-                        "x": 162.6,
-                        "y": 106.5875
-                    },
-                    "uuid": "5b43471f-4fe7-4860-83d3-bd926659a119"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "C26 의 참조 필드",
-                    "pos": {
-                        "x": 163.17,
-                        "y": 107.5
-                    },
-                    "uuid": "9f24060f-4328-4e24-9179-3f526b998ddd"
-                },
-                {
-                    "description": "패드 2 [/BK_SN]의 R37 위F.Cu",
-                    "pos": {
-                        "x": 162.6,
-                        "y": 106.5875
-                    },
-                    "uuid": "5b43471f-4fe7-4860-83d3-bd926659a119"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "F6 의 참조 필드",
                     "pos": {
                         "x": 180.0,
@@ -1736,6 +1682,29 @@
                         "y": 100.2
                     },
                     "uuid": "c3543325-2ae6-468f-92f8-3c6e19ea2a5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "C26 의 참조 필드",
+                    "pos": {
+                        "x": 163.17,
+                        "y": 107.5
+                    },
+                    "uuid": "9f24060f-4328-4e24-9179-3f526b998ddd"
+                },
+                {
+                    "description": "패드 2 [/BK_SN]의 R37 위F.Cu",
+                    "pos": {
+                        "x": 162.6,
+                        "y": 106.5875
+                    },
+                    "uuid": "5b43471f-4fe7-4860-83d3-bd926659a119"
                 }
             ],
             "severity": "warning",
@@ -1782,6 +1751,52 @@
                         "y": 97.2
                     },
                     "uuid": "537057f5-baae-4392-9e97-2cc9846f1c1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "C26 의 참조 필드",
+                    "pos": {
+                        "x": 163.17,
+                        "y": 107.5
+                    },
+                    "uuid": "9f24060f-4328-4e24-9179-3f526b998ddd"
+                },
+                {
+                    "description": "패드 1 [/BK_SW]의 R37 위F.Cu",
+                    "pos": {
+                        "x": 162.6,
+                        "y": 108.4125
+                    },
+                    "uuid": "cb6c4e63-a5d6-4256-b1f2-f01ab67e9a89"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Q8 의 참조 필드",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 106.5
+                    },
+                    "uuid": "fa2e6c3a-f381-4395-873f-1913767b22c7"
+                },
+                {
+                    "description": "패드 2 [/BK_SN]의 R37 위F.Cu",
+                    "pos": {
+                        "x": 162.6,
+                        "y": 106.5875
+                    },
+                    "uuid": "5b43471f-4fe7-4860-83d3-bd926659a119"
                 }
             ],
             "severity": "warning",
