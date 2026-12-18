@@ -8,7 +8,7 @@ void safety_default_cfg(safety_cfg_t *c) {
     c->t_on_ms = 300;
     c->t_drop_ms = 20;
     c->t_off_ms = 3000;       /* driver capacitors decay; measure in B2 */
-    c->v_low_mv = 23000;
+    c->v_low_mv = 19800;      /* 6S: 3.3 V per cell */
     c->tof_stop_mm = 400;
     c->tof_timeout_ms = 300;
 }
