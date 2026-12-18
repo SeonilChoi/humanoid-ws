@@ -1,45 +1,31 @@
 # humanoid-ws
 
-이 작업 공간은 이족 휴머노이드 로봇을 제어한다. Claude는 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다.
+이족 휴머노이드 로봇을 제어하는 작업 공간이다. Claude는 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다.
 
 ## 대상 플랫폼
 
-- **기준은 이족 보행 휴머노이드 로봇이다.** 시스템은 특정 로봇에 묶이지 않는다.
-- 로봇마다 다른 것(관절 수, 모터, 센서, 제한값, 정책)은 로봇별 설정 파일과 로봇별 문서에 둔다. 공통 문서에는 로봇 이름이나 부품 이름을 쓰지 않는다.
-- **기준 문서는 `docs/roadmap.md`다.** 요소별 커리큘럼과 세대(ARTI-H1 → ARTI-H2 → ARTI-H3)를 정한다. 로드맵만 예외로 로봇 이름을 쓴다.
-- 로봇별 문서(구매 목록 포함)는 그 세대 브랜치(`arti-h1`, `arti-h2`, `arti-h3`)의 `docs/robot.md`에, 보드와 펌웨어는 그 브랜치의 `docs/boards/`, `hardware/`, `firmware/`에 둔다. `main`에는 로드맵과 공통 문서만 둔다.
+- 기준은 이족 보행 휴머노이드 로봇이고, 특정 로봇에 묶이지 않는다. 로봇마다 다른 것(관절 수, 모터, 센서, 제한값, 정책)은 로봇별 설정과 로봇별 문서에 둔다.
+- 공통 문서에는 로봇 이름이나 부품 이름을 쓰지 않는다. 예외는 기준 문서인 `docs/roadmap.md`(요소별 커리큘럼과 세대 ARTI-H1 → ARTI-H2 → ARTI-H3)뿐이다.
+- `main`에는 로드맵과 공통 문서만 둔다. 로봇별 문서(구매 목록 포함)는 세대 브랜치(`arti-h1`, `arti-h2`, `arti-h3`)의 `docs/robot.md`에, 보드와 펌웨어는 그 브랜치의 `docs/boards/`, `hardware/`, `firmware/`에 둔다.
 
-## humanoid-controller
+## 구성 요소
 
-하드웨어(예: 모터, IMU, 조이스틱)를 제어하고, 학습된 ONNX 정책을 실행한다. 명령 중재(모드, 조이스틱 우선)와 정책 전환도 여기서 한다.
-
-## humanoid-llm-gateway
-
-LLM 게이트웨이다. Claude와 로봇 사이의 관문으로, Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다.
-
-## humanoid-behavior
-
-행동 관리자다. 로봇 온보드에서 도는 상태 머신으로, Claude가 요청한 작업을 받아 언제, 어떻게, 해도 되는지를 정하고, 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 여기에 있다.
-
-## humanoid-interfaces
-
-구성 요소들이 함께 쓰는 메시지 정의다(조이스틱 형식 명령, 작업 이벤트, 현황 알림, 메시지 버전). humanoid-llm-gateway, humanoid-behavior, humanoid-controller, humanoid-sim, humanoid-ui가 모두 이 정의를 가져다 쓴다. 메시지를 바꿀 때는 여기만 고친다.
-
-## humanoid-ui
-
-운영자 웹 화면이다. 로봇 상태를 보여 주고, 텍스트 명령을 Claude에게 보낸다. Claude는 humanoid-llm-gateway의 도구로만 로봇을 움직이고, 움직이는 도구는 화면에서 운영자가 승인한다. 화면에는 로봇을 직접 조종하는 기능도, 안전 기능도 없다.
-
-## humanoid-sim
-
-Isaac Lab에서 로봇 정책을 학습하고 시뮬레이션을 돌린다. 시뮬레이션 로봇 역할도 하므로, humanoid-llm-gateway를 안전하게 시험할 수 있다. NVIDIA RTX GPU가 있는 PC가 필요하다.
+| 저장소 | 역할 |
+|---|---|
+| `humanoid-llm-gateway` | Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다 |
+| `humanoid-behavior` | 온보드 상태 머신. 작업을 언제, 어떻게, 해도 되는지 정하고 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 있다 |
+| `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 ONNX 정책을 실행한다. 명령 중재(모드, 조이스틱 우선)와 정책 전환을 한다 |
+| `humanoid-interfaces` | 공통 메시지 정의(조이스틱 형식 명령, 작업 이벤트, 현황 알림, 메시지 버전). 메시지는 여기서만 고친다 |
+| `humanoid-ui` | 운영자 웹 화면. 상태를 보여 주고 텍스트 명령을 Claude에게 보낸다. 움직이는 도구는 화면에서 운영자가 승인한다. 직접 조종 기능과 안전 기능은 없다 |
+| `humanoid-sim` | Isaac Lab에서 정책을 학습하고 시뮬레이션 로봇 역할을 한다. NVIDIA RTX GPU가 필요하다 |
 
 ## 구조
 
-명령은 Claude(클라이언트) → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. 시뮬레이션에서는 humanoid-sim이 로봇 역할을 한다. 단계마다 어디까지 쓰는지는 아래 "단계"에 있다.
+명령은 Claude → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. Claude는 게이트웨이의 도구로만 로봇을 움직인다.
 
-**핵심 설계**: 로봇에 가는 명령은 연속값(속도, 자세), 확장 가능한 이산 요청(정책·자세 종류), 출처로 이루어지며 조이스틱 입력과 같은 형식이다. 그래서 humanoid-controller의 조이스틱 로직을 다시 쓸 수 있다. humanoid-sim은 컨트롤러 자리(I3)나 모터 자리(I7)에 붙으므로, 주소만 바꿔서 시뮬레이터와 실제 로봇을 오갈 수 있다.
+로봇에 가는 명령은 조이스틱 입력과 같은 형식(연속값, 확장 가능한 이산 요청, 출처)이라 컨트롤러의 조이스틱 로직을 다시 쓴다. humanoid-sim은 컨트롤러 자리(I3)나 모터 자리(I7)에 붙으므로 주소만 바꿔 시뮬레이터와 실제 로봇을 오간다.
 
-자세한 구조는 `docs/system-architecture.md`에 있다. 문서를 읽는 순서는 `README.md`에 있다.
+자세한 구조는 `docs/system-architecture.md`, 문서 읽는 순서는 `README.md`에 있다.
 
 ## 단계
 
