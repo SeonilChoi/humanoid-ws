@@ -1,22 +1,17 @@
 [submodule "humanoid-controller"]
 	path = humanoid-controller
 	url = https://github.com/SeonilChoi/humanoid-controller.git
-	branch = arti-h1-olaf
+	branch = arti-h1
 [submodule "humanoid-llm-gateway"]
 	path = humanoid-llm-gateway
 	url = https://github.com/SeonilChoi/humanoid-llm-gateway.git
 [submodule "humanoid-sim"]
 	path = humanoid-sim
 	url = https://github.com/SeonilChoi/humanoid-sim.git
+	branch = arti-h1
 [submodule "humanoid-interfaces"]
 	path = humanoid-interfaces
 	url = https://github.com/SeonilChoi/humanoid-interfaces.git
-[submodule "humanoid-journals"]
-	path = humanoid-journals
-	url = https://github.com/SeonilChoi/humanoid-journals.git
-[submodule "humanoid-people"]
-	path = humanoid-people
-	url = https://github.com/SeonilChoi/humanoid-people.git
 [submodule "humanoid-behavior"]
 	path = humanoid-behavior
 	url = https://github.com/SeonilChoi/humanoid-behavior.git

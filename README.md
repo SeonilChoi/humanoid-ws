@@ -1,6 +1,6 @@
 # humanoid-ws (ARTI-H1)
 
-이족 휴머노이드 로봇을 제어하는 작업 공간의 `arti-h1` 브랜치다. 첫 세대 로봇 ARTI-H1이 도달하는 것만 둔다. 비공개 저장소로 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록)가 있다.
+이족 휴머노이드 로봇을 제어하는 작업 공간의 `arti-h1` 브랜치다. 첫 세대 로봇 ARTI-H1이 도달하는 것만 둔다. 논문(`humanoid-journals`)과 등록 인물(`humanoid-people`) 저장소는 이 세대에 쓰지 않아 서브모듈에서 뺐다(main에 있다).
 
 ## 문서 읽는 순서
 
