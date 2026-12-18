@@ -7,7 +7,7 @@
 그림은 위에서 아래로 진행한다. 가로 점선이 세대 경계로, 점선 위쪽이 그 세대가 실물에서 도달하는 범위다. 원본은 이 문서의 3장 표다. 표를 고치면 그림도 맞춘다.
 
 - 무엇을 만들지(아키텍처)는 [system-architecture.md](system-architecture.md)에 있다. 이 문서는 **어느 요소를, 어느 로봇에서, 어느 수준까지** 하는지를 정한다.
-- 소프트웨어 단계(1~6)는 [claude.md](claude.md), 시험 환경(S, B, R)은 [test-stages.md](test-stages.md), 완료 기준은 [criteria.md](criteria.md)에 있다.
+- 소프트웨어 단계(1~6)는 [CLAUDE.md](../CLAUDE.md), 시험 환경(S, B, R)은 [test-stages.md](test-stages.md), 완료 기준은 [criteria.md](criteria.md)에 있다.
 - 값은 여기 두지 않는다. 기준값은 criteria.md와 로봇별 설정에 둔다.
 
 ## 1. 원칙
