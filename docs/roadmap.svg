@@ -20,7 +20,7 @@
 <text x="1674" y="305" font-size="11" font-weight="bold" fill="#4b7f52" text-anchor="end">현재 여기까지</text>
 <rect x="142" y="322" width="1526" height="266" fill="#e6eef9" rx="6"/>
 <text x="16" y="344" font-size="13" font-weight="bold" fill="#2f6db5">ARTI-H1</text>
-<text x="16" y="362" font-size="11" fill="#555">조이스틱·Claude 보행 · R4</text>
+<text x="16" y="362" font-size="11" fill="#555">조이스틱·LLM 보행 · R4</text>
 <line x1="10" y1="601" x2="1678" y2="601" stroke="#2f6db5" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="1674" y="597" font-size="11" font-weight="bold" fill="#2f6db5" text-anchor="end">ARTI-H1 여기까지</text>
 <rect x="142" y="614" width="1526" height="142" fill="#f8eee2" rx="6"/>
@@ -193,12 +193,12 @@
 <rect x="1116" y="394" width="128" height="54" rx="5" fill="#ffffff" stroke="#2f6db5" stroke-width="1.6"/>
 <text x="1122" y="408" font-size="10" font-weight="bold" fill="#2f6db5">L2</text>
 <text x="1122" y="421" font-size="10.5" fill="#222">매단 채</text>
-<text x="1122" y="433" font-size="10.5" fill="#222">Claude 보행</text>
+<text x="1122" y="433" font-size="10.5" fill="#222">LLM 보행</text>
 <text x="1122" y="445" font-size="10.5" fill="#222">(3단계)</text>
 <rect x="1116" y="456" width="128" height="54" rx="5" fill="#ffffff" stroke="#2f6db5" stroke-width="1.6"/>
 <text x="1122" y="470" font-size="10" font-weight="bold" fill="#2f6db5">L3</text>
 <text x="1122" y="483" font-size="10.5" fill="#222">제한 구역</text>
-<text x="1122" y="495" font-size="10.5" fill="#222">Claude 명령</text>
+<text x="1122" y="495" font-size="10.5" fill="#222">LLM 명령</text>
 <rect x="1116" y="624" width="128" height="54" rx="5" fill="#ffffff" stroke="#b5762f" stroke-width="1.6"/>
 <text x="1122" y="638" font-size="10" font-weight="bold" fill="#b5762f">L4</text>
 <text x="1122" y="651" font-size="10.5" fill="#222">행동 관리자에 작업</text>

@@ -1,6 +1,6 @@
 # humanoid-ws
 
-이족 휴머노이드 로봇을 제어하는 작업 공간이다. Claude는 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다.
+이족 휴머노이드 로봇을 제어하는 작업 공간이다. LLM은 도구 호출로 로봇에 명령(예: 이동, 서기, 감정 표현)을 보낸다.
 
 ## 대상 플랫폼
 
@@ -12,16 +12,16 @@
 
 | 저장소 | 역할 |
 |---|---|
-| `humanoid-llm-gateway` | Claude에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다 |
+| `humanoid-llm-gateway` | LLM에게 로봇 도구를 제공하고, 받은 명령을 검사해 로봇 쪽으로 넘긴다 |
 | `humanoid-behavior` | 온보드 상태 머신. 작업을 언제, 어떻게, 해도 되는지 정하고 조이스틱 형식 명령으로 바꿔 컨트롤러에 보낸다. 회피 정책과 표현 궤적 생성기도 있다 |
 | `humanoid-controller` | 모터, IMU, 조이스틱을 제어하고 ONNX 정책을 실행한다. 명령 중재(모드, 조이스틱 우선)와 정책 전환을 한다 |
 | `humanoid-interfaces` | 공통 메시지 정의(조이스틱 형식 명령, 작업 이벤트, 현황 알림, 메시지 버전). 메시지는 여기서만 고친다 |
-| `humanoid-ui` | 운영자 웹 화면. 상태를 보여 주고 텍스트 명령을 Claude에게 보낸다. 움직이는 도구는 화면에서 운영자가 승인한다. 직접 조종 기능과 안전 기능은 없다 |
+| `humanoid-ui` | 운영자 웹 화면. 상태를 보여 주고 텍스트 명령을 LLM에게 보낸다. 움직이는 도구는 화면에서 운영자가 승인한다. 직접 조종 기능과 안전 기능은 없다 |
 | `humanoid-sim` | Isaac Lab에서 정책을 학습하고 시뮬레이션 로봇 역할을 한다. NVIDIA RTX GPU가 필요하다 |
 
 ## 구조
 
-명령은 Claude → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. Claude는 게이트웨이의 도구로만 로봇을 움직인다.
+명령은 LLM → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. LLM은 게이트웨이의 도구로만 로봇을 움직인다.
 
 로봇에 가는 명령은 조이스틱 입력과 같은 형식(연속값, 확장 가능한 이산 요청, 출처)이라 컨트롤러의 조이스틱 로직을 다시 쓴다. humanoid-sim은 컨트롤러 자리(I3)나 모터 자리(I7)에 붙으므로 주소만 바꿔 시뮬레이터와 실제 로봇을 오간다.
 
@@ -29,13 +29,14 @@
 
 ## 단계
 
-1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/design.md` 5.1장)을 쓴다.
-2. humanoid-sim으로 humanoid-llm-gateway를 시험한다. (현재)
-3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
-4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
-5. Claude API와 음성으로 자체 클라이언트를 만든다.
-6. 실제 로봇에서 시험한다.
+1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 MCP를 쓰는 LLM 클라이언트이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/design.md` 5.1장)을 쓴다.
+2. humanoid-sim으로 humanoid-llm-gateway를 시험한다. 후보 LLM API마다 시험한다. (현재)
+3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다. 후보 LLM API마다 시험한다.
+4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다. 후보 LLM API마다 시험한다.
+5. 음성 자체 클라이언트를 만든다. LLM API는 설정으로 바꾸고, 후보 LLM API마다 시험한다.
+6. 실제 로봇에서 시험한다. 쓰는 LLM API마다 시험한다.
 
+- LLM은 하나로 정하지 않는다. 문서에 특정 LLM 이름을 쓰지 않고, 후보 LLM API마다 같은 시나리오로 시험해 API별로 기록한다 (D44).
 - 위 단계를 어느 세대에서 끝내는지와 세대 안의 단계는 `docs/roadmap.md`에 있다.
 - 단계를 시작하거나 끝내기 전에 `docs/operations.md`를 읽는다. 단계는 모든 기준을 통과해야만 끝난다. 시험 환경(시뮬레이션, 벤치, 실물)도 거기에 있다.
 
@@ -43,7 +44,7 @@
 
 - 내가 요청하지 않으면 실제 로봇이나 모터를 움직이는 프로그램을 실행하지 않는다. 모터 벤치도 같다.
 - 묻지 않고 다음 파일을 고치지 않는다: 로봇별 설정(`motor.yaml`, `robot.urdf` 등), ONNX 파일, 안전 MCU 펌웨어, 모터 내부 설정(통신 타임아웃 등).
-- 실제 조이스틱은 항상 Claude의 명령보다 우선한다.
+- 실제 조이스틱은 항상 LLM의 명령보다 우선한다.
 - 비상 정지 중에는 어떤 명령도 로봇을 움직이지 못한다. 이 규칙을 약하게 만드는 변경은 하지 않는다.
 
 ## 이름 규칙
