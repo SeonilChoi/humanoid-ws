@@ -14,7 +14,7 @@ STL for printing, STEP for editing. The safety parts (36, 50-62) are PETG; the r
 | 53_contactor_holder | Contactor holder | 1 |
 | 54_safety_electronics_tray | Safety electronics tray | 1 |
 | 62_estop_button_holder | Wired e-stop button holder | 1 |
-| 02_hip_imu_holder | Hip IMU holder | 2 |
+| 02_hip_imu_holder | Hip IMU holder (one at the roll motor, one at the pitch motor) | 4 |
 | 02_shin_imu_holder | Shin IMU holder | 2 |
 | 02_ak45_imu_holder | Ankle motor IMU holder | 2 |
 | 04_ak45_cable_cover | Ankle motor cable cover | 2 |
