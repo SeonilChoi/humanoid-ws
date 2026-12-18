@@ -36,7 +36,7 @@
 | 정책 학습 (humanoid-sim) | [system-architecture.md](docs/system-architecture.md) 2장 정책 전환·관절 명령 다듬기, 3장 |
 | 컨트롤러 (humanoid-controller) | [system-architecture.md](docs/system-architecture.md) 2장 배치 구조·정지 방법·정책 전환, [interfaces.md](docs/interfaces.md) I3·I4·I7 |
 | 안전 계층, 안전 MCU 보드 | [safety-concept.md](docs/safety-concept.md), [system-architecture.md](docs/system-architecture.md) 2장 독립 안전 계층. 안전 MCU 보드는 `arti-h2` 브랜치의 `docs/boards/` |
-| 하드웨어 (센서, 모터, 안전 장치) | [hardware.md](docs/hardware.md) (공통 요구사항). 로봇별 문서와 구매 목록은 세대 브랜치의 `docs/robots/` |
+| 하드웨어 (센서, 모터, 안전 장치) | [system-architecture.md](docs/system-architecture.md) 2장 하드웨어 요구사항. 로봇별 문서(구매 목록 포함)는 세대 브랜치의 `docs/robots/` |
 | 직접 만드는 보드 | `arti-h2` 브랜치의 `docs/boards/`, `hardware/`, `firmware/` |
 | 실물 시험, 전시 운영 | [operations.md](docs/operations.md), [test-stages.md](docs/test-stages.md) R 단계 |
 | 얼굴 인식, 등록 인물 | [system-architecture.md](docs/system-architecture.md) 2장 얼굴 인식, `humanoid-people` 저장소 (비공개) |
@@ -47,28 +47,6 @@
 | 문서 | 내용 |
 |---|---|
 | [decisions.md](docs/decisions.md) | 설계 결정 기록과 미정 항목. 다른 문서가 결정 번호(D01 등)로 근거를 가리킨다 |
-
-## 문서 관계
-
-```mermaid
-flowchart TD
-    CL[claude.md<br/>프로젝트 규칙과 단계] --> ARCH[system-architecture.md<br/>아키텍처]
-    CL --> CR[criteria.md<br/>단계별 기준]
-    CL --> TS[test-stages.md<br/>시험 단계]
-    ARCH --> SC[safety-concept.md<br/>위험 분석]
-    ARCH --> IF[interfaces.md<br/>인터페이스]
-    ARCH --> HW[hardware.md<br/>하드웨어 요구사항]
-    ARCH --> OP[operations.md<br/>운영 절차]
-    TS --> CR
-    DEC[decisions.md<br/>결정 기록] -.-> ARCH
-    RM[roadmap.md<br/>요소별 로드맵과 세대] --> CL
-    RM --> RB[세대 브랜치<br/>arti-h1, arti-h2, arti-h3]
-    HW --> RB
-    RM --> TS
-    TS --> JN[humanoid-journals<br/>논문 원고와 계획, 비공개]
-    RB --> JN
-    OP --> PP[humanoid-people<br/>등록 인물, 비공개]
-```
 
 ## 문서 작성 규칙
 
