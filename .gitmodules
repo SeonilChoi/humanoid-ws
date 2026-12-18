@@ -12,6 +12,7 @@
 [submodule "humanoid-interfaces"]
 	path = humanoid-interfaces
 	url = https://github.com/SeonilChoi/humanoid-interfaces.git
+	branch = arti-h1
 [submodule "humanoid-behavior"]
 	path = humanoid-behavior
 	url = https://github.com/SeonilChoi/humanoid-behavior.git
