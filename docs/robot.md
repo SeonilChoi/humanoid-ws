@@ -1,8 +1,8 @@
 # ARTI-H1
 
-첫 세대 로봇이다. 실물 시험과 논문 실험에 쓴다 ([decisions.md](../decisions.md) D18, 2026-12-11 결정). 도달점은 **걷기와 안전, R4(제한 구역 조이스틱)까지**다(D39). 요소별로 어디까지 하는지와 통합 단계(H1-0~H1-5)는 [roadmap.md](../roadmap.md)에 있다. 시뮬레이션 시험(S1)의 기존 모델도 이 로봇이다 (D02).
+첫 세대 로봇이다. 실물 시험과 논문 실험에 쓴다 ([decisions.md](decisions.md) D18, 2026-12-11 결정). 도달점은 **걷기와 안전, R4(제한 구역 조이스틱)까지**다(D39). 요소별로 어디까지 하는지와 통합 단계(H1-0~H1-5)는 [roadmap.md](roadmap.md)에 있다. 시뮬레이션 시험(S1)의 기존 모델도 이 로봇이다 (D02).
 
-공통 요구사항은 [system-architecture.md](../system-architecture.md) 2장 "하드웨어 요구사항"에 있다. ESP32 서브 보드는 10장, 사야 할 부품은 11장에 있다. 이 문서는 ARTI-H1에만 해당하는 구성, 위치, 연결을 적는다. 값은 옮겨 적지 않고 설정 파일을 가리킨다.
+공통 요구사항은 [system-architecture.md](system-architecture.md) 2장 "하드웨어 요구사항"에 있다. ESP32 서브 보드는 10장, 사야 할 부품은 11장에 있다. 이 문서는 ARTI-H1에만 해당하는 구성, 위치, 연결을 적는다. 값은 옮겨 적지 않고 설정 파일을 가리킨다.
 
 출처 표시:
 - **[CAD]** SolidWorks 모델 `D:\ARTI-H1\ARTI-H1.SLDASM`
@@ -35,7 +35,7 @@
 | 정책 | 보행(WALK)과 서기(STAND) ONNX 정책 | `config/robot/ARTI-H1/robot_olaf.yaml` (`model_file`, `olaf.stand_model_file`) |
 | 명령 제한값 | 보행·서기 명령 범위 | `config/robot/ARTI-H1/robot_olaf.yaml` (`olaf.walk_command_range`, `olaf.stand_command_range`) |
 
-- 시험 코드와 humanoid-llm-gateway는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](../criteria.md) 일반 규칙).
+- 시험 코드와 humanoid-llm-gateway는 제한값을 위 설정 파일에서 읽는다. 숫자를 직접 쓰지 않는다 ([criteria.md](criteria.md) 일반 규칙).
 - 정책 학습 환경은 humanoid-sim에 있다. 관절 정의는 `D:\ARTI-H1\arti_h1.urdf`에도 있다.
 
 ## 3. 좌표와 방향 [CAD]
@@ -99,7 +99,7 @@ Jetson ─ USB ─ StarTech USB 허브 ─ Xsens, ReSpeaker, 다리 iAHRS (어�
 | 배터리 | 삼성 50S(21700) 셀, 7S4P. 셀 만충 4.2V 기준 29.4V지만 **충전은 셀당 4.1V(28.7V)까지만 한다**(2026-12-16 결정: 모터 최대 전압 30V에 여유를 두기 위해. 충전기 설정으로 하고 BMS는 건드리지 않는다). 방전 하한 약 17.5V, 약 20Ah(4.1V 충전으로 조금 줄어든다). 12 battery asm(앞뒤 케이스) [CAD] |
 | BMS | 통신 없는 BMS. 잔량, 온도, 장애를 읽을 수 없다. 읽지 않는다(D13). 공용 포트(충전과 방전이 같은 단자)인지 [미확인]: 확인 전에는 충전 입구로 충전하지 않는다. 그동안은 메인 스위치를 끄고 지금까지처럼 배터리 단자로 충전하고, 잔량은 만충 때 다시 보정한다. 연속 정격, 과전류 차단 값, 충전 온도 보호 여부도 확인한다(협조 표) |
 | 잔량 | H1-4부터 시판 분류기와 전류 감시 모듈을 ESP32 서브 보드가 읽어 전류를 적산한다(roadmap C3). 그 전에는 배터리 전압으로만 본다 |
-| 보드 | **자체 보드는 쓰지 않는다(D40, 2026-12-17).** 유선·무선 비상정지 + 컨택터는 시판 부품으로, 감시는 ESP32 서브 보드로 한다(10장, [roadmap.md](../roadmap.md) 4.1). ①②③ 보드 설계는 보관해 ARTI-H2에서 고쳐 쓴다. ARTI-H1의 배선은 아래 "단계별 배선"이다 |
+| 보드 | **자체 보드는 쓰지 않는다(D40, 2026-12-17).** 유선·무선 비상정지 + 컨택터는 시판 부품으로, 감시는 ESP32 서브 보드로 한다(10장, [roadmap.md](roadmap.md) 4.1). ①②③ 보드 설계는 보관해 ARTI-H2에서 고쳐 쓴다. ARTI-H1의 배선은 아래 "단계별 배선"이다 |
 | 충전기 | FY2945000 (29.4V 5A), 출력 XT90. 28.7V(4.1V/셀) 충전 결정(모터 최대 30V 여유)에 따라 **28.7V로 설정을 바꿀 수 있는지 [미확인]**: 안 되면 28.7V 충전기로 바꾼다. 지금처럼 메인 스위치를 끄고 배터리 단자로 충전한다 |
 | 충전대 | ARTI-H1에서는 만들지 않는다. 자동 충전은 ARTI-H3 단계다(roadmap C5) |
 
@@ -143,7 +143,7 @@ H1-4 ESP32 ─ I2C ─ ToF 앞, 뒤 / 전류 감시 모듈(분류기)
 
 ## 7. 공통 설계와 다른 점
 
-공통 아키텍처는 [system-architecture.md](../system-architecture.md)와 [safety-concept.md](../safety-concept.md)를 따른다.
+공통 아키텍처는 [system-architecture.md](system-architecture.md)와 [safety-concept.md](safety-concept.md)를 따른다.
 
 - [x] **독립 안전 계층**: 유선 비상정지를 컨택터 코일에 직렬로 달고, ESP32 서브 보드가 감시한다(D40, D19 고침). 메인 컴퓨터 멈춤 대응은 CAN 댐핑 대신 즉시 컨택터 차단(D12).
 - [ ] **팔과 머리**: 없음. 표현(`express`)은 몸통 자세로만 할 수 있다.
@@ -159,7 +159,7 @@ H1-4 ESP32 ─ I2C ─ ToF 앞, 뒤 / 전류 감시 모듈(분류기)
 
 ## 9. 실물 시험 전 최소 안전 장치
 
-논문 실험을 포함한 모든 실물 시험 전에 확인한다. [test-stages.md](../test-stages.md)의 R 단계 공통 요구조건에 더한다.
+논문 실험을 포함한 모든 실물 시험 전에 확인한다. [test-stages.md](test-stages.md)의 R 단계 공통 요구조건에 더한다.
 
 - [ ] 행거에 건다(넘어질 때 받침). 행거는 있다
 - [ ] 물리 비상 정지 (누르면 모터 전원이 끊긴다)
@@ -173,7 +173,7 @@ H1-4 ESP32 ─ I2C ─ ToF 앞, 뒤 / 전류 감시 모듈(분류기)
 
 ### 10.1 역할
 
-독립 안전 계층([system-architecture.md](../system-architecture.md) 2장)을 시판 부품으로 먼저 구현한 것이다 (D40). 안전 MCU 보드(`arti-h2` 브랜치의 docs/boards/safety-board.md)의 요구 가운데 ARTI-H1에 필요한 것만 한다.
+독립 안전 계층([system-architecture.md](system-architecture.md) 2장)을 시판 부품으로 먼저 구현한 것이다 (D40). 안전 MCU 보드(`arti-h2` 브랜치의 docs/boards/safety-board.md)의 요구 가운데 ARTI-H1에 필요한 것만 한다.
 
 | 기능 | 하는 일 | 수준 |
 |---|---|---|
@@ -187,8 +187,8 @@ H1-4 ESP32 ─ I2C ─ ToF 앞, 뒤 / 전류 감시 모듈(분류기)
 **한계 (ARTI-H2의 안전 MCU 보드에서 채울 것)**
 - ESP32는 안전 인증 MCU가 아니다. MOSFET 단락이나, 펌웨어가 멈췄는데 출력이 켜진 채 남는 고장은 ESP32가 막지 못한다. 이때도 유선·무선 비상정지는 하드웨어 직렬이라 동작한다.
 - 외부 워치독, 차지 펌프, 되읽기로 출력 고장을 잡는 구조는 안전 MCU 보드에 설계되어 있다. ARTI-H2에서 쓴다 (D5).
-- 이 대체 수단으로 실물 시험을 하므로 [test-stages.md](../test-stages.md) R 공통 요구의 "대체 수단은 decisions.md에 결정으로 기록"을 D40으로 채운다.
-- 입력·출력 이름과 온보드 컴퓨터와의 메시지는 안전 MCU 보드와 같게 한다([interfaces.md](../interfaces.md)). 그래야 ARTI-H2에서 온보드 컴퓨터 쪽 코드를 그대로 쓴다.
+- 이 대체 수단으로 실물 시험을 하므로 [test-stages.md](test-stages.md) R 공통 요구의 "대체 수단은 decisions.md에 결정으로 기록"을 D40으로 채운다.
+- 입력·출력 이름과 온보드 컴퓨터와의 메시지는 안전 MCU 보드와 같게 한다([interfaces.md](interfaces.md)). 그래야 ARTI-H2에서 온보드 컴퓨터 쪽 코드를 그대로 쓴다.
 
 ### 10.2 개발 보드 (D41)
 
@@ -223,7 +223,7 @@ ARTI-H1에 붙이거나 사야 하는 부품이다.
 | ToF 센서 | 다영역 8×8, 앞 1, 뒤 1 (안전 보드 8장, D10). ARTI-H1에서는 ESP32 서브 보드에 연결 (H1-4) | **Adafruit #6574** (VL53L7CX, STEMMA QT/Qwiic) | 2 (+예비 1) | 확정 |
 | ToF I2C 케이블 | STEMMA QT/Qwiic(JST-SH 4핀) 양쪽 커넥터, 200~300mm. 타이나 접착으로 고정 | 미정 | 2 (+예비 1) | 미정 |
 | ToF LPn·INT 배선 | 0.1" 핀 헤더(센서 보드에 납땜)와 점퍼 케이블 | 미정 | 2세트 | 미정 |
-| ESP32 서브 보드 v0 | 독립 안전 계층 대체 수단(D40). OS 없이 돌고, 리셋·전원 없음에서 코일 출력이 꺼짐. UART(Jetson), I2C(ToF, 전류 감시), ADC 2개 이상, 입력 2개 이상 ([roadmap.md](../roadmap.md) 4.1) | **Espressif ESP32-S3-DevKitC-1-N16R8** (Wi-Fi, BLE, CAN(TWAI), UART 3, roadmap 4.2) | 1 (+예비 1) | 결정 (D41) |
+| ESP32 서브 보드 v0 | 독립 안전 계층 대체 수단(D40). OS 없이 돌고, 리셋·전원 없음에서 코일 출력이 꺼짐. UART(Jetson), I2C(ToF, 전류 감시), ADC 2개 이상, 입력 2개 이상 ([roadmap.md](roadmap.md) 4.1) | **Espressif ESP32-S3-DevKitC-1-N16R8** (Wi-Fi, BLE, CAN(TWAI), UART 3, roadmap 4.2) | 1 (+예비 1) | 결정 (D41) |
 | 코일 구동 MOSFET 모듈 | 컨택터 코일 전류와 배터리 전압 정격, 게이트 풀다운(기본 꺼짐), 코일 억제는 컨택터 내장 | 미정 | 1 | 미정 |
 | CAN 송수신기 모듈 | 3.3V, ESP32-S3 TWAI용. ARTI-H1 로봇에서는 쓰지 않고 벤치에서 CAN 댐핑 시험용 | SN65HVD230 모듈 | 1 (+예비 1) | 결정 (D41) |
 | 5V 강압 모듈 | 12V → 5V, ESP32 개발 보드 전원 (컨택터 앞 12V) | 미정 | 1 | 미정 |
