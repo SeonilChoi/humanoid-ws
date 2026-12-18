@@ -22,7 +22,7 @@
 | 순서 | 문서 | 내용 |
 |---|---|---|
 | 1 | [roadmap.md](docs/roadmap.md) | 요소별 커리큘럼과 로봇 세대(ARTI-H1 → H2 → H3). 세대마다 요소별로 어디까지 가는지 |
-| 2 | [claude.md](docs/claude.md) | 프로젝트 구성, 대상 플랫폼, 단계(1~6), 안전·이름·Git 규칙 |
+| 2 | [CLAUDE.md](CLAUDE.md) | 프로젝트 구성, 대상 플랫폼, 단계(1~6), 안전·이름·Git 규칙 |
 | 3 | [system-architecture.md](docs/system-architecture.md) | 전체 구조. 문서 첫머리의 목차에 무엇부터 읽을지 적어 두었다 |
 | 4 | [test-stages.md](docs/test-stages.md) | 어느 환경에서 어떤 순서로 시험하는지 |
 | 5 | [criteria.md](docs/criteria.md) | 단계별 완료 기준 |
