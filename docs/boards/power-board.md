@@ -2,7 +2,7 @@
 
 > **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E4).
 
-ARTI-H2부터 쓰는 **작은 전류 전원 보드**의 회로 설계 기준이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(하드웨어 운영: 배터리 잔량, BMS, 전원 분리)과 9장(충전대 설계 목표), [hardware.md](../hardware.md), [interfaces.md](../interfaces.md) I6에 있다. 보드 구성 결정은 [decisions.md](../decisions.md) D31이다. 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다. 로봇별 배선은 `arti-h1` 브랜치의 docs/robots/arti-h1.md, [robots/arti-h2.md](../robots/arti-h2.md)에 있다.
+ARTI-H2부터 쓰는 **작은 전류 전원 보드**의 회로 설계 기준이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(하드웨어 운영: 배터리 잔량, BMS, 전원 분리)과 9장(충전대 설계 목표), 2장 하드웨어 요구사항, [interfaces.md](../interfaces.md) I6에 있다. 보드 구성 결정은 [decisions.md](../decisions.md) D31이다. 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다. 로봇별 배선은 `arti-h1` 브랜치의 docs/robots/arti-h1.md, [robots/arti-h2.md](../robots/arti-h2.md)에 있다.
 
 - **상태 (2026-12-17)**: REV 2.0, 제작 전 평가 반영, 재검토 조건부(ERC 0, DRC 오류 0, 미배선 0), 동결·주문 전. KiCad 프로젝트, 핀 맵, 설계 메모, 제조 파일은 `hardware/humanoid-power-board-v2/`에 있다. 이전 전원 분배 보드(12V를 보드 밖 모듈로 만드는 방식)는 이 보드로 대체되어 주문하지 않았고, 폴더는 지웠다(git 이력 95e8658에 남아 있음).
 - 값(전압, 전류, 시간)은 가정이다. 가정은 "가정"으로 표시하고, 설계 메모에 확인 결과를 남긴다.
