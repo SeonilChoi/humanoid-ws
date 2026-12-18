@@ -1,6 +1,6 @@
 # humanoid-ws
 
-Workspace for controlling a bipedal humanoid robot. Claude sends commands to the robot (for example walk, stand, express an emotion) through tool calls.
+Workspace for controlling a bipedal humanoid robot. An LLM sends commands to the robot (for example walk, stand, express an emotion) through tool calls.
 
 ## Target platform
 
@@ -12,27 +12,27 @@ Workspace for controlling a bipedal humanoid robot. Claude sends commands to the
 
 | Repository | Role |
 |---|---|
-| `humanoid-llm-gateway` | Gives Claude the robot tools, checks the commands it receives and passes them on to the robot |
+| `humanoid-llm-gateway` | Gives the LLM the robot tools, checks the commands it receives and passes them on to the robot |
 | `humanoid-behavior` | Onboard state machine. Decides when, how and whether a task may run, and turns it into joystick-format commands for the controller. Also holds the avoidance policy and the expression trajectory generator |
 | `humanoid-controller` | Drives the motors, IMUs and joystick and runs the ONNX policies. Arbitrates commands (modes, joystick first) and switches policies |
 | `humanoid-interfaces` | Shared message definitions (joystick-format commands, task events, status reports, message versions). Messages are changed only here |
-| `humanoid-ui` | Operator web page. Shows the status and sends text commands to Claude. The operator approves moving tools on the page. No direct driving and no safety functions |
+| `humanoid-ui` | Operator web page. Shows the status and sends text commands to the LLM. The operator approves moving tools on the page. No direct driving and no safety functions |
 | `humanoid-sim` | Trains policies in Isaac Lab and acts as the simulated robot. Needs an NVIDIA RTX GPU |
 
 ## Architecture
 
-Commands flow Claude → humanoid-llm-gateway → humanoid-behavior → humanoid-controller. Claude moves the robot only through the gateway's tools.
+Commands flow LLM → humanoid-llm-gateway → humanoid-behavior → humanoid-controller. LLM moves the robot only through the gateway's tools.
 
 Commands to the robot use the same format as joystick input (continuous values, extensible discrete requests, source), so the controller reuses its joystick logic. humanoid-sim attaches in one of two ways: it replaces the controller and receives the commands the controller would receive, or it keeps the controller and replaces the real motors, receiving the motor commands. Switching between the simulator and the real robot is then only a change of address.
 
 ## Steps
 
-1. Build humanoid-llm-gateway against a mock robot. The client is Claude Code or Claude Desktop, and the tools are served over MCP. Use task IDs from step 1 on (the task contract in `docs/robot.md`). (current)
-2. Test humanoid-llm-gateway with humanoid-sim.
-3. Connect humanoid-llm-gateway to humanoid-controller. Commands are turned into joystick format and sent straight to the controller.
-4. Add robot status and safety checks. humanoid-behavior sits between humanoid-llm-gateway and the controller.
-5. Build our own client with the Claude API and voice.
-6. Test on the real robot.
+1. Build humanoid-llm-gateway against a mock robot. The client is any LLM client that speaks MCP, and the tools are served over MCP. Use task IDs from step 1 on (the task contract in `docs/robot.md`). (current)
+2. Test humanoid-llm-gateway with humanoid-sim. Test with each candidate LLM API.
+3. Connect humanoid-llm-gateway to humanoid-controller. Commands are turned into joystick format and sent straight to the controller. Test with each candidate LLM API.
+4. Add robot status and safety checks. humanoid-behavior sits between humanoid-llm-gateway and the controller. Test with each candidate LLM API.
+5. Build our own voice client. The LLM API is a setting; test with each candidate LLM API.
+6. Test on the real robot with each LLM API in use.
 
 - Before starting or finishing a step, read the completion criteria in `docs/robot.md`. A step ends only when every criterion passes. The test environments (simulation, bench, real robot) are there too.
 
@@ -40,7 +40,7 @@ Commands to the robot use the same format as joystick input (continuous values, 
 
 - Do not run any program that moves the real robot or motors unless I ask.
 - Do not change these files without asking: per-robot config (`motor.yaml`, `robot.urdf`, ...), ONNX files, the safety MCU firmware, motor internal settings (communication timeout, ...).
-- The real joystick always overrides Claude's commands.
+- The real joystick always overrides the LLM's commands.
 - During an emergency stop no command may move the robot. Make no change that weakens this rule.
 
 ## Naming
