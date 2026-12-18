@@ -1,6 +1,6 @@
 # humanoid-ws (ARTI-H3)
 
-이족 휴머노이드 로봇을 제어하는 작업 공간의 `arti-h3` 브랜치다. 세 번째이자 마지막 세대 로봇 ARTI-H3에 필요한 것만 둔다. 비공개 저장소로 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록)가 있다.
+이족 휴머노이드 로봇을 제어하는 작업 공간의 `arti-h3` 브랜치다. 세 번째이자 마지막 세대 로봇 ARTI-H3에 필요한 것만 둔다. 등록 인물은 비공개 저장소 `humanoid-people`에 있다. 논문(`humanoid-journals`)은 main에만 둔다.
 
 ## 문서 읽는 순서
 
