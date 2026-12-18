@@ -8,7 +8,6 @@ void safety_default_cfg(safety_cfg_t *c) {
     c->t_on_ms = 300;
     c->t_drop_ms = 20;
     c->t_off_ms = 3000;       /* driver capacitors decay; measure in B2 */
-    c->t_soft_ms = 2000;
     c->v_low_mv = 23000;
     c->tof_stop_mm = 400;
     c->tof_timeout_ms = 300;
@@ -89,7 +88,7 @@ static void trip(safety_t *s, uint32_t now, uint8_t reason) {
     s->state = ST_TRIPPED;
     s->trip_reason = reason;
     s->state_since_ms = now;
-    s->low_active = s->soft_active = false;
+    s->low_active = false;
 }
 
 static bool host_fresh(const safety_t *s, uint32_t now) {
@@ -125,7 +124,7 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
             s->trip_reason = TRIP_FAULT;
             break;
         }
-        if (s->rearm_pending && power_req && !(s->flags & CMD_SOFT_ESTOP) && mv <= c->v_off_max_mv) {
+        if (s->rearm_pending && power_req && mv <= c->v_off_max_mv) {
             s->coil = true;
             s->state = ST_ARMING;
             s->trip_reason = TRIP_NONE;
@@ -139,7 +138,7 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
         if (mv >= c->v_on_min_mv) {
             s->state = ST_ARMED;
             s->state_since_ms = now;
-            s->low_active = s->soft_active = false;
+            s->low_active = false;
         } else if ((uint32_t)(now - s->state_since_ms) > c->t_on_ms) {
             trip(s, now, TRIP_ARM_FAIL);
         }
@@ -153,15 +152,6 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
             else if ((uint32_t)(now - s->low_since_ms) >= c->t_drop_ms) { trip(s, now, TRIP_CHAIN_OPEN); break; }
         } else {
             s->low_active = false;
-        }
-        if (s->flags & CMD_SOFT_ESTOP) {
-            if (!s->soft_active) { s->soft_active = true; s->soft_since_ms = now; }
-            if (!(s->flags & CMD_STOOD) && (uint32_t)(now - s->soft_since_ms) > c->t_soft_ms) {
-                trip(s, now, TRIP_SOFT_ESTOP);
-                break;
-            }
-        } else {
-            s->soft_active = false;
         }
         break;
 

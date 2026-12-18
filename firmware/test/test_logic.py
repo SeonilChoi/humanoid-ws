@@ -65,7 +65,7 @@ class Parser(C.Structure):
 
 class Cfg(C.Structure):
     _fields_ = [("hb_timeout_ms", u32), ("v_on_min_mv", u16), ("v_off_max_mv", u16), ("t_on_ms", u32),
-                ("t_drop_ms", u32), ("t_off_ms", u32), ("t_soft_ms", u32), ("v_low_mv", u16),
+                ("t_drop_ms", u32), ("t_off_ms", u32), ("v_low_mv", u16),
                 ("tof_stop_mm", u16), ("tof_timeout_ms", u32)]
 
 
@@ -117,8 +117,9 @@ L.estop_decode.argtypes = [C.c_void_p, C.c_size_t, u8, C.c_void_p]
 L.estop_encode.restype = C.c_size_t
 
 ST_TRIPPED, ST_ARMING, ST_ARMED, ST_FAULT = range(4)
-TRIP = dict(NONE=0, RESET=1, HB=2, HOST_OFF=3, CHAIN=4, ARM_FAIL=5, SOFT=6, FAULT=7)
-POWER, SOFT, STOOD, TOFCAL = 1, 2, 4, 8
+TRIP = dict(NONE=0, RESET=1, HB=2, HOST_OFF=3, CHAIN=4, ARM_FAIL=5, FAULT=7)
+POWER, TOFCAL = 1, 8
+PROTO_MAJOR = 2  # safety_frame/frame.h
 V_ON = 26000
 
 FAILS = []
@@ -189,7 +190,7 @@ class Rig:
         self.rearm = 0
         L.safety_init(C.byref(self.s), C.byref(self.c), 0)
 
-    def hello(self, major=1):
+    def hello(self, major=PROTO_MAJOR):
         return L.safety_on_hello(C.byref(self.s), self.t, major, 0)
 
     def cmd(self, stuck=False):
@@ -317,9 +318,6 @@ def test_rearm_refused_conditions():
     r.run(40)
     r.rearm += 1
     check(not r.run(40), "no power_req: no arm")
-    r.flags = POWER | SOFT
-    r.rearm += 1
-    check(not r.run(40), "soft e-stop active: no arm")
     r.flags = POWER
     r.mv = 9000  # contactor not proven open
     r.rearm += 1
@@ -357,19 +355,12 @@ def test_adc_fault():
     check(r.status().state == ST_FAULT, "adc fault latched")
 
 
-def test_soft_estop():
-    r = Rig(t_soft_ms=1000)
+def test_armed_holds_power():
+    r = Rig()
     r.arm()
-    r.flags = POWER | SOFT
-    check(r.run(900), "soft e-stop: power kept while standing up")
-    check(not r.run(200), "soft e-stop: cut after deadline")
-    check(r.status().trip_reason == TRIP["SOFT"], "soft reason")
-    r2 = Rig(t_soft_ms=1000)
-    r2.arm()
-    r2.flags = POWER | SOFT
-    r2.run(500)
-    r2.flags = POWER | SOFT | STOOD
-    check(r2.run(2000), "soft e-stop: stood in time keeps power")
+    r.flags = POWER | 0x06  # unknown flag bits (0x02, 0x04 are not used) change nothing
+    check(r.run(5000), "armed: power kept while the host requests it")
+    check(r.status().state == ST_ARMED and r.status().trip_reason == TRIP["NONE"], "armed: no trip")
 
 
 def test_tof_flags_and_cal_edge():
@@ -394,7 +385,7 @@ def test_tof_flags_and_cal_edge():
 
 def test_proto_mismatch():
     r = Rig()
-    check(not r.hello(major=2), "major mismatch refused")
+    check(not r.hello(major=PROTO_MAJOR - 1), "major mismatch refused")
     r.flags = POWER
     r.run(40)
     r.rearm += 1

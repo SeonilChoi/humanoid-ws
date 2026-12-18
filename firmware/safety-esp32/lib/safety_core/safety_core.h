@@ -24,7 +24,6 @@ typedef struct {
     uint32_t t_on_ms;        /* time allowed for the voltage to come up after coil on */
     uint32_t t_drop_ms;      /* voltage must stay low this long to count as chain open */
     uint32_t t_off_ms;       /* time allowed for the voltage to decay after coil off */
-    uint32_t t_soft_ms;      /* software e-stop: time allowed to reach stand */
     uint16_t v_low_mv;       /* battery-low warning */
     uint16_t tof_stop_mm;    /* protective-stop distance */
     uint32_t tof_timeout_ms; /* ToF frame age that counts as a fault */
@@ -44,8 +43,8 @@ typedef struct {
     uint8_t rearm_base;
     bool tof_cal_req;
 
-    bool low_active, soft_active;
-    uint32_t low_since_ms, soft_since_ms;
+    bool low_active;
+    uint32_t low_since_ms;
 
     uint16_t motor_mv;
     bool tof_seen, tof_cal;
