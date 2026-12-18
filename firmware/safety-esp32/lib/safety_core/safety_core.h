@@ -9,37 +9,13 @@
 #define SAFETY_CORE_H
 
 #include "frame.h"
+#include "safety_codes.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef enum {
-    ST_TRIPPED = 0, /* coil off, waiting for a re-arm edge */
-    ST_ARMING = 1,  /* coil on, waiting for motor voltage */
-    ST_ARMED = 2,   /* coil on, motor voltage confirmed */
-    ST_FAULT = 3    /* coil off until the ESP32 is reset */
-} safety_state_t;
-
-typedef enum {
-    TRIP_NONE = 0,
-    TRIP_RESET = 1,      /* ESP32 booted */
-    TRIP_HB_TIMEOUT = 2, /* host heartbeat lost or counter stuck */
-    TRIP_HOST_OFF = 3,   /* host cleared the power request */
-    TRIP_CHAIN_OPEN = 4, /* motor voltage dropped: an e-stop or the wireless relay opened */
-    TRIP_ARM_FAIL = 5,   /* coil on but motor voltage never came up */
-    TRIP_SOFT_ESTOP = 6, /* software e-stop: robot did not stand in time */
-    TRIP_FAULT = 7       /* a latched fault */
-} trip_reason_t;
-
-#define FAULT_WELD 0x0001 /* motor voltage stayed up with the coil off */
-#define FAULT_ADC 0x0002  /* voltage readback failed */
-
-#define STOP_TOF_NEAR 0x01  /* obstacle closer than tof_stop_mm: protective stop */
-#define STOP_TOF_FAULT 0x02 /* no recent ToF frame */
-#define STOP_TOF_UNCAL 0x04 /* no floor baseline: every return counts as an obstacle */
-#define STOP_BATT_LOW 0x08  /* motor voltage under v_low_mv while armed */
-#define STOP_POWER_OFF 0x10 /* coil is off: treat as emergency stop */
+/* safety_state_t, trip_reason_t, FAULT_*, STOP_*: humanoid-interfaces safety_frame/safety_codes.h */
 
 typedef struct {
     uint32_t hb_timeout_ms;  /* host counter must change within this */
