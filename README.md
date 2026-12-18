@@ -7,9 +7,8 @@
 1. [roadmap.md](docs/roadmap.md): 기준 문서. 요소별 수준과 세대(ARTI-H1 → H2 → H3)
 2. [CLAUDE.md](CLAUDE.md): 구성 요소, 단계(1~6), 규칙
 3. [system-architecture.md](docs/system-architecture.md): 전체 구조. 첫머리 목차에 읽을 순서가 있다
-4. [test-stages.md](docs/test-stages.md): 시험 환경과 순서
-5. [criteria.md](docs/criteria.md): 단계별 완료 기준
-6. [decisions.md](docs/decisions.md): 결정 기록. 다른 문서가 D01 같은 번호로 가리킨다
+4. [criteria.md](docs/criteria.md): 시험 환경과 단계별 완료 기준
+5. [decisions.md](docs/decisions.md): 결정 기록. 다른 문서가 D01 같은 번호로 가리킨다
 
 ## 작업별 문서
 
@@ -21,7 +20,7 @@
 | 컨트롤러 | system-architecture.md 2장(배치 구조, 정지 방법, 정책 전환), interfaces.md I3·I4·I7 |
 | 안전 계층 | [safety-concept.md](docs/safety-concept.md), system-architecture.md 2장 독립 안전 계층 |
 | 하드웨어 | system-architecture.md 2장 하드웨어 요구사항 |
-| 실물 시험, 전시 운영 | [operations.md](docs/operations.md), test-stages.md R 단계 |
+| 실물 시험, 전시 운영 | [operations.md](docs/operations.md), criteria.md R 단계 |
 | 얼굴 인식 | system-architecture.md 2장 얼굴 인식 |
 | 로봇별 문서, 보드, 펌웨어 | 세대 브랜치의 `docs/robot.md`, `docs/boards/`, `hardware/`, `firmware/` |
 
