@@ -1,0 +1,508 @@
+"""PC tests for the ARTI-H1 firmware logic (pure C modules, built as a DLL/shared lib).
+
+Run:  python firmware/test/test_logic.py
+Needs clang (LLVM). No C library is needed: the modules use only stdint/stdbool/stddef.
+"""
+import ctypes as C
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FW = os.path.dirname(HERE)
+SRC = [
+    os.path.join(FW, "safety-esp32", "lib", "safety_core", f) for f in ("frame.c", "safety_core.c", "tof_filter.c")
+] + [os.path.join(FW, "estop-wireless", "lib", "estop_link", "estop_link.c")]
+INC = [os.path.join(FW, "safety-esp32", "lib", "safety_core"), os.path.join(FW, "estop-wireless", "lib", "estop_link")]
+
+
+def build():
+    clang = shutil.which("clang") or r"C:\Program Files\LLVM\bin\clang.exe"
+    out_dir = tempfile.mkdtemp()
+    win = platform.system() == "Windows"
+    lib = os.path.join(out_dir, "fwlogic.dll" if win else "libfwlogic.so")
+    cmd = [clang, "-std=c11", "-O1", "-Wall", "-Wextra", "-Werror", "-shared", "-ffreestanding", "-nostdlib"]
+    cmd += ["-I" + i for i in INC] + SRC + ["-o", lib]
+    if win:
+        cmd += ["-fuse-ld=lld", "-Wl,/noentry", "-Wl,/export:frame_crc16"]
+        exports = ["frame_encode", "frame_parser_init", "frame_parser_feed", "host_cmd_pack", "host_cmd_unpack",
+                   "esp_status_pack", "esp_status_unpack", "esp_hello_pack", "esp_hello_unpack",
+                   "safety_default_cfg", "safety_init", "safety_on_hello", "safety_on_cmd", "safety_on_tof",
+                   "safety_tick", "safety_take_tof_cal", "safety_status", "tof_filter_init", "tof_zone_valid",
+                   "tof_calibrate", "tof_obstacle_min", "estop_encode", "estop_decode", "estop_rx_init",
+                   "estop_rx_on_packet", "estop_rx_tick", "estop_tx_init", "estop_tx_tick"]
+        cmd += ["-Wl,/export:" + e for e in exports]
+    else:
+        cmd += ["-fPIC"]
+    subprocess.run(cmd, check=True)
+    return C.CDLL(lib)
+
+
+L = build()
+
+u8, u16, u32, b = C.c_uint8, C.c_uint16, C.c_uint32, C.c_bool
+
+
+class HostCmd(C.Structure):
+    _fields_ = [("counter", u32), ("mode", u8), ("flags", u8), ("rearm_seq", u8)]
+
+
+class EspStatus(C.Structure):
+    _fields_ = [("state", u8), ("trip_reason", u8), ("faults", u16), ("stop_flags", u8), ("coil", u8),
+                ("motor_mv", u16), ("tof_min_mm", u16), ("tof_age_ms", u16), ("uptime_ms", u32)]
+
+
+class Parser(C.Structure):
+    _fields_ = [("st", u8), ("type", u8), ("len", u8), ("idx", u8), ("payload", u8 * 32), ("crc_lo", u8),
+                ("crc_errors", u32)]
+
+
+class Cfg(C.Structure):
+    _fields_ = [("hb_timeout_ms", u32), ("v_on_min_mv", u16), ("v_off_max_mv", u16), ("t_on_ms", u32),
+                ("t_drop_ms", u32), ("t_off_ms", u32), ("t_soft_ms", u32), ("v_low_mv", u16),
+                ("tof_stop_mm", u16), ("tof_timeout_ms", u32)]
+
+
+class Safety(C.Structure):  # opaque, sized generously
+    _fields_ = [("raw", u8 * 512)]
+
+
+class Hb(C.Structure):
+    _fields_ = [("pair_id", u8), ("boot_id", u32), ("seq", u32)]
+
+
+class Rx(C.Structure):
+    _fields_ = [("relay", b), ("have_link", b), ("good", u8), ("boot_id", u32), ("last_seq", u32), ("last_ok_ms", u32)]
+
+
+class Tx(C.Structure):
+    _fields_ = [("released", b), ("raw_released", b), ("raw_since_ms", u32)]
+
+
+class Tof(C.Structure):
+    _fields_ = [("base_mm", u16 * 64), ("margin_mm", u16), ("max_range_mm", u16), ("calibrated", b)]
+
+
+L.frame_crc16.restype = u16
+L.frame_encode.restype = C.c_size_t
+L.frame_encode.argtypes = [u8, C.c_void_p, u8, C.c_void_p, C.c_size_t]
+L.frame_parser_feed.restype = b
+L.frame_parser_feed.argtypes = [C.c_void_p, u8]
+L.safety_tick.restype = b
+L.safety_tick.argtypes = [C.c_void_p, u32, u16, b]
+L.safety_on_hello.restype = b
+L.safety_on_hello.argtypes = [C.c_void_p, u32, u8, u8]
+L.safety_on_cmd.argtypes = [C.c_void_p, u32, C.c_void_p]
+L.safety_on_tof.argtypes = [C.c_void_p, u32, u16, b]
+L.safety_init.argtypes = [C.c_void_p, C.c_void_p, u32]
+L.safety_status.argtypes = [C.c_void_p, u32, C.c_void_p]
+L.safety_take_tof_cal.restype = b
+L.tof_obstacle_min.restype = u16
+L.tof_calibrate.restype = C.c_int
+L.tof_filter_init.argtypes = [C.c_void_p, u16, u16]
+L.estop_rx_tick.restype = b
+L.estop_rx_tick.argtypes = [C.c_void_p, u32]
+L.estop_rx_on_packet.argtypes = [C.c_void_p, u32, C.c_void_p]
+L.estop_tx_tick.restype = C.c_int
+L.estop_tx_tick.argtypes = [C.c_void_p, u32, b]
+L.estop_tx_init.argtypes = [C.c_void_p, u32]
+L.estop_decode.restype = b
+L.estop_decode.argtypes = [C.c_void_p, C.c_size_t, u8, C.c_void_p]
+L.estop_encode.restype = C.c_size_t
+
+ST_TRIPPED, ST_ARMING, ST_ARMED, ST_FAULT = range(4)
+TRIP = dict(NONE=0, RESET=1, HB=2, HOST_OFF=3, CHAIN=4, ARM_FAIL=5, SOFT=6, FAULT=7)
+POWER, SOFT, STOOD, TOFCAL = 1, 2, 4, 8
+V_ON = 26000
+
+FAILS = []
+
+
+def check(cond, msg):
+    if not cond:
+        FAILS.append(msg)
+        print("FAIL:", msg)
+
+
+# ---------------------------------------------------------------- frame
+def frame(t, payload):
+    buf = (u8 * 64)()
+    p = (u8 * len(payload))(*payload)
+    n = L.frame_encode(t, p, len(payload), buf, 64)
+    return bytes(buf[:n])
+
+
+def parse(data):
+    p = Parser()
+    L.frame_parser_init(C.byref(p))
+    got = []
+    for x in data:
+        if L.frame_parser_feed(C.byref(p), x):
+            got.append((p.type, bytes(p.payload[:p.len])))
+    return got, p.crc_errors
+
+
+def test_frame():
+    check(L.frame_crc16(b"123456789", 9) == 0x29B1, "crc16 CCITT-FALSE check value")
+    f = frame(0x02, [1, 2, 3, 4, 5, 6, 7])
+    got, err = parse(b"\x00\xa5\xa5" + f + b"\x5a" + f)
+    check(got == [(0x02, bytes([1, 2, 3, 4, 5, 6, 7]))] * 2 and err == 0, "parser resyncs on noise")
+    bad = bytearray(f)
+    bad[5] ^= 0xFF
+    got, err = parse(bytes(bad) + f)
+    check(got == [(0x02, bytes([1, 2, 3, 4, 5, 6, 7]))] and err == 1, "bad crc dropped, next frame ok")
+    got, _ = parse(b"\xa5\x5a\x02\xff" + f)
+    check(len(got) == 1, "oversize length rejected")
+    c = HostCmd(0xDEADBEEF, 1, 5, 9)
+    out = (u8 * 7)()
+    check(L.host_cmd_pack(C.byref(c), out) == 7, "host_cmd len")
+    c2 = HostCmd()
+    L.host_cmd_unpack(out, 7, C.byref(c2))
+    check((c2.counter, c2.mode, c2.flags, c2.rearm_seq) == (0xDEADBEEF, 1, 5, 9), "host_cmd roundtrip")
+    check(L.host_cmd_unpack(out, 6, C.byref(c2)) == 0, "host_cmd wrong len rejected")
+    s = EspStatus(2, 0, 3, 0x11, 1, 25123, 456, 12, 123456)
+    o = (u8 * 16)()
+    L.esp_status_pack(C.byref(s), o)
+    s2 = EspStatus()
+    L.esp_status_unpack(o, 16, C.byref(s2))
+    check(bytes(s2) == bytes(s), "status roundtrip")
+
+
+# ---------------------------------------------------------------- safety core
+class Rig:
+    def __init__(self, **cfg):
+        self.c = Cfg()
+        L.safety_default_cfg(C.byref(self.c))
+        for k, v in cfg.items():
+            setattr(self.c, k, v)
+        self.s = Safety()
+        self.t = 0
+        self.mv = 0
+        self.counter = 0
+        self.flags = 0
+        self.rearm = 0
+        L.safety_init(C.byref(self.s), C.byref(self.c), 0)
+
+    def hello(self, major=1):
+        return L.safety_on_hello(C.byref(self.s), self.t, major, 0)
+
+    def cmd(self, stuck=False):
+        if not stuck:
+            self.counter += 1
+        c = HostCmd(self.counter, 1, self.flags, self.rearm & 0xFF)
+        L.safety_on_cmd(C.byref(self.s), self.t, C.byref(c))
+
+    def tick(self, adc_ok=True):
+        return L.safety_tick(C.byref(self.s), self.t, self.mv, adc_ok)
+
+    def status(self):
+        o = EspStatus()
+        L.safety_status(C.byref(self.s), self.t, C.byref(o))
+        return o
+
+    def run(self, ms, send=True, stuck=False, coil_drives_v=True):
+        """Advance ms in 1 ms ticks; host sends every 20 ms; motor voltage follows the coil."""
+        coil = None
+        for _ in range(ms):
+            self.t += 1
+            if send and self.t % 20 == 0:
+                self.cmd(stuck)
+            coil = self.tick()
+            if coil_drives_v:
+                self.mv = V_ON if coil else 0
+        return coil
+
+    def arm(self):
+        self.hello()
+        self.flags = POWER
+        self.run(40)
+        self.rearm += 1
+        self.run(40)
+        return self.status()
+
+
+def test_boot_never_arms():
+    r = Rig()
+    r.hello()
+    r.flags = POWER
+    r.rearm = 7  # host had already counted re-arms before the ESP32 reset
+    check(not r.run(200), "boot: coil stays off without an edge")
+    st = r.status()
+    check(st.state == ST_TRIPPED and st.trip_reason == TRIP["RESET"], "boot: tripped/reset")
+    check(st.stop_flags & 0x10, "boot: POWER_OFF flag")
+
+
+def test_arm_and_heartbeat_loss():
+    r = Rig()
+    st = r.arm()
+    check(st.state == ST_ARMED and st.coil == 1, "arm: armed")
+    t0 = r.t
+    coil = r.run(150, send=False)
+    st = r.status()
+    check(not coil and st.trip_reason == TRIP["HB"], "hb loss trips")
+    check(r.t - t0 <= 150, "hb loss within timeout window")
+    # find the actual cut time
+    r2 = Rig()
+    r2.arm()
+    t0 = r2.t
+    while r2.run(1, send=False):
+        pass
+    check(r2.t - t0 <= r2.c.hb_timeout_ms + 20, f"hb cut after {r2.t - t0} ms")
+
+
+def test_stuck_counter_trips():
+    r = Rig()
+    r.arm()
+    check(not r.run(200, stuck=True), "stuck counter trips")
+    check(r.status().trip_reason == TRIP["HB"], "stuck counter reason")
+
+
+def test_reconnect_needs_hello_and_new_edge():
+    r = Rig()
+    r.arm()
+    r.run(200, send=False)  # host dies
+    r.rearm += 1            # restarted host with a different seq
+    check(not r.run(100), "commands without hello are ignored")
+    r.hello()
+    check(not r.run(100), "first command after hello is only a baseline")
+    r.rearm += 1
+    check(r.run(60), "new edge after hello re-arms")
+
+
+def test_chain_open_latches():
+    r = Rig()
+    r.arm()
+    r.run(5, coil_drives_v=False)
+    r.mv = 0  # e-stop opens the coil chain in hardware
+    check(not r.run(40, coil_drives_v=False), "chain open trips")
+    check(r.status().trip_reason == TRIP["CHAIN"], "chain open reason")
+    r.mv = V_ON  # releasing the button alone; voltage stays off since coil is off
+    r.mv = 0
+    check(not r.run(200), "releasing the button does not re-arm")
+
+
+def test_voltage_glitch_tolerated():
+    r = Rig()
+    r.arm()
+    for _ in range(3):
+        r.mv = 0
+        r.t += 1
+        r.tick()
+        r.mv = V_ON
+        r.run(5, coil_drives_v=False)
+    check(r.status().state == ST_ARMED, "short dips under t_drop do not trip")
+
+
+def test_arm_fail_when_chain_open():
+    r = Rig()
+    r.hello()
+    r.flags = POWER
+    r.run(40)
+    r.rearm += 1
+    r.run(400, coil_drives_v=False)  # voltage never rises: e-stop still pressed
+    st = r.status()
+    check(st.state == ST_TRIPPED and st.trip_reason == TRIP["ARM_FAIL"] and not st.coil, "arm fail")
+
+
+def test_rearm_refused_conditions():
+    r = Rig()
+    r.hello()
+    r.flags = 0  # no power request
+    r.run(40)
+    r.rearm += 1
+    check(not r.run(40), "no power_req: no arm")
+    r.flags = POWER | SOFT
+    r.rearm += 1
+    check(not r.run(40), "soft e-stop active: no arm")
+    r.flags = POWER
+    r.mv = 9000  # contactor not proven open
+    r.rearm += 1
+    check(not r.run(40, coil_drives_v=False), "voltage present: no arm")
+
+
+def test_host_off():
+    r = Rig()
+    r.arm()
+    r.flags = 0
+    check(not r.run(40), "power_req cleared trips")
+    check(r.status().trip_reason == TRIP["HOST_OFF"], "host off reason")
+
+
+def test_weld_fault_latches():
+    r = Rig(t_off_ms=500)
+    r.arm()
+    r.flags = 0
+    r.run(30)
+    r.mv = V_ON  # contactor welded: voltage stays after coil off
+    r.run(600, coil_drives_v=False)
+    st = r.status()
+    check(st.state == ST_FAULT and st.faults & 1, "weld fault latched")
+    r.mv = 0
+    r.flags = POWER
+    r.rearm += 1
+    check(not r.run(100), "no re-arm in fault")
+
+
+def test_adc_fault():
+    r = Rig()
+    r.arm()
+    r.t += 1
+    check(not r.tick(adc_ok=False), "adc fault cuts")
+    check(r.status().state == ST_FAULT, "adc fault latched")
+
+
+def test_soft_estop():
+    r = Rig(t_soft_ms=1000)
+    r.arm()
+    r.flags = POWER | SOFT
+    check(r.run(900), "soft e-stop: power kept while standing up")
+    check(not r.run(200), "soft e-stop: cut after deadline")
+    check(r.status().trip_reason == TRIP["SOFT"], "soft reason")
+    r2 = Rig(t_soft_ms=1000)
+    r2.arm()
+    r2.flags = POWER | SOFT
+    r2.run(500)
+    r2.flags = POWER | SOFT | STOOD
+    check(r2.run(2000), "soft e-stop: stood in time keeps power")
+
+
+def test_tof_flags_and_cal_edge():
+    r = Rig()
+    r.hello()
+    r.run(40)
+    st = r.status()
+    check(st.stop_flags & 0x02, "no tof yet: TOF_FAULT")
+    L.safety_on_tof(C.byref(r.s), r.t, 300, True)
+    check(r.status().stop_flags & 0x01, "tof 300 < 400: NEAR")
+    L.safety_on_tof(C.byref(r.s), r.t, 0xFFFF, False)
+    st = r.status()
+    check(not (st.stop_flags & 0x01) and st.stop_flags & 0x04, "no obstacle; uncalibrated flag")
+    r.run(400)
+    check(r.status().stop_flags & 0x02, "stale tof: TOF_FAULT")
+    r.flags = TOFCAL
+    r.run(40)
+    check(L.safety_take_tof_cal(C.byref(r.s)), "tof cal edge seen")
+    r.run(40)
+    check(not L.safety_take_tof_cal(C.byref(r.s)), "tof cal edge only once")
+
+
+def test_proto_mismatch():
+    r = Rig()
+    check(not r.hello(major=2), "major mismatch refused")
+    r.flags = POWER
+    r.run(40)
+    r.rearm += 1
+    check(not r.run(100), "no arm without matching hello")
+
+
+# ---------------------------------------------------------------- tof filter
+def test_tof_filter():
+    f = Tof()
+    L.tof_filter_init(C.byref(f), 80, 2000)
+    d = (C.c_int16 * 64)(*([600] * 32 + [0] * 32))
+    st = (u8 * 64)(*([5] * 32 + [255] * 32))
+    nt = (u8 * 64)(*([1] * 32 + [0] * 32))
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 600, "uncalibrated: floor counts")
+    check(L.tof_calibrate(C.byref(f), d, st, nt, 64) == 32, "calibrate sees 32 floor zones")
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 0xFFFF, "floor rejected")
+    d[3] = 450
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 450, "hand over the floor detected")
+    d[3] = 540
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 0xFFFF, "within margin ignored")
+    d[40], st[40], nt[40] = 900, 5, 1
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 900, "return in an empty zone counts")
+    st[40] = 4
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 0xFFFF, "invalid status ignored")
+
+
+# ---------------------------------------------------------------- wireless e-stop
+def pkt(boot, seq, pair=3):
+    h = Hb(pair, boot, seq)
+    out = (u8 * 12)()
+    L.estop_encode(C.byref(h), out)
+    return bytes(out)
+
+
+def rx_feed(r, t, data, pair=3):
+    h = Hb()
+    buf = (u8 * len(data))(*data)
+    if L.estop_decode(buf, len(data), pair, C.byref(h)):
+        L.estop_rx_on_packet(C.byref(r), t, C.byref(h))
+        return True
+    return False
+
+
+def test_estop_codec():
+    check(rx_feed(Rx(), 0, pkt(1, 1)), "decode ok")
+    check(not rx_feed(Rx(), 0, pkt(1, 1, pair=4)), "other pair rejected")
+    check(not rx_feed(Rx(), 0, pkt(1, 1)[:11]), "short rejected")
+
+
+def test_estop_rx():
+    r = Rx()
+    L.estop_rx_init(C.byref(r))
+    check(not L.estop_rx_tick(C.byref(r), 0), "boot: relay off")
+    t, seq = 0, 0
+    closed_at = None
+    for _ in range(10):
+        t += 20
+        seq += 1
+        rx_feed(r, t, pkt(9, seq))
+        if L.estop_rx_tick(C.byref(r), t) and closed_at is None:
+            closed_at = seq
+    check(closed_at == 5, f"relay closes after 5 heartbeats (got {closed_at})")
+    # transmitter stops (button pressed): relay must open within 200 ms + one tick
+    last = t
+    while L.estop_rx_tick(C.byref(r), t):
+        t += 1
+    check(t - last <= 201, f"relay opens {t - last} ms after last heartbeat")
+    # replay of old packets must not close it
+    for s in range(1, 11):
+        t += 20
+        rx_feed(r, t, pkt(9, s))
+    # have_link was dropped, so the first replay starts a count; seq must still rise
+    r2 = Rx()
+    L.estop_rx_init(C.byref(r2))
+    t = 0
+    for s in range(1, 8):
+        t += 20
+        rx_feed(r2, t, pkt(9, s))
+    check(L.estop_rx_tick(C.byref(r2), t), "closed")
+    for _ in range(20):
+        t += 20
+        rx_feed(r2, t, pkt(9, 5))  # repeated old seq
+    check(not L.estop_rx_tick(C.byref(r2), t), "duplicates do not keep it closed")
+    # transmitter reboot opens the relay
+    r3 = Rx()
+    L.estop_rx_init(C.byref(r3))
+    t = 0
+    for s in range(1, 8):
+        t += 20
+        rx_feed(r3, t, pkt(9, s))
+    t += 20
+    rx_feed(r3, t, pkt(10, 1))
+    check(not L.estop_rx_tick(C.byref(r3), t), "new boot_id opens relay")
+
+
+def test_estop_tx():
+    x = Tx()
+    L.estop_tx_init(C.byref(x), 0)
+    acts = [L.estop_tx_tick(C.byref(x), t, True) for t in range(0, 60)]
+    check(acts[10] == 0 and acts[55] == 1, "release debounced 50 ms then send")
+    check(L.estop_tx_tick(C.byref(x), 61, False) == 0, "press stops sending at once")
+    check(L.estop_tx_tick(C.byref(x), 62, True) == 0, "bounce back does not send")
+    a = None
+    for t in range(63, 700):
+        a = L.estop_tx_tick(C.byref(x), t, False)
+    check(a == 2, "held pressed: sleep")
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for t in tests:
+        t()
+    print(f"{len(tests)} tests, {len(FAILS)} failures")
+    sys.exit(1 if FAILS else 0)
