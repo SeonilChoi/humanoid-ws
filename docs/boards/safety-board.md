@@ -1,6 +1,6 @@
 # 안전 MCU 보드: 요구 사항과 회로 기준
 
-> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E4).
+> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E3).
 
 독립 안전 계층 보드의 **요구 사항과 회로 설계 기준**이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(독립 안전 계층, LiDAR와 ToF, 정지 방법), 위험 분석은 [safety-concept.md](../safety-concept.md), 메시지는 [interfaces.md](../interfaces.md) I4에 있다. 다른 보드는 [power-board.md](power-board.md)(② 전원·제어 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다.
 

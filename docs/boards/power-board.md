@@ -1,6 +1,6 @@
 # ② 전원·제어 보드: 회로 기준
 
-> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E4).
+> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E3).
 
 ARTI-H2부터 쓰는 **작은 전류 전원 보드**의 회로 설계 기준이다. 무엇을 왜 하는지는 [system-architecture.md](../system-architecture.md) 2장(하드웨어 운영: 배터리 잔량, BMS, 전원 분리)과 9장(충전대 설계 목표), 2장 하드웨어 요구사항, [interfaces.md](../interfaces.md) I6에 있다. 보드 구성 결정은 [decisions.md](../decisions.md) D31이다. 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [motor-power-board.md](motor-power-board.md)(③ 모터 전원 보드)에 있다. 로봇별 배선은 `arti-h1` 브랜치의 docs/robot.md, [robot.md](../robot.md)에 있다.
 

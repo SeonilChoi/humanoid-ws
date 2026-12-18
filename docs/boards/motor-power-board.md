@@ -1,6 +1,6 @@
 # ③ 모터 전원 보드: 요구 사항
 
-> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E4).
+> **상태 (2026-12-17, D40)**: ARTI-H2용 보드다. 설계와 제작 전 검토 두 번이 끝났다(모두 조건부, [reviews/](reviews/)). 주문 전에 검토 결과의 남은 항목과 ARTI-H1에서 배운 것을 먼저 반영한다([roadmap.md](../roadmap.md) E3).
 
 ARTI-H2부터 쓰는 **모터 큰 전류 보드**의 요구 사항이다. 보드 밖에 흩어진 큰 전류 부품(단자대형 분배기, 퓨즈박스, 외부 분류기와 감지선)을 보드로 줄이기 위해 만든다([decisions.md](../decisions.md) D31). 다른 보드는 [safety-board.md](safety-board.md)(① 안전 MCU 보드)와 [power-board.md](power-board.md)(② 전원·제어 보드)에 있다.
 
