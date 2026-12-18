@@ -5,7 +5,7 @@
 ## 대상 플랫폼
 
 - 기준은 이족 보행 휴머노이드 로봇이고, 특정 로봇에 묶이지 않는다. 로봇마다 다른 것(관절 수, 모터, 센서, 제한값, 정책)은 로봇별 설정과 로봇별 문서에 둔다.
-- 공통 문서에는 로봇 이름이나 부품 이름을 쓰지 않는다. 예외는 `main` 브랜치의 기준 문서 `docs/roadmap.md`(요소별 커리큘럼과 세대 ARTI-H1 → ARTI-H2 → ARTI-H3)뿐이다.
+- 공통 문서에는 로봇 이름이나 부품 이름을 쓰지 않는다(예외: `main`의 `docs/roadmap.md`).
 - `main`에는 전체 로드맵과 공통 문서(`docs/roadmap.md`, `docs/design.md`, `docs/operations.md`)를 둔다. 세대 브랜치(`arti-h1`, `arti-h2`, `arti-h3`)에는 그 세대가 도달할 목표만 담은 `docs/robot.md` 하나를 두고(보드와 펌웨어는 `docs/boards/`, `hardware/`, `firmware/`), 공통 문서는 두지 않는다.
 
 ## 구성 요소
@@ -23,25 +23,22 @@
 
 명령은 Claude → humanoid-llm-gateway → humanoid-behavior → humanoid-controller 순서로 간다. Claude는 게이트웨이의 도구로만 로봇을 움직인다.
 
-로봇에 가는 명령은 조이스틱 입력과 같은 형식(연속값, 확장 가능한 이산 요청, 출처)이라 컨트롤러의 조이스틱 로직을 다시 쓴다. humanoid-sim은 컨트롤러 자리(I3)나 모터 자리(I7)에 붙으므로 주소만 바꿔 시뮬레이터와 실제 로봇을 오간다.
-
-ARTI-H1의 구조는 `docs/robot.md`, 문서 읽는 순서는 `README.md`에 있다.
+로봇에 가는 명령은 조이스틱 입력과 같은 형식(연속값, 확장 가능한 이산 요청, 출처)이라 컨트롤러의 조이스틱 로직을 다시 쓴다. humanoid-sim은 두 방식으로 붙는다: 컨트롤러 대신 들어가 컨트롤러가 받을 명령을 받거나, 컨트롤러는 그대로 두고 실제 모터 대신 모터 명령을 받는다. 그래서 주소만 바꿔 시뮬레이터와 실제 로봇을 오간다.
 
 ## 단계
 
-1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/robot.md`의 작업 계약)을 쓴다.
-2. humanoid-sim으로 humanoid-llm-gateway를 시험한다. (현재)
+1. 모의 로봇으로 humanoid-llm-gateway를 만든다. 클라이언트는 Claude Code나 Claude Desktop이고, 도구는 MCP로 제공한다. 1단계부터 작업 ID 방식(`docs/robot.md`의 작업 계약)을 쓴다. (현재)
+2. humanoid-sim으로 humanoid-llm-gateway를 시험한다.
 3. humanoid-llm-gateway를 humanoid-controller에 연결한다. 명령은 조이스틱 형식으로 바꿔 컨트롤러에 바로 보낸다.
 4. 로봇 상태와 안전 검사를 추가한다. humanoid-behavior가 humanoid-llm-gateway와 컨트롤러 사이에 들어간다.
 5. Claude API와 음성으로 자체 클라이언트를 만든다.
 6. 실제 로봇에서 시험한다.
 
-- 위 단계를 어느 세대에서 끝내는지는 `main` 브랜치의 `docs/roadmap.md`에, ARTI-H1이 끝내는 단계와 세대 안의 단계(H1-1~H1-3)는 `docs/robot.md`에 있다.
 - 단계를 시작하거나 끝내기 전에 `docs/robot.md`의 완료 기준을 읽는다. 단계는 모든 기준을 통과해야만 끝난다. 시험 환경(시뮬레이션, 벤치, 실물)도 거기에 있다.
 
 ## 안전 규칙
 
-- 내가 요청하지 않으면 실제 로봇이나 모터를 움직이는 프로그램을 실행하지 않는다. 모터 벤치도 같다.
+- 내가 요청하지 않으면 실제 로봇이나 모터를 움직이는 프로그램을 실행하지 않는다.
 - 묻지 않고 다음 파일을 고치지 않는다: 로봇별 설정(`motor.yaml`, `robot.urdf` 등), ONNX 파일, 안전 MCU 펌웨어, 모터 내부 설정(통신 타임아웃 등).
 - 실제 조이스틱은 항상 Claude의 명령보다 우선한다.
 - 비상 정지 중에는 어떤 명령도 로봇을 움직이지 못한다. 이 규칙을 약하게 만드는 변경은 하지 않는다.
