@@ -1,6 +1,6 @@
 # ARTI-H2
 
-두 번째 세대 로봇이다. 메인 배터리는 6S3P다. 도달점은 **보고, 표현하고, 스스로 움직이기, R5(제한 구역 자율)까지**이고, 자체 PCB를 처음 쓴다(D39, D40). 요소별 수준과 통합 단계(H2-0~H2-4)는 [roadmap.md](../roadmap.md)에 있다. 실물 단계는 ARTI-H1이 R4를 마친 뒤 시작하고, 부품 구매·시뮬레이션·벤치는 그 전에 시작할 수 있다. 공통 요구사항은 [system-architecture.md](../system-architecture.md) 2장 "하드웨어 요구사항"에 있다. 사야 할 부품은 아래 "구매 목록"에 있다. 직접 만드는 보드는 [boards/](../boards/)에 있다. 이 문서는 ARTI-H2에만 해당하는 것을 적는다. 정해지는 대로 `arti-h1` 브랜치의 arti-h1.md와 같은 형식으로 채운다.
+두 번째 세대 로봇이다. 메인 배터리는 6S3P다. 도달점은 **보고, 표현하고, 스스로 움직이기, R5(제한 구역 자율)까지**이고, 자체 PCB를 처음 쓴다(D39, D40). 요소별 수준과 통합 단계(H2-0~H2-4)는 [roadmap.md](roadmap.md)에 있다. 실물 단계는 ARTI-H1이 R4를 마친 뒤 시작하고, 부품 구매·시뮬레이션·벤치는 그 전에 시작할 수 있다. 공통 요구사항은 [system-architecture.md](system-architecture.md) 2장 "하드웨어 요구사항"에 있다. 사야 할 부품은 아래 "구매 목록"에 있다. 직접 만드는 보드는 [boards/](boards/)에 있다. 이 문서는 ARTI-H2에만 해당하는 것을 적는다. 정해지는 대로 `arti-h1` 브랜치의 arti-h1.md와 같은 형식으로 채운다.
 
 ## 전원
 
@@ -15,7 +15,7 @@
 | 충전기 | 지금 쓰는 것: FY0632522500 (6S, 25.2V 2.5A). 전압은 배터리와 맞는다. 7S용 29.4V 충전기는 쓰지 않는다(과충전). 충전 중에는 Jetson만 켜 두므로(아래 충전 방식) 부하는 약 10~25W이고, 2.5A면 실제 충전 전류는 약 1.5~2A, 15Ah를 바닥부터 채우는 데 약 8~11시간이다. 더 빨리 다시 써야 하면 5A급으로 바꾼다 [미정] |
 | 충전 방식 | (2026-12-17) 모터를 켠 채 도킹하고, 의자 형태의 충전대에 거치된 뒤 모터를 끄고 Jetson만 켠 채 충전한다(D15 거치형). 일어나기 전에 충전 입구 스위치를 끄고(CHG_OFF) 모터를 켠다 |
 | 충전대 | ARTI-H2 전용(로봇마다 따로, D15 덧붙임). 로봇 쪽 접점은 ② J8 충전 입구에 잇는다 |
-| 충전 입구 | 몸의 충전 입구 → ② 보드 충전 입구 스위치 → ③-B + 버스. 행동 관리자가 켜고 끈다([system-architecture.md](../system-architecture.md) 9장 충전대 설계 목표). 충전은 항상 충전 입구로 한다 |
+| 충전 입구 | 몸의 충전 입구 → ② 보드 충전 입구 스위치 → ③-B + 버스. 행동 관리자가 켜고 끈다([system-architecture.md](system-architecture.md) 9장 충전대 설계 목표). 충전은 항상 충전 입구로 한다 |
 | 안전 MCU 보드 | 공통 보드를 그대로 쓴다. 문턱 값만 6S로 설정. 보드 전원은 메인 배터리, 별도 MCU 배터리는 쓰지 않는다 |
 
 ```
@@ -94,14 +94,14 @@ ARTI-H2에 붙이거나 사야 하는 부품이다. 직접 만드는 보드는 A
 
 | 보드 | 조건 (근거) | 수량 | 상태 |
 |---|---|---|---|
-| ① 안전 MCU 보드 | [boards/safety-board.md](../boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관. ARTI-H1 경험으로 고친 뒤 주문 |
-| ② 전원·제어 보드 | [boards/power-board.md](../boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관 |
-| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](../boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
-| ③-B 메인 입력 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) | 1 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
-| ③-C 제동 초퍼 보드 | [boards/motor-power-board.md](../boards/motor-power-board.md) 3a장. 문턱 값은 ARTI-H2용으로 다시 정함(지금 설계는 7S 전용) | 1 (+예비) | 보관, ARTI-H2 기준값으로 고친 뒤 주문 |
+| ① 안전 MCU 보드 | [boards/safety-board.md](boards/safety-board.md). BOM은 `hardware/humanoid-safety-board/fab/bom.csv`. 문턱 값만 6S로 설정 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관. ARTI-H1 경험으로 고친 뒤 주문 |
+| ② 전원·제어 보드 | [boards/power-board.md](boards/power-board.md). 12V 강압 보드 위, 12V 분기 Jetson·JT128·캡처 카드 | 1 (+예비 1) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-A 모터 분배 모듈 | [boards/motor-power-board.md](boards/motor-power-board.md). 6출력, 모터마다 퓨즈 | 3 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-B 메인 입력 보드 | [boards/motor-power-board.md](boards/motor-power-board.md) | 1 (+예비) | 설계·제작 전 검토 끝(조건부), 보관 |
+| ③-C 제동 초퍼 보드 | [boards/motor-power-board.md](boards/motor-power-board.md) 3a장. 문턱 값은 ARTI-H2용으로 다시 정함(지금 설계는 7S 전용) | 1 (+예비) | 보관, ARTI-H2 기준값으로 고친 뒤 주문 |
 | CAN 인터페이스 (4채널) | 다리 3채널 + 팔 1채널 (D12). **CANable**(USB-CAN)을 버스마다 1개. 전용 CAN 보드는 만들지 않는다. 모터 도착 후 버스 부하를 실측한다 | 4 | 결정 |
 
-- **자체 보드는 ARTI-H2부터 쓴다(D40).** ARTI-H1은 시판 부품과 ESP32 서브 보드로 하고, 거기서 배운 것을 반영해 고친 뒤 주문한다([roadmap.md](../roadmap.md) E4). PCB 제작처의 최소 수량(보통 5장)으로 예비를 함께 받는다.
+- **자체 보드는 ARTI-H2부터 쓴다(D40).** ARTI-H1은 시판 부품과 ESP32 서브 보드로 하고, 거기서 배운 것을 반영해 고친 뒤 주문한다([roadmap.md](roadmap.md) E4). PCB 제작처의 최소 수량(보통 5장)으로 예비를 함께 받는다.
 
 ### 따로 구해 보내는 부품 (PCB 조립처 재고에 없음)
 
@@ -131,8 +131,8 @@ PCB 조립처 재고에 없어 따로 사서 조립처에 보내거나(위탁) �
 
 | 부품 | 조건 (근거) | 후보 제품 | 수량 | 상태 |
 |---|---|---|---|---|
-| 메인 배터리 | 6S3P, 삼성 SDI 50S, 연속 100A (arti-h2.md) | — | 1 | 있음 |
-| BMS | DALY 스마트 BMS, 공용 포트 (arti-h2.md) | — | 1 | 있음 |
+| 메인 배터리 | 6S3P, 삼성 SDI 50S, 연속 100A (이 문서) | — | 1 | 있음 |
+| BMS | DALY 스마트 BMS, 공용 포트 (이 문서) | — | 1 | 있음 |
 | 충전기 | 6S(25.2V) 리튬 이온. 충전 중에는 Jetson만 켜 두므로 2.5A로도 약 8~11시간에 찬다. 빨리 다시 써야 하면 5A급 (아키텍처 9장, arti-h2.md) | FY0632522500 (25.2V 2.5A), 5A급으로 바꿀지 미정 | 1 | 있음 (2.5A) |
 | 분류기 (션트) | 200A, 50mV급. ③-B 보드에 직접 고정 (③ 보드 3장) | ③-B 형태에 맞춰 정함 | 1 | 보류 |
 | 메인 스위치 | 정비·운반용. 모터 전류 정격 (아키텍처 2장) | 미정 | 1 | 미정 |
@@ -144,7 +144,7 @@ PCB 조립처 재고에 없어 따로 사서 조립처에 보내거나(위탁) �
 
 | 부품 | 조건 (근거) | 후보 제품 | 수량 | 상태 |
 |---|---|---|---|---|
-| 온보드 컴퓨터 | 12V 입력 (arti-h2.md) | Jetson Orin Nano | 1 | 있음 |
+| 온보드 컴퓨터 | 12V 입력 (이 문서) | Jetson Orin Nano | 1 | 있음 |
 
 ### 인식 (4단계부터)
 
