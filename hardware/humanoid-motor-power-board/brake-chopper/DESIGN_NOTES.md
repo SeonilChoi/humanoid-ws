@@ -13,7 +13,7 @@
 | 배치·배선 | 완료. 반 유로카드 **100 × 80 mm**(②·③-A와 같은 크기, 모서리에서 4 mm M3 구멍 4개), 4층, 미배선 0. 큰 전류는 F.Cu 동박 면(MV, BRK_D), 신호는 Freerouting |
 | DRC | 오류 0. 경고는 실크만(겹침 18, 동박 위 18, 가장자리 3). 회로도 대조 불일치 0 |
 | 제조 파일 | `fab/`: 거버·드릴(16개 + zip), 위치 파일(38개, REDCUBE·시험점 제외), BOM(31줄), DRC·ERC 보고서, 회로도 PDF, 주문 메모 `fab/ORDER_NOTES.md`. **주문은 하지 않았다** |
-| 제작 전 평가 | `docs/boards/reviews/2026-12-17-prefab-motor-power-boards.md`. 반영 결과는 7장. **6S 로봇(ARTI-H2)용으로는 값표가 나올 때까지 주문하지 않는다** |
+| 제작 전 평가 | 제작 전 평가(2026-12-17) (git 이력에 있음. 남은 항목은 `docs/boards/motor-power-board.md` "남은 검토 사항"). 반영 결과는 7장. **6S 로봇(ARTI-H2)용으로는 값표가 나올 때까지 주문하지 않는다** |
 
 ## 2. 블록
 
@@ -87,7 +87,7 @@
 
 ## 7. 제작 전 평가 반영 (2026-12-17)
 
-평가: `docs/boards/reviews/2026-12-17-prefab-motor-power-boards.md`(F-x, P-xx는 그 문서 기준).
+평가: 제작 전 평가(2026-12-17) (git 이력에 있음. 남은 항목은 `docs/boards/motor-power-board.md` "남은 검토 사항"). F-x, P-xx는 그 문서 기준.
 
 | 항목 | 조치 |
 |---|---|
