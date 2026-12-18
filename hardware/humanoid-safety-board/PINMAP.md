@@ -63,7 +63,7 @@ MCU: STM32G474RETx (LQFP64). 이 표는 회로도(`humanoid-safety-board.kicad_s
 |---|---|---|---|---|
 | J1 | BATT_IN | Molex Micro-Fit 3.0, 2핀, 수평 | 왼쪽 가장자리 | 1 VBAT_IN, 2 GND. ② J2(SAFETY_BOARD_PWR, F2 1 A)에서. GND 선은 컨택터 코일 귀환도 나르므로 AWG20 이상 |
 | J12 | CONTACTOR | Micro-Fit 3.0, 3핀, 수평 | 왼쪽 가장자리 | 1 COIL_POS (유선 버튼 접점 1을 거친 코일+, EV200 빨강), 2 COIL_NEG (코일−, EV200 검정, 보드가 끊음), 3 MOTOR_V (컨택터 모터 측). 코일 전류는 2번(COIL_NEG) → Q5만 지나며 그 경로는 0.5 mm. 1번은 감지용(LED, 분압)이라 전류가 작다. 투입 3.8 A·130 ms. 보드 밖 코일 전원에 T2A 지연형 퓨즈 |
-| J9 | ESTOP1_WIRELESS | JST GH 2핀 | 왼쪽 가장자리 | 1 SRC (+5V, 470 Ω), 2 RET. NC 루프. 무선 수신기(Panasonic @seguro wes)의 릴레이 접점 2개를 **직렬로** 잇는다. 수신기 전원은 ② 보드 12 V 분기(J16) |
+| J9 | ESTOP1_WIRELESS | JST GH 2핀 | 왼쪽 가장자리 | 1 SRC (+5V, 470 Ω), 2 RET. NC 루프. 무선 수신기(Panasonic @seguro wes)의 **접점 2**만 잇는다. 접점 1은 보드 밖에서 코일에 직렬. 수신기 전원은 ② 보드 12 V 분기(J16) |
 | J10 | ESTOP2_WIRED | JST GH 2핀 | 왼쪽 가장자리 | 1 SRC, 2 RET. 유선 2NC 버튼의 접점 2 |
 | J11 | MAIN_COMPUTER | JST GH 6핀 | 왼쪽 가장자리 | 1 GND, 2 UART_TX(보드→), 3 UART_RX(→보드), 4 ESTOP_OK, 5 PSTOP_OK, 6 GND |
 | J3, J4 | CAN1_A/B | JST GH 4핀 | 위 가장자리 | 1 CANH, 2 CANL, 3 GND, 4 GND (두 커넥터는 통과 연결) |
