@@ -4,7 +4,7 @@
 |---|---|---|
 | `safety-esp32/` | ESP32-S3-DevKitC-1 (USB 허브) | 컨트롤러 생존 신호 감시, 코일 MOSFET, 모터 쪽 전압 되읽기, 해제 래치, 앞 ToF |
 | `estop-wireless/` | XIAO ESP32-C3 두 개 | 무선 비상정지 송신기(`tx`)와 수신기(`rx`) |
-| `test/` | PC | 판단 로직 시험 |
+| `test/` | PC | 판단 로직 시험(`test_logic.py`), 벤치 호스트(`bench_host.py`) |
 
 판단은 모두 `lib/`의 순수 C 모듈(libc 없음)에 있고, `src/`는 핀과 바이트만 옮긴다. 그래서 판단 로직은 PC에서 그대로 시험한다. **하드웨어 쪽(`src/`)은 아직 한 번도 컴파일하지 않았다.** 첫 빌드에서 VL53L7CX 라이브러리 메서드 이름(`src/tof_hw.cpp`)을 설치된 버전과 맞춘다.
 
@@ -15,6 +15,15 @@ python firmware/test/test_logic.py
 ```
 
 clang(LLVM)만 있으면 된다. 프레임 부호화, 안전 상태 머신(부팅, 생존 신호 끊김, 카운터 멈춤, 재연결, 체인 열림, 투입 실패, 용착, ADC 고장, 프로토콜 버전), ToF 바닥 거르기, 무선 링크(닫힘 조건, 0.2초 끊김, 재전송, 송신기 재부팅, 버튼 디바운스와 잠들기)를 본다.
+
+## 벤치 호스트
+
+컨트롤러 없이 S3를 시험한다(ROS, 모터 필요 없음). hello와 생존 신호를 컨트롤러처럼 보내고 상태를 보여 준다. 키로 해제, 전원 요청 끔, 카운터 멈춤, 전송 멈춤, ToF 보정을 한다. 절차는 [robot.md 11장](../docs/robot.md).
+
+```
+pip install pyserial
+python firmware/test/bench_host.py /dev/esp32_safety
+```
 
 ## 빌드와 올리기
 
