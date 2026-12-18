@@ -1,6 +1,6 @@
 # ARTI-H1 3D-printed parts
 
-STL for printing, STEP for editing. The safety parts (36, 50-62) are PETG; the rest are ABS.
+STL files. The safety parts (36, 50-62) are PETG; the rest are ABS.
 
 | File | Part | Qty |
 |---|---|---|
