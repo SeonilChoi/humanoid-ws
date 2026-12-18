@@ -49,7 +49,7 @@ XIAO ESP32-C3는 따라온 외부 안테나를 꼭 단다.
 
 ## 컨트롤러 ↔ S3 프레임
 
-460800 bps, 8N1. 프레임: `A5 5A | 종류 | 길이 | 내용 | CRC16`(CRC-16/CCITT-FALSE, 종류·길이·내용, 리틀 엔디언). 정의는 [`frame.h`](safety-esp32/lib/safety_core/frame.h) 하나이고, 컨트롤러는 이 파일을 복사해 쓴다. 호환되지 않게 바꾸면 `PROTO_MAJOR`를 올린다.
+460800 bps, 8N1. 프레임: `A5 5A | 종류 | 길이 | 내용 | CRC16`(CRC-16/CCITT-FALSE, 종류·길이·내용, 리틀 엔디언). 정의는 `humanoid-interfaces` 서브모듈(`arti-h1`)의 [`safety_frame/frame.h`](../humanoid-interfaces/safety_frame/frame.h) 하나이고, 펌웨어(`platformio.ini`의 `lib_deps`)와 컨트롤러(`humanoid_interfaces::safety_frame`)가 같은 파일을 쓴다. 그래서 펌웨어를 빌드하거나 시험하려면 `git submodule update --init humanoid-interfaces`가 필요하다. 호환되지 않게 바꾸면 `PROTO_MAJOR`를 올린다.
 
 | 종류 | 방향 | 주기 | 내용 |
 |---|---|---|---|
