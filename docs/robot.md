@@ -45,7 +45,7 @@
 
 ## 2. 구성
 
-값은 설정 파일에 두고 이 문서에 옮겨 적지 않는다. 로봇 설정은 humanoid-controller `arti-h1` 브랜치의 `config/robot/ARTI-H1/`, ESP32 설정은 [`firmware/safety-esp32/src/config.h`](../firmware/safety-esp32/src/config.h)에 있다. 시험 코드와 게이트웨이는 제한값을 이 설정에서 읽는다.
+값은 설정 파일에 두고 이 문서에 옮겨 적지 않는다. 로봇 설정은 humanoid-controller `arti-h1` 브랜치의 `config/arti_h1/`, ESP32 설정은 [`firmware/safety-esp32/src/config.h`](../firmware/safety-esp32/src/config.h)에 있다. 시험 코드와 게이트웨이는 제한값을 이 설정에서 읽는다.
 
 | 항목 | 내용 | 설정 |
 |---|---|---|
@@ -53,7 +53,7 @@
 | 모터 | Unitree GO-M8010-6 ×8 (엉덩이 ×6, 무릎 ×2), RS-485 `/dev/Unitree`, 125 Hz | `motor.yaml` |
 | | CubeMars AK45-36 ×4 (발목), CAN `can1`(CANable2, 1 Mbps) | `motor.yaml` |
 | 몸통 IMU | Xsens MTi-3, 골반, `/dev/Xsens`. 정책 입력 | `sensor.yaml` |
-| 다리 IMU | iAHRS ×8 (다리마다 엉덩이·정강이·발목·발). 정책에 쓰지 않는다. 엉덩이 roll 벤치 시험에만 2개 연결 | `sensor_hiproll_bench.yaml` |
+| 다리 IMU | iAHRS ×8 (다리마다 엉덩이·정강이·발목·발). 정책에 쓰지 않는다. 엉덩이 roll 벤치 시험에만 2개 연결 | — |
 | 온보드 컴퓨터 | Jetson Orin Nano | — |
 | 앞 ToF | Adafruit #6574 (VL53L7CX, 8×8) ×1, 골반판 앞 가운데, 카메라 밑 45° 브래킷(CAD `36_ToF top mount`). ESP32 I2C | — |
 | 조이스틱 | Logitech F710 | `joy_f710.yaml` |
@@ -305,7 +305,7 @@ ESP32 정지 요청 ────────────────────
 - [ ] 모터 통신 타임아웃: 명령이 끊기면 GO-M8010-6, AK45-36이 어떻게 되는지. 모터 내부 설정은 묻지 않고 바꾸지 않는다
   - 방법: 행거에 걸고 `comm_timeout`을 모터 종류마다 한 번 실행하면 끊는 시간(0.05~2초)별 결과 표가 나온다. 비율이 1이면 계속 돎(타임아웃 없음), 0이면 바로 섬, 그 사이면 그 시간이 타임아웃
   - 대상: 왼쪽 무릎(id 7, GO-M8010-6), 왼쪽 발목 pitch(id 9, AK45-36). 먼저 `--dry-run`
-  - 기록: 종류별 타임아웃과 그 뒤 동작(버팀, 힘 빠짐, 브레이크). 절차는 humanoid-controller `tools/comm_timeout/README.md`
+  - 기록: 종류별 타임아웃과 그 뒤 동작(버팀, 힘 빠짐, 브레이크). 절차는 humanoid-controller `tools/comm_timeout.md`
 - [ ] 돌입 전류(H1-1): 컨택터를 켤 때 전류를 재서 컨택터 투입 정격, BMS 과전류 차단과 비교한다. 시험 전에 사용자에게 묻는다
   - 방법: 행거에 걸고 모터를 모두 연결, 컨트롤러 프로그램은 끈다. 배터리 만충(25.2V)
   - 컨택터 바로 뒤 모터 쪽 + 전선에 DC 전류 클램프(100 A 이상, 오실로스코프 출력)나 1 mΩ 이하 션트. 오실로스코프는 한 번 찍기(single trigger)
