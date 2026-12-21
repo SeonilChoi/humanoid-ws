@@ -6,7 +6,7 @@
 | `estop-wireless/` | XIAO ESP32-C3 두 개 | 무선 비상정지 송신기(`tx`)와 수신기(`rx`) |
 | `test/` | PC | 판단 로직 시험(`test_logic.py`), 벤치 호스트(`bench_host.py`) |
 
-판단은 모두 `lib/`의 순수 C 모듈(libc 없음)에 있고, `src/`는 핀과 바이트만 옮긴다. 그래서 판단 로직은 PC에서 그대로 시험한다. **하드웨어 쪽(`src/`)은 아직 한 번도 컴파일하지 않았다.** 첫 빌드에서 VL53L7CX 라이브러리 메서드 이름(`src/tof_hw.cpp`)을 설치된 버전과 맞춘다.
+판단은 모두 `lib/`의 순수 C 모듈(libc 없음)에 있고, `src/`는 핀과 바이트만 옮긴다. 그래서 판단 로직은 PC에서 그대로 시험한다. **하드웨어 쪽(`src/`)은 컴파일까지만 확인했다.** 보드에 올려 돌려 본 적은 없고, 실물 확인은 B2에서 한다([robot.md 8.1장](../docs/robot.md)).
 
 ## 시험
 
@@ -27,7 +27,7 @@ python firmware/test/bench_host.py /dev/esp32_safety
 
 ## 빌드와 올리기
 
-PlatformIO(Arduino core 3.x)로 한다.
+PlatformIO로 한다. 플랫폼은 `platformio.ini`에서 pioarduino `55.03.313`(Arduino core 3.3.13, ESP-IDF 5.5)으로, 앞 ToF 라이브러리는 STM32duino VL53L7CX `1.0.3`으로 고정한다. `stable` 주소는 core 4.x를 주므로 쓰지 않는다. 판을 올리면 세 대상(`tx`, `rx`, `safety`)을 다시 컴파일해 본다.
 
 ```
 cd firmware/estop-wireless

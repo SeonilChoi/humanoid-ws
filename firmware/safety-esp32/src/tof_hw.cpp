@@ -1,5 +1,4 @@
-// VL53L7CX glue (stm32duino library). The method names follow the library's examples;
-// confirm them against the installed version on the first build.
+// VL53L7CX glue (stm32duino library 1.0.3, pinned in platformio.ini).
 
 #include "tof_hw.h"
 
@@ -39,10 +38,10 @@ static void save_baseline() {
 static bool sensor_start() {
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 1000000);
     g_sensor.begin();
-    if (g_sensor.init() != 0) return false;
-    if (g_sensor.set_resolution(VL53L7CX_RESOLUTION_8X8) != 0) return false;
-    if (g_sensor.set_ranging_frequency_hz(TOF_FREQ_HZ) != 0) return false;
-    return g_sensor.start_ranging() == 0;
+    if (g_sensor.vl53l7cx_init() != 0) return false;
+    if (g_sensor.vl53l7cx_set_resolution(VL53L7CX_RESOLUTION_8X8) != 0) return false;
+    if (g_sensor.vl53l7cx_set_ranging_frequency_hz(TOF_FREQ_HZ) != 0) return false;
+    return g_sensor.vl53l7cx_start_ranging() == 0;
 }
 
 static void tof_task(void *) {
@@ -55,9 +54,9 @@ static void tof_task(void *) {
             if (!g_ok) { vTaskDelay(pdMS_TO_TICKS(500)); continue; }
         }
         uint8_t ready = 0;
-        if (g_sensor.check_data_ready(&ready) != 0) { g_ok = false; continue; }
+        if (g_sensor.vl53l7cx_check_data_ready(&ready) != 0) { g_ok = false; continue; }
         if (!ready) { vTaskDelay(pdMS_TO_TICKS(5)); continue; }
-        if (g_sensor.get_ranging_data(&r) != 0) { g_ok = false; continue; }
+        if (g_sensor.vl53l7cx_get_ranging_data(&r) != 0) { g_ok = false; continue; }
         for (int i = 0; i < TOF_ZONES; i++) {
             // one target per zone (VL53L7CX_NB_TARGET_PER_ZONE == 1)
             dist[i] = r.distance_mm[i];
