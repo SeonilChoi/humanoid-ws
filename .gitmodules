@@ -21,3 +21,6 @@
 [submodule "humanoid-ui"]
 	path = humanoid-ui
 	url = https://github.com/SeonilChoi/humanoid-ui.git
+[submodule "humanoid-perception"]
+	path = humanoid-perception
+	url = https://github.com/SeonilChoi/humanoid-perception.git
