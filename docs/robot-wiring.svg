@@ -22,8 +22,9 @@
 <path d="M340 288 L378 288" fill="none" stroke="#534AB7" stroke-width="1.5"  marker-end="url(#a)"/>
 <text x="359" y="276" text-anchor="middle" font-size="12" fill="#444441">USB</text>
 <path d="M528 288 L512 288" fill="none" stroke="#534AB7" stroke-width="1.5"  marker-end="url(#a)"/>
-<path d="M597 206 L597 232 L495 232 L495 258" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
-<text x="505" y="249" text-anchor="start" font-size="12" fill="#444441">모터 쪽 전압 측정</text>
+<circle cx="597" cy="122" r="2.5" fill="#534AB7"/>
+<path d="M597 122 L531 122 L531 232 L495 232 L495 258" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="505" y="249" text-anchor="start" font-size="12" fill="#444441">컨택터 뒤 전압 측정</text>
 <rect x="40" y="390" width="105" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="92.5" y="408" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">12V</text><text x="92.5" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">RSD-60G-12 출력</text>
 <rect x="162" y="390" width="105" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="214.5" y="408" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">유선 비상정지</text><text x="214.5" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">NC, 잠김</text>
 <rect x="284" y="390" width="105" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="336.5" y="408" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">무선 릴레이</text><text x="336.5" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">ESP32-C3 수신기</text>
