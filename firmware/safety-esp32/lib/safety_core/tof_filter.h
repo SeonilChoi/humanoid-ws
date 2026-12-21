@@ -30,6 +30,12 @@ bool tof_zone_valid(int16_t dist_mm, uint8_t status, uint8_t n_targets);
 /* Takes the frame as the floor baseline. Returns the number of zones with a floor return. */
 int tof_calibrate(tof_filter_t *f, const int16_t *dist, const uint8_t *status, const uint8_t *ntgt, int n);
 
+/* false when the sensor is blind: fewer than min_pct percent of the baseline floor zones have a valid return
+ * (covered lens, dirt, sensor looking into nothing). An obstacle is a valid return, so it does not count as blind.
+ * Always true before calibration and when the baseline has no floor zone. */
+bool tof_floor_ok(const tof_filter_t *f, const int16_t *dist, const uint8_t *status, const uint8_t *ntgt, int n,
+                  uint8_t min_pct);
+
 /* Nearest obstacle in mm, or TOF_NONE. */
 uint16_t tof_obstacle_min(const tof_filter_t *f, const int16_t *dist, const uint8_t *status, const uint8_t *ntgt, int n);
 

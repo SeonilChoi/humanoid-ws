@@ -25,6 +25,18 @@ int tof_calibrate(tof_filter_t *f, const int16_t *d, const uint8_t *st, const ui
     return seen;
 }
 
+bool tof_floor_ok(const tof_filter_t *f, const int16_t *d, const uint8_t *st, const uint8_t *nt, int n, uint8_t min_pct) {
+    uint32_t base = 0, seen = 0;
+    if (!f->calibrated) return true;
+    if (n > TOF_ZONES) n = TOF_ZONES;
+    for (int i = 0; i < TOF_ZONES; i++) {
+        if (f->base_mm[i] == TOF_NONE) continue;
+        base++;
+        if (i < n && tof_zone_valid(d[i], st[i], nt[i])) seen++;
+    }
+    return base == 0 || seen * 100u >= base * (uint32_t)min_pct;
+}
+
 uint16_t tof_obstacle_min(const tof_filter_t *f, const int16_t *d, const uint8_t *st, const uint8_t *nt, int n) {
     uint16_t best = TOF_NONE;
     if (n > TOF_ZONES) n = TOF_ZONES;

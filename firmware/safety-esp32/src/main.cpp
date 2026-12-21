@@ -48,6 +48,13 @@ static bool read_vmotor(uint16_t *mv) {
     return pin_mv < VPIN_MAX_MV;
 }
 
+// Coil supply after the e-stops and the wireless relay. It does not depend on the MOSFET (low side).
+static bool read_chain(bool *chain_ok) {
+    uint32_t pin_mv = (analogReadMilliVolts(PIN_CHAIN) + analogReadMilliVolts(PIN_CHAIN)) / 2;
+    *chain_ok = pin_mv * CHAIN_RATIO >= CHAIN_ON_MIN_MV;
+    return pin_mv < VPIN_MAX_MV;
+}
+
 static void handle_frame(uint32_t now) {
     if (g_parser.type == MSG_HOST_HELLO && g_parser.len == HOST_HELLO_LEN) {
         safety_on_hello(&g_s, now, g_parser.payload[0], g_parser.payload[1]);
@@ -76,6 +83,7 @@ void setup() {
     pinMode(PIN_COIL, OUTPUT);
     digitalWrite(PIN_COIL, LOW);
     analogSetPinAttenuation(PIN_VMOTOR, ADC_11db);
+    analogSetPinAttenuation(PIN_CHAIN, ADC_11db);
 
     Serial.setRxBufferSize(1024);
     Serial.begin(SERIAL_BAUD);
@@ -99,16 +107,18 @@ void loop() {
 
     uint16_t tof_mm;
     uint32_t tof_ms;
-    bool tof_cal;
-    if (tof_hw_latest(&tof_mm, &tof_ms, &tof_cal) && tof_ms != g_last_tof_frame) {
+    bool tof_cal, tof_floor;
+    if (tof_hw_latest(&tof_mm, &tof_ms, &tof_cal, &tof_floor) && tof_ms != g_last_tof_frame) {
         g_last_tof_frame = tof_ms;
-        safety_on_tof(&g_s, tof_ms, tof_mm, tof_cal);
+        safety_on_tof(&g_s, tof_ms, tof_mm, tof_cal, tof_floor);
     }
     if (safety_take_tof_cal(&g_s)) tof_hw_request_calibration();
 
     uint16_t mv = 0;
+    bool chain_ok = false;
     bool adc_ok = read_vmotor(&mv);
-    bool coil = safety_tick(&g_s, now, mv, adc_ok);
+    adc_ok = read_chain(&chain_ok) && adc_ok;
+    bool coil = safety_tick(&g_s, now, mv, adc_ok, chain_ok);
     digitalWrite(PIN_COIL, coil ? HIGH : LOW);
 
     static uint32_t next_status = 0;

@@ -11,6 +11,7 @@ void safety_default_cfg(safety_cfg_t *c) {
     c->v_low_mv = 19800;      /* 6S: 3.3 V per cell */
     c->tof_stop_mm = 400;
     c->tof_timeout_ms = 300;
+    c->t_chain_ms = 2;
 }
 
 static void drop_link(safety_t *s) {
@@ -69,9 +70,10 @@ void safety_on_cmd(safety_t *s, uint32_t now, const host_cmd_t *c) {
     }
 }
 
-void safety_on_tof(safety_t *s, uint32_t now, uint16_t min_mm, bool calibrated) {
+void safety_on_tof(safety_t *s, uint32_t now, uint16_t min_mm, bool calibrated, bool floor_ok) {
     s->tof_seen = true;
     s->tof_cal = calibrated;
+    s->tof_floor_ok = floor_ok;
     s->tof_min_mm = min_mm;
     s->tof_last_ms = now;
 }
@@ -89,13 +91,27 @@ static void trip(safety_t *s, uint32_t now, uint8_t reason) {
     s->trip_reason = reason;
     s->state_since_ms = now;
     s->low_active = false;
+    s->chain_low_active = false;
+}
+
+/* true once the coil chain has read open for t_chain_ms */
+static bool chain_lost(safety_t *s, uint32_t now, bool chain_ok) {
+    if (chain_ok) {
+        s->chain_low_active = false;
+        return false;
+    }
+    if (!s->chain_low_active) {
+        s->chain_low_active = true;
+        s->chain_low_since_ms = now;
+    }
+    return (uint32_t)(now - s->chain_low_since_ms) >= s->cfg.t_chain_ms;
 }
 
 static bool host_fresh(const safety_t *s, uint32_t now) {
     return s->hello_ok && s->have_cmd && (uint32_t)(now - s->counter_change_ms) <= s->cfg.hb_timeout_ms;
 }
 
-bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
+bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok, bool chain_ok) {
     const safety_cfg_t *c = &s->cfg;
     s->motor_mv = mv;
     if (!adc_ok) s->faults |= FAULT_ADC;
@@ -125,6 +141,11 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
             break;
         }
         if (s->rearm_pending && power_req && mv <= c->v_off_max_mv) {
+            if (!chain_ok) { /* an e-stop is still pressed: refuse and say why */
+                s->trip_reason = TRIP_CHAIN_OPEN;
+                break;
+            }
+            s->chain_low_active = false;
             s->coil = true;
             s->state = ST_ARMING;
             s->trip_reason = TRIP_NONE;
@@ -135,6 +156,7 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
     case ST_ARMING:
         if (!fresh) { trip(s, now, TRIP_HB_TIMEOUT); break; }
         if (!power_req) { trip(s, now, TRIP_HOST_OFF); break; }
+        if (chain_lost(s, now, chain_ok)) { trip(s, now, TRIP_CHAIN_OPEN); break; }
         if (mv >= c->v_on_min_mv) {
             s->state = ST_ARMED;
             s->state_since_ms = now;
@@ -147,6 +169,7 @@ bool safety_tick(safety_t *s, uint32_t now, uint16_t mv, bool adc_ok) {
     case ST_ARMED:
         if (!fresh) { trip(s, now, TRIP_HB_TIMEOUT); break; }
         if (!power_req) { trip(s, now, TRIP_HOST_OFF); break; }
+        if (chain_lost(s, now, chain_ok)) { trip(s, now, TRIP_CHAIN_OPEN); break; }
         if (mv < c->v_on_min_mv) {
             if (!s->low_active) { s->low_active = true; s->low_since_ms = now; }
             else if ((uint32_t)(now - s->low_since_ms) >= c->t_drop_ms) { trip(s, now, TRIP_CHAIN_OPEN); break; }
@@ -169,7 +192,7 @@ void safety_status(const safety_t *s, uint32_t now, esp_status_t *o) {
     const safety_cfg_t *c = &s->cfg;
     uint32_t age = s->tof_seen ? (uint32_t)(now - s->tof_last_ms) : 0xFFFFu;
     uint8_t f = 0;
-    if (!s->tof_seen || age > c->tof_timeout_ms) f |= STOP_TOF_FAULT;
+    if (!s->tof_seen || age > c->tof_timeout_ms || !s->tof_floor_ok) f |= STOP_TOF_FAULT;
     else if (s->tof_min_mm < c->tof_stop_mm) f |= STOP_TOF_NEAR;
     if (s->tof_seen && !s->tof_cal) f |= STOP_TOF_UNCAL;
     if (s->state == ST_ARMED && s->motor_mv < c->v_low_mv) f |= STOP_BATT_LOW;

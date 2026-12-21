@@ -1,5 +1,5 @@
 /* ARTI-H1 safety logic for the ESP32-S3 board: host heartbeat watch, coil latch,
- * motor-voltage readback and ToF stop requests. Pure C, no libc, no hardware calls,
+ * coil-chain sense, motor-voltage readback and ToF stop requests. Pure C, no libc, no hardware calls,
  * so it runs unchanged on the PC tests.
  *
  * The coil output is only a second line of defence. The wired and wireless e-stops
@@ -27,6 +27,7 @@ typedef struct {
     uint16_t v_low_mv;       /* battery-low warning */
     uint16_t tof_stop_mm;    /* protective-stop distance */
     uint32_t tof_timeout_ms; /* ToF frame age that counts as a fault */
+    uint32_t t_chain_ms;     /* coil chain must read open this long to latch (filters ADC noise) */
 } safety_cfg_t;
 
 typedef struct {
@@ -45,9 +46,11 @@ typedef struct {
 
     bool low_active;
     uint32_t low_since_ms;
+    bool chain_low_active;
+    uint32_t chain_low_since_ms;
 
     uint16_t motor_mv;
-    bool tof_seen, tof_cal;
+    bool tof_seen, tof_cal, tof_floor_ok;
     uint16_t tof_min_mm;
     uint32_t tof_last_ms;
 } safety_t;
@@ -58,11 +61,15 @@ void safety_init(safety_t *s, const safety_cfg_t *cfg, uint32_t now_ms);
 /* Returns true if the host's major protocol version matches. */
 bool safety_on_hello(safety_t *s, uint32_t now_ms, uint8_t major, uint8_t minor);
 void safety_on_cmd(safety_t *s, uint32_t now_ms, const host_cmd_t *cmd);
-/* min_mm: nearest obstacle (0xFFFF = none). calibrated: floor baseline present. */
-void safety_on_tof(safety_t *s, uint32_t now_ms, uint16_t min_mm, bool calibrated);
+/* min_mm: nearest obstacle (0xFFFF = none). calibrated: floor baseline present.
+ * floor_ok: the calibrated floor is still in view (false = the sensor is blind, reported as a ToF fault). */
+void safety_on_tof(safety_t *s, uint32_t now_ms, uint16_t min_mm, bool calibrated, bool floor_ok);
 
-/* Call every 1-5 ms. Returns the coil output. */
-bool safety_tick(safety_t *s, uint32_t now_ms, uint16_t motor_mv, bool adc_ok);
+/* Call every 1-5 ms. Returns the coil output.
+ * chain_ok: the coil supply after the e-stops and the wireless relay is present. While the coil is on, losing it
+ * latches TRIP_CHAIN_OPEN at once, without waiting for the motor voltage to decay, so a chain that opens and
+ * closes again (a short wireless dropout, a tapped button) cannot bring the power back by itself. */
+bool safety_tick(safety_t *s, uint32_t now_ms, uint16_t motor_mv, bool adc_ok, bool chain_ok);
 
 /* Rising edge of CMD_TOF_CAL from the host; returns true once per edge. */
 bool safety_take_tof_cal(safety_t *s);

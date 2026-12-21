@@ -35,7 +35,7 @@ def build():
                    "esp_status_pack", "esp_status_unpack", "esp_hello_pack", "esp_hello_unpack",
                    "safety_default_cfg", "safety_init", "safety_on_hello", "safety_on_cmd", "safety_on_tof",
                    "safety_tick", "safety_take_tof_cal", "safety_status", "tof_filter_init", "tof_zone_valid",
-                   "tof_calibrate", "tof_obstacle_min", "estop_encode", "estop_decode", "estop_rx_init",
+                   "tof_calibrate", "tof_obstacle_min", "tof_floor_ok", "estop_encode", "estop_decode", "estop_rx_init",
                    "estop_rx_on_packet", "estop_rx_tick", "estop_tx_init", "estop_tx_tick"]
         cmd += ["-Wl,/export:" + e for e in exports]
     else:
@@ -66,7 +66,7 @@ class Parser(C.Structure):
 class Cfg(C.Structure):
     _fields_ = [("hb_timeout_ms", u32), ("v_on_min_mv", u16), ("v_off_max_mv", u16), ("t_on_ms", u32),
                 ("t_drop_ms", u32), ("t_off_ms", u32), ("v_low_mv", u16),
-                ("tof_stop_mm", u16), ("tof_timeout_ms", u32)]
+                ("tof_stop_mm", u16), ("tof_timeout_ms", u32), ("t_chain_ms", u32)]
 
 
 class Safety(C.Structure):  # opaque, sized generously
@@ -95,16 +95,18 @@ L.frame_encode.argtypes = [u8, C.c_void_p, u8, C.c_void_p, C.c_size_t]
 L.frame_parser_feed.restype = b
 L.frame_parser_feed.argtypes = [C.c_void_p, u8]
 L.safety_tick.restype = b
-L.safety_tick.argtypes = [C.c_void_p, u32, u16, b]
+L.safety_tick.argtypes = [C.c_void_p, u32, u16, b, b]
 L.safety_on_hello.restype = b
 L.safety_on_hello.argtypes = [C.c_void_p, u32, u8, u8]
 L.safety_on_cmd.argtypes = [C.c_void_p, u32, C.c_void_p]
-L.safety_on_tof.argtypes = [C.c_void_p, u32, u16, b]
+L.safety_on_tof.argtypes = [C.c_void_p, u32, u16, b, b]
 L.safety_init.argtypes = [C.c_void_p, C.c_void_p, u32]
 L.safety_status.argtypes = [C.c_void_p, u32, C.c_void_p]
 L.safety_take_tof_cal.restype = b
 L.tof_obstacle_min.restype = u16
 L.tof_calibrate.restype = C.c_int
+L.tof_floor_ok.restype = b
+L.tof_floor_ok.argtypes = [C.c_void_p, C.c_void_p, C.c_void_p, C.c_void_p, C.c_int, u8]
 L.tof_filter_init.argtypes = [C.c_void_p, u16, u16]
 L.estop_rx_tick.restype = b
 L.estop_rx_tick.argtypes = [C.c_void_p, u32]
@@ -185,6 +187,7 @@ class Rig:
         self.s = Safety()
         self.t = 0
         self.mv = 0
+        self.chain = True  # coil supply after the e-stops and the relay
         self.counter = 0
         self.flags = 0
         self.rearm = 0
@@ -200,7 +203,7 @@ class Rig:
         L.safety_on_cmd(C.byref(self.s), self.t, C.byref(c))
 
     def tick(self, adc_ok=True):
-        return L.safety_tick(C.byref(self.s), self.t, self.mv, adc_ok)
+        return L.safety_tick(C.byref(self.s), self.t, self.mv, adc_ok, self.chain)
 
     def status(self):
         o = EspStatus()
@@ -300,13 +303,54 @@ def test_voltage_glitch_tolerated():
     check(r.status().state == ST_ARMED, "short dips under t_drop do not trip")
 
 
-def test_arm_fail_when_chain_open():
+def test_chain_sense_latches_before_voltage_drops():
+    r = Rig()
+    r.arm()
+    r.chain = False  # wireless relay opens; the driver capacitors keep the motor voltage up
+    r.run(5, coil_drives_v=False)
+    st = r.status()
+    check(st.state == ST_TRIPPED and st.trip_reason == TRIP["CHAIN"] and not st.coil, "chain sense trips at once")
+    check(r.mv == V_ON, "test premise: motor voltage still up")
+    r.chain = True  # the link is back 0.2 s later
+    check(not r.run(300, coil_drives_v=False), "chain back: the coil stays off without a new re-arm")
+    check(r.status().state == ST_TRIPPED, "chain back: still tripped")
+
+
+def test_chain_noise_tolerated():
+    r = Rig()
+    r.arm()
+    for _ in range(3):
+        r.chain = False
+        r.t += 1
+        r.tick()  # one bad sample, shorter than t_chain_ms
+        r.chain = True
+        r.run(5, coil_drives_v=False)
+    check(r.status().state == ST_ARMED, "single bad chain sample does not trip")
+
+
+def test_rearm_refused_while_chain_open():
+    r = Rig()
+    r.hello()
+    r.flags = POWER
+    r.chain = False  # e-stop still pressed
+    r.run(40)
+    r.rearm += 1
+    check(not r.run(100), "no arm while the chain is open")
+    st = r.status()
+    check(st.state == ST_TRIPPED and st.trip_reason == TRIP["CHAIN"], "refusal reason is chain open")
+    r.chain = True
+    check(not r.run(100), "releasing the button after the edge does not arm")
+    r.rearm += 1
+    check(r.run(60), "a new edge with the chain closed arms")
+
+
+def test_arm_fail_when_contactor_does_not_close():
     r = Rig()
     r.hello()
     r.flags = POWER
     r.run(40)
     r.rearm += 1
-    r.run(400, coil_drives_v=False)  # voltage never rises: e-stop still pressed
+    r.run(400, coil_drives_v=False)  # chain closed but the voltage never rises
     st = r.status()
     check(st.state == ST_TRIPPED and st.trip_reason == TRIP["ARM_FAIL"] and not st.coil, "arm fail")
 
@@ -369,11 +413,15 @@ def test_tof_flags_and_cal_edge():
     r.run(40)
     st = r.status()
     check(st.stop_flags & 0x02, "no tof yet: TOF_FAULT")
-    L.safety_on_tof(C.byref(r.s), r.t, 300, True)
+    L.safety_on_tof(C.byref(r.s), r.t, 300, True, True)
     check(r.status().stop_flags & 0x01, "tof 300 < 400: NEAR")
-    L.safety_on_tof(C.byref(r.s), r.t, 0xFFFF, False)
+    L.safety_on_tof(C.byref(r.s), r.t, 0xFFFF, False, True)
     st = r.status()
     check(not (st.stop_flags & 0x01) and st.stop_flags & 0x04, "no obstacle; uncalibrated flag")
+    L.safety_on_tof(C.byref(r.s), r.t, 0xFFFF, True, True)
+    check(not (r.status().stop_flags & 0x07), "calibrated, floor in view: no tof flag")
+    L.safety_on_tof(C.byref(r.s), r.t, 0xFFFF, True, False)
+    check(r.status().stop_flags & 0x02, "fresh frame but blind: TOF_FAULT")
     r.run(400)
     check(r.status().stop_flags & 0x02, "stale tof: TOF_FAULT")
     r.flags = TOFCAL
@@ -410,6 +458,17 @@ def test_tof_filter():
     check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 900, "return in an empty zone counts")
     st[40] = 4
     check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 0xFFFF, "invalid status ignored")
+    check(L.tof_floor_ok(C.byref(f), d, st, nt, 64, 25), "floor in view")
+    for i in range(30):
+        st[i], nt[i] = 255, 0  # covered lens: 2 of 32 floor zones left
+    check(not L.tof_floor_ok(C.byref(f), d, st, nt, 64, 25), "blind: floor gone and nothing else seen")
+    check(L.tof_obstacle_min(C.byref(f), d, st, nt, 64) == 0xFFFF, "blind frame alone reports no obstacle")
+    for i in range(30):
+        d[i], st[i], nt[i] = 200, 5, 1  # a wall right in front is a return, not blindness
+    check(L.tof_floor_ok(C.byref(f), d, st, nt, 64, 25), "obstacle covering the view is not blind")
+    g = Tof()
+    L.tof_filter_init(C.byref(g), 80, 2000)
+    check(L.tof_floor_ok(C.byref(g), d, st, nt, 0, 25), "not calibrated: never blind")
 
 
 # ---------------------------------------------------------------- wireless e-stop

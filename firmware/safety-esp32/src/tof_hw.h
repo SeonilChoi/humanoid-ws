@@ -7,7 +7,8 @@
 void tof_hw_begin();
 
 // Latest result. Returns false until the first frame arrives.
-bool tof_hw_latest(uint16_t *min_mm, uint32_t *frame_ms, bool *calibrated);
+// floor_ok is false when the calibrated floor is no longer in view (blind sensor).
+bool tof_hw_latest(uint16_t *min_mm, uint32_t *frame_ms, bool *calibrated, bool *floor_ok);
 
 // Asks the task to take the next frame as the floor baseline and save it to flash.
 void tof_hw_request_calibration();

@@ -52,6 +52,7 @@ pio run -t upload
 | 수신기 C3 | D2 (GPIO4) | 릴레이 모듈 IN(점퍼 High 트리거). D2 → GND에 10 kΩ 풀다운. 5V는 MP1584에서 |
 | S3 | GPIO5 | MOSFET 모듈 신호(모듈 게이트 풀다운) |
 | S3 | GPIO1 | 모터 쪽 전압, 100 kΩ / 10 kΩ 분압 |
+| S3 | GPIO2 | 코일 + (비상정지와 릴레이 뒤), 100 kΩ / 22 kΩ 분압 |
 | S3 | GPIO8, 9 | 앞 ToF I2C (SDA, SCL), 3V3, GND |
 
 XIAO ESP32-C3는 따라온 외부 안테나를 꼭 단다.

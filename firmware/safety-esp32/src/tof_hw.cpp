@@ -17,6 +17,7 @@ static volatile bool g_have = false, g_cal_req = false;
 static uint16_t g_min = TOF_NONE;
 static uint32_t g_frame_ms = 0;
 static bool g_ok = false;
+static bool g_floor_ok = true;
 
 static void load_baseline() {
     Preferences p;
@@ -69,8 +70,10 @@ static void tof_task(void *) {
             g_cal_req = false;
         }
         uint16_t m = tof_obstacle_min(&g_filter, dist, status, ntgt, TOF_ZONES);
+        bool floor_ok = tof_floor_ok(&g_filter, dist, status, ntgt, TOF_ZONES, TOF_MIN_FLOOR_PCT);
         portENTER_CRITICAL(&g_mux);
         g_min = m;
+        g_floor_ok = floor_ok;
         g_frame_ms = millis();
         g_have = true;
         portEXIT_CRITICAL(&g_mux);
@@ -83,11 +86,12 @@ void tof_hw_begin() {
     xTaskCreatePinnedToCore(tof_task, "tof", 8192, nullptr, 1, nullptr, 0);
 }
 
-bool tof_hw_latest(uint16_t *min_mm, uint32_t *frame_ms, bool *calibrated) {
+bool tof_hw_latest(uint16_t *min_mm, uint32_t *frame_ms, bool *calibrated, bool *floor_ok) {
     portENTER_CRITICAL(&g_mux);
     bool have = g_have;
     *min_mm = g_min;
     *frame_ms = g_frame_ms;
+    *floor_ok = g_floor_ok;
     portEXIT_CRITICAL(&g_mux);
     *calibrated = g_filter.calibrated;
     return have;
