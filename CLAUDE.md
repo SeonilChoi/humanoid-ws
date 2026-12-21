@@ -18,6 +18,7 @@ Workspace for controlling a bipedal humanoid robot. An LLM sends commands to the
 | `humanoid-interfaces` | Shared message definitions (joystick-format commands, task events, status reports, message versions). Messages are changed only here |
 | `humanoid-ui` | Operator web page. Shows the status and sends text commands to the LLM. The operator approves moving tools on the page. No direct driving and no safety functions |
 | `humanoid-sim` | Trains policies in Isaac Lab and acts as the simulated robot. Needs an NVIDIA RTX GPU |
+| `humanoid-perception` | Onboard perception layer. Estimates the position from the sensors and reports whether the position may be used |
 
 ## Architecture
 
