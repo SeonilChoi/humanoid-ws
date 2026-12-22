@@ -111,7 +111,7 @@
 | 온보드 컴퓨터 | Jetson Orin Nano | — |
 | 앞 ToF | Adafruit #6574(VL53L7CX) ×1, 골반판 앞 45° 브래킷(36), ESP32 I2C | — |
 | 조이스틱 | Logitech F710 | `joy_f710.yaml` |
-| LiDAR | Unitree L2 (H1-3). 내장 IMU는 출고 때 꺼져 있다 | humanoid-perception `config/arti_h1/` |
+| LiDAR | Unitree L2 (H1-3). 내장 IMU는 설정을 보낸 뒤 전원을 다시 켜야 켜진다 | humanoid-perception `config/arti_h1/` |
 | 깊이 카메라 | ORBBEC Gemini 335Lg (H1-4). 본체 스위치를 USB 쪽에 둔다 | humanoid-perception `config/arti_h1/` |
 | 마이크 | ReSpeaker XMOS XVF3800 (H1-4) | — |
 | 스피커 | 모노 4Ω 5W 인클로저 (H1-4) | — |
@@ -656,12 +656,17 @@ Jetson과 센서만으로 한다. 모터를 열지 않고, 센서는 로봇 움�
 | 놓친 주기 (제어, 서보) | 0 | 0 | 0 |
 | 몸통 IMU 속도, 가장 긴 끊김 | 99.9 Hz, 14 ms | 99.9 Hz, 14 ms | 200 ms |
 | LiDAR 점 구름 | — | 12.0 Hz, 끊김 0 | — |
+| LiDAR 내장 IMU | — | 249.9 Hz, 끊김 0, 사용 가능 | — |
 | 깊이 영상, 컬러 영상 | — | 29.3 Hz, 29.8 Hz | — |
 
 - 조건: Jetson Orin Nano Super, ROS 2 Humble, CPU 성능형 설정.
 - 절전형 설정에서는 서보 루프가 최대 4.6 ms 늦고 60초에 6주기를 놓친 적이 있다.
 - 카메라는 60초에 프레임을 1~3번 놓쳤다(가장 긴 간격 100 ms). 기록용이라 쓰는 데 지장이 없다.
+- LiDAR 내장 IMU는 간격이 2.3~8.9 ms로 벌어지지만 기준 안이다. 지도는 이 IMU로 만든다. 장치 시계의 속도는 아직 재지 않았다.
+- 단위 시험은 ROS 2 없는 빌드와 ROS 2 빌드에서 모두 통과했다. 컨트롤러 노드는 IMU 전용 실행으로 뜨는 것까지 보았다.
+- 조이스틱, 마이크(녹음됨), 발 IMU 2개의 장치 이름을 확인했다.
 - 위치 추정, 음성 합성, 컨트롤러 노드 전체를 켠 상태는 아직 재지 않았다.
+- 센서별 수치는 humanoid-perception `docs/arti_h1_pretests.md`에 있다.
 
 ## 9. 안전 부품 (구매 완료)
 
