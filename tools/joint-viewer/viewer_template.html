@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARTI-H1 joint direction viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px/1.35 system-ui, "Segoe UI", sans-serif; color: #1d2733; background: #eef1f4; }
+  #app { display: flex; height: 100%; }
+  #view { position: relative; flex: 1; min-width: 0; background: linear-gradient(#f7f9fb, #dfe5ea); overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lab { position: absolute; transform: translate(-50%, -50%); font-size: 11px; padding: 0 4px; border-radius: 3px;
+         background: rgba(255,255,255,.78); color: #34424f; white-space: nowrap; }
+  .lab.sel { background: #e8590c; color: #fff; font-weight: 600; font-size: 12px; z-index: 2; }
+  .lab.sens { background: rgba(255,244,200,.92); color: #5c4400; border: 1px solid #d9b100; }
+  .lab.sens.urdf { background: rgba(214,245,220,.92); color: #14532d; border-color: #2f9e44; }
+  .lab.sens.train { background: rgba(232,222,255,.92); color: #3b2a7a; border-color: #8f6fe0; }
+  .lab.origin { background: #c2255c; color: #fff; font-weight: 600; z-index: 1; }
+  .lab.ax { background: none; font-weight: 700; font-size: 13px; }
+  #hud { position: absolute; left: 12px; top: 10px; background: rgba(255,255,255,.88); border: 1px solid #cfd6dd;
+         border-radius: 6px; padding: 8px 10px; max-width: 430px; }
+  #hud b { font-size: 15px; }
+  #hud .big { font: 600 18px ui-monospace, Consolas, monospace; margin: 2px 0; }
+  #hud .plus { color: #c2410c; font-weight: 600; }
+  #legend { position: absolute; right: 12px; bottom: 10px; background: rgba(255,255,255,.85); border: 1px solid #cfd6dd;
+            border-radius: 6px; padding: 6px 9px; font-size: 12px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  #panel { width: 430px; flex: none; overflow-y: auto; background: #fff; border-left: 1px solid #cfd6dd; padding: 10px 12px; box-sizing: border-box; }
+  h1 { font-size: 15px; margin: 0 0 2px; }
+  .src { color: #66727e; font-size: 11px; margin-bottom: 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  .bar span.t { width: 44px; color: #66727e; }
+  button { font: inherit; padding: 3px 9px; border: 1px solid #b9c2cb; background: #f4f6f8; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #e6ebf0; }
+  button.on { background: #e8590c; border-color: #e8590c; color: #fff; }
+  label.chk { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 4px; padding: 3px 6px; border-radius: 4px; }
+  h2.left { background: #dbe9fb; } h2.right { background: #fbe0db; }
+  .row { border: 1px solid transparent; border-radius: 6px; padding: 4px 6px 5px; cursor: pointer; }
+  .row:hover { background: #f6f8fa; }
+  .row.sel { border-color: #e8590c; background: #fff6ef; }
+  .row .top { display: flex; align-items: center; gap: 6px; }
+  .row .nm { font-weight: 600; width: 118px; }
+  .row .id { color: #7a8691; font-size: 11px; width: 34px; }
+  .row .val { font: 12px ui-monospace, Consolas, monospace; margin-left: auto; white-space: nowrap; }
+  .row .val.out { color: #d6336c; font-weight: 700; }
+  .row .desc { font-size: 12px; color: #c2410c; }
+  .row .lim { font-size: 11px; color: #7a8691; }
+  .sl { position: relative; height: 18px; margin: 2px 0; }
+  .sl .band { position: absolute; left: 7px; right: 7px; top: 6px; height: 6px; border-radius: 3px; }
+  .sl .tick { position: absolute; top: 2px; width: 2px; height: 14px; margin-left: -1px; }
+  .sl input { position: absolute; left: 0; top: 0; width: 100%; height: 18px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+  .sl input::-webkit-slider-runnable-track { height: 18px; background: transparent; }
+  .sl input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; background: #1d2733; border: 2px solid #fff; box-shadow: 0 0 2px rgba(0,0,0,.5); }
+  .sl input::-moz-range-track { height: 18px; background: transparent; }
+  .sl input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #1d2733; border: 2px solid #fff; }
+  .note { font-size: 11px; color: #66727e; margin-top: 10px; }
+  table.dir { border-collapse: collapse; width: 100%; font-size: 11.5px; margin-top: 4px; }
+  table.dir td, table.dir th { border-bottom: 1px solid #e3e8ec; padding: 2px 4px; text-align: left; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="view">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div id="hud"></div>
+    <div id="legend">
+      <span class="sw" style="background:#7fa8d8"></span>left leg
+      <span class="sw" style="background:#d88f7f;margin-left:8px"></span>right leg
+      <span class="sw" style="background:#e8590c;margin-left:8px"></span>selected joint: axis arrow + rotation arc<br>
+      world axes: <b style="color:#d6336c">x forward</b>, <b style="color:#2f9e44">y left</b>, <b style="color:#1c7ed6">z up</b>
+      &nbsp;|&nbsp; drag: rotate, shift/right drag: pan, wheel: zoom
+    </div>
+  </div>
+  <div id="panel">
+    <h1>ARTI-H1 joint direction viewer</h1>
+    <div class="src" id="src"></div>
+    <div class="bar"><span class="t">Pose</span>
+      <button data-pose="zero">Zero (all 0)</button>
+      <button data-pose="default">Default (stand)</button>
+      <button data-pose="jig">Jig</button>
+    </div>
+    <div class="bar"><span class="t">View</span>
+      <button data-view="iso">Iso</button><button data-view="front">Front</button><button data-view="left">Left side</button>
+      <button data-view="right">Right side</button><button data-view="top">Top</button>
+    </div>
+    <div class="bar"><span class="t">Show</span>
+      <label class="chk"><input type="checkbox" id="cTransp">see-through meshes</label>
+      <label class="chk"><input type="checkbox" id="cAll" checked>all arrows</label>
+      <label class="chk"><input type="checkbox" id="cLab" checked>labels</label>
+      <label class="chk"><input type="checkbox" id="cSens" checked>sensor frames</label>
+      <label class="chk"><input type="checkbox" id="cOrig" checked>pelvis origin</label>
+    </div>
+    <div class="bar"><span class="t">Demo</span>
+      <button id="demoSel">&#9654; + direction of selected joint</button>
+      <button id="demoStop">Stop</button>
+    </div>
+    <div class="bar"><span class="t">Walk</span>
+      <button id="walkPlay">&#9654; play reference walk</button>
+      <button id="walkStop">Stop</button>
+      <select id="walkSpeed"><option value="1">1x</option><option value="0.5" selected>0.5x</option><option value="0.25">0.25x</option><option value="0.1">0.1x</option></select>
+      <label class="chk"><input type="checkbox" id="walkMove">move along the path</label>
+    </div>
+    <div class="bar" id="walkCmd" style="gap:4px 10px">
+      <span class="t">Cmd</span>
+      <label>vx <input type="range" id="wvx" min="-1" max="1" step="0.01" value="1" style="width:74px"></label>
+      <label>vy <input type="range" id="wvy" min="-1" max="1" step="0.01" value="0" style="width:74px"></label>
+      <label>wz <input type="range" id="wwz" min="-1" max="1" step="0.01" value="0" style="width:74px"></label>
+      <span id="walkKey" class="lim" style="width:100%"></span>
+    </div>
+    <div id="rows"></div>
+    <div class="note">
+      Slider range = URDF limit. Green band = motor.yaml min / max (after homing), red = outside the motor limit.
+      Ticks: black = 0, blue = default pose, purple = jig pose.<br>
+      The arc arrow shows the + rotation (right-hand rule about the axis arrow). The pelvis is fixed; the legs move.
+      The floor grid follows the lowest point of the soles.<br>
+      Reference walk: plays the training reference clip nearest to the vx / vy / wz command (joint angles, pelvis sway
+      and height from the file; ground = world z 0; green ball = foot in contact). It is the imitation target of the
+      policy, not what the policy outputs.<br>
+      The right leg is the left leg turned 180 deg about z (right_hip_yaw origin rpy yaw = pi), so the same sign moves
+      the two legs in opposite world directions for every joint except hip_yaw.
+    </div>
+    <h2 style="background:#eceff2">+ direction table (computed from the URDF)</h2>
+    <table class="dir" id="dirTable"></table>
+    <h2 style="background:#eceff2">sensor frames</h2>
+    <div class="note" style="margin-top:2px">
+      Green label = frame in the controller robot.urdf; yellow label = robot yaml <code>sensors:</code>; purple label =
+      frame that only the training arti_h1.urdf has (pelvis children shifted by the pelvis height difference,
+      <span id="dz"></span> mm). Each frame is drawn as a small triad: red x, green y, blue z.
+      Only the frame each sensor reports its data in is shown (camera: the optical frames, z along the view direction).
+      Axes column: where the sensor x / y / z axes point in the world at the zero pose.
+    </div>
+    <table class="dir" id="sensTable"></table>
+  </div>
+</div>
+<script>
+"use strict";
+const DATA = /*__DATA__*/null;
+
+// ---------- 4x4 matrices, column-major ----------
+const M = {
+  id() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); },
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+      o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    return o;
+  },
+  trans(x, y, z) { const m = M.id(); m[12] = x; m[13] = y; m[14] = z; return m; },
+  scale(x, y, z) { const m = M.id(); m[0] = x; m[5] = y; m[10] = z; return m; },
+  // URDF rpy: R = Rz(yaw) * Ry(pitch) * Rx(roll)
+  rpy(r, p, y) {
+    const cr = Math.cos(r), sr = Math.sin(r), cp = Math.cos(p), sp = Math.sin(p), cy = Math.cos(y), sy = Math.sin(y);
+    return new Float32Array([cy*cp, sy*cp, -sp, 0,
+                             cy*sp*sr - sy*cr, sy*sp*sr + cy*cr, cp*sr, 0,
+                             cy*sp*cr + sy*sr, sy*sp*cr - cy*sr, cp*cr, 0, 0, 0, 0, 1]);
+  },
+  // rotation by q about a unit axis (right-hand rule)
+  axis(a, q) {
+    const n = Math.hypot(a[0], a[1], a[2]), x = a[0]/n, y = a[1]/n, z = a[2]/n, c = Math.cos(q), s = Math.sin(q), t = 1 - c;
+    return new Float32Array([t*x*x + c, t*x*y + s*z, t*x*z - s*y, 0,
+                             t*x*y - s*z, t*y*y + c, t*y*z + s*x, 0,
+                             t*x*z + s*y, t*y*z - s*x, t*z*z + c, 0, 0, 0, 0, 1]);
+  },
+  // rotation taking +z to the unit vector a
+  zTo(a) {
+    const n = Math.hypot(a[0], a[1], a[2]), z = [a[0]/n, a[1]/n, a[2]/n];
+    const h = Math.abs(z[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    let x = cross(h, z); const xn = Math.hypot(x[0], x[1], x[2]); x = [x[0]/xn, x[1]/xn, x[2]/xn];
+    const y = cross(z, x);
+    return new Float32Array([x[0], x[1], x[2], 0, y[0], y[1], y[2], 0, z[0], z[1], z[2], 0, 0, 0, 0, 1]);
+  },
+  persp(fovy, asp, n, f) {
+    const t = 1 / Math.tan(fovy / 2), m = new Float32Array(16);
+    m[0] = t / asp; m[5] = t; m[10] = (f + n) / (n - f); m[11] = -1; m[14] = 2 * f * n / (n - f); return m;
+  },
+  lookAt(e, c, up) {
+    let z = [e[0]-c[0], e[1]-c[1], e[2]-c[2]]; const zn = Math.hypot(z[0], z[1], z[2]); z = z.map(v => v / zn);
+    let x = cross(up, z); const xn = Math.hypot(x[0], x[1], x[2]); x = x.map(v => v / xn);
+    const y = cross(z, x);
+    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+                             -dot(x, e), -dot(y, e), -dot(z, e), 1]);
+  },
+  pt(m, p) { return [m[0]*p[0] + m[4]*p[1] + m[8]*p[2] + m[12], m[1]*p[0] + m[5]*p[1] + m[9]*p[2] + m[13], m[2]*p[0] + m[6]*p[1] + m[10]*p[2] + m[14]]; },
+  dir(m, p) { return [m[0]*p[0] + m[4]*p[1] + m[8]*p[2], m[1]*p[0] + m[5]*p[1] + m[9]*p[2], m[2]*p[0] + m[6]*p[1] + m[10]*p[2]]; },
+};
+function cross(a, b) { return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]]; }
+function dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+
+// ---------- forward kinematics straight from the URDF joint list ----------
+const q = {};                       // joint name -> rad
+const ROWS = DATA.rows;             // policy order
+ROWS.forEach(r => q[r.name] = 0);
+function computeFK(qq, rootT) {
+  const link = { pelvis: rootT || M.id() }, jointFrame = {};
+  const todo = DATA.joints.slice();
+  while (todo.length) {
+    for (let i = todo.length - 1; i >= 0; i--) {
+      const j = todo[i];
+      if (!link[j.parent]) continue;
+      const Tj = M.mul(link[j.parent], M.mul(M.trans(...j.xyz), M.rpy(...j.rpy)));
+      if (j.type !== "fixed") { jointFrame[j.name] = Tj; link[j.child] = M.mul(Tj, M.axis(j.axis, qq[j.name] || 0)); }
+      else link[j.child] = Tj;
+      todo.splice(i, 1);
+    }
+  }
+  return { link, jointFrame };
+}
+
+// ---------- WebGL ----------
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { antialias: true });
+const prog = (() => {
+  const vs = `#version 300 es
+  in vec3 aPos; uniform mat4 uMVP, uMV; out vec3 vPos;
+  void main() { vPos = (uMV * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+  const fs = `#version 300 es
+  precision highp float;
+  in vec3 vPos; uniform vec4 uColor; uniform float uUnlit; out vec4 o;
+  void main() {
+    if (uUnlit > 0.5) { o = uColor; return; }
+    vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
+    float l = 0.38 + 0.62 * abs(n.z);
+    o = vec4(uColor.rgb * l, uColor.a);
+  }`;
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(p, sh);
+  }
+  gl.bindAttribLocation(p, 0, "aPos"); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+})();
+const U = {}; for (const n of ["uMVP", "uMV", "uColor", "uUnlit"]) U[n] = gl.getUniformLocation(prog, n);
+
+function makeGeom(pos, idx, mode) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  if (idx) { const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); }
+  gl.bindVertexArray(null);
+  return { vao, n: idx ? idx.length : pos.length / 3, indexed: !!idx, mode: mode || gl.TRIANGLES };
+}
+function b64(s) { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+
+// unit shapes: cylinder z 0..1 radius 1, cone base z=0 radius 1 tip z=1, arc of radius 1 about +z (CCW = + rotation)
+function cylGeom(n = 16) {
+  const p = [];
+  for (let i = 0; i < n; i++) {
+    const a = 2*Math.PI*i/n, b = 2*Math.PI*(i+1)/n, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    p.push(ca, sa, 0, cb, sb, 0, cb, sb, 1,  ca, sa, 0, cb, sb, 1, ca, sa, 1,  0, 0, 0, cb, sb, 0, ca, sa, 0,  0, 0, 1, ca, sa, 1, cb, sb, 1);
+  }
+  return new Float32Array(p);
+}
+function coneGeom(n = 20) {
+  const p = [];
+  for (let i = 0; i < n; i++) {
+    const a = 2*Math.PI*i/n, b = 2*Math.PI*(i+1)/n;
+    p.push(Math.cos(a), Math.sin(a), 0, Math.cos(b), Math.sin(b), 0, 0, 0, 1,  0, 0, 0, Math.cos(b), Math.sin(b), 0, Math.cos(a), Math.sin(a), 0);
+  }
+  return new Float32Array(p);
+}
+function arcGeom(sweep = 1.5 * Math.PI, tube = 0.075, seg = 48, sides = 8) {
+  const p = [], ring = (th) => { const r = []; for (let k = 0; k < sides; k++) { const ph = 2*Math.PI*k/sides, rr = 1 + tube*Math.cos(ph); r.push([rr*Math.cos(th), rr*Math.sin(th), tube*Math.sin(ph)]); } return r; };
+  for (let i = 0; i < seg; i++) {
+    const A = ring(sweep*i/seg), B = ring(sweep*(i+1)/seg);
+    for (let k = 0; k < sides; k++) { const k2 = (k+1) % sides; p.push(...A[k], ...B[k], ...B[k2], ...A[k], ...B[k2], ...A[k2]); }
+  }
+  // arrow head at the end of the sweep, pointing along the tangent (the + rotation direction)
+  const c = [Math.cos(sweep), Math.sin(sweep), 0], t = [-Math.sin(sweep), Math.cos(sweep), 0], rad = c.slice(), up = [0, 0, 1];
+  const hr = 0.26, hl = 0.6, n = 16;
+  const at = (a, s) => [c[0] + hr*s*(Math.cos(a)*rad[0] + Math.sin(a)*up[0]), c[1] + hr*s*(Math.cos(a)*rad[1] + Math.sin(a)*up[1]), hr*s*Math.sin(a)];
+  const tip = [c[0] + hl*t[0], c[1] + hl*t[1], 0];
+  for (let i = 0; i < n; i++) { const a = 2*Math.PI*i/n, b = 2*Math.PI*(i+1)/n; p.push(...at(a, 1), ...at(b, 1), ...tip, ...c, ...at(b, 1), ...at(a, 1)); }
+  return new Float32Array(p);
+}
+function gridGeom(half = 0.3, step = 0.05) {
+  const p = [];
+  for (let v = -half; v <= half + 1e-9; v += step) p.push(v, -half, 0, v, half, 0, -half, v, 0, half, v, 0);
+  return new Float32Array(p);
+}
+function ballGeom(n = 16) {
+  const p = [], at = (i, k) => { const t = Math.PI*i/n, f = 2*Math.PI*k/n; return [Math.sin(t)*Math.cos(f), Math.sin(t)*Math.sin(f), Math.cos(t)]; };
+  for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) p.push(...at(i, k), ...at(i+1, k), ...at(i+1, k+1), ...at(i, k), ...at(i+1, k+1), ...at(i, k+1));
+  return new Float32Array(p);
+}
+const G = { ball: makeGeom(ballGeom()), cyl: makeGeom(cylGeom()), cone: makeGeom(coneGeom()), arc: makeGeom(arcGeom()), grid: makeGeom(gridGeom(), null, gl.LINES) };
+const MESH = {};
+for (const [name, m] of Object.entries(DATA.meshes)) {
+  const verts = new Float32Array(b64(m.v));
+  MESH[name] = { verts, geom: makeGeom(verts, new Uint16Array(b64(m.i))), local: M.mul(M.trans(...m.xyz), M.rpy(...m.rpy)) };
+}
+
+// floor height in the pelvis frame: lowest vertex of the two foot meshes
+const FEET = Object.keys(MESH).filter(n => /^(left|right)_foot(_link)?$/.test(n));
+function soleHeights(fk) {
+  const o = {};
+  for (const n of FEET) {
+    const T = M.mul(fk.link[n], MESH[n].local), v = MESH[n].verts;
+    let z = Infinity;
+    for (let i = 0; i < v.length; i += 3) z = Math.min(z, T[2]*v[i] + T[6]*v[i+1] + T[10]*v[i+2] + T[14]);
+    o[n] = z;
+  }
+  return o;
+}
+let floorZ = 0;
+
+let VP = M.id(), V = M.id();
+function draw(geom, model, color, unlit) {
+  gl.uniformMatrix4fv(U.uMVP, false, M.mul(VP, model));
+  gl.uniformMatrix4fv(U.uMV, false, M.mul(V, model));
+  gl.uniform4fv(U.uColor, color); gl.uniform1f(U.uUnlit, unlit ? 1 : 0);
+  gl.bindVertexArray(geom.vao);
+  if (geom.indexed) gl.drawElements(geom.mode, geom.n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(geom.mode, 0, geom.n);
+}
+// arrow from p along unit direction d
+function drawArrow(p, d, len, rad, color) {
+  const R = M.mul(M.trans(...p), M.zTo(d)), head = Math.min(len * 0.35, rad * 7);
+  draw(G.cyl, M.mul(R, M.scale(rad, rad, len - head)), color);
+  draw(G.cone, M.mul(M.mul(R, M.trans(0, 0, len - head)), M.scale(rad * 2.6, rad * 2.6, head)), color);
+}
+
+// ---------- camera ----------
+const cam = { az: 0.75, el: 0.28, dist: 1.25, target: [0, 0, 0.27] };
+const VIEWS = { iso: [0.75, 0.28], front: [0, 0.02], left: [Math.PI / 2, 0.02], right: [-Math.PI / 2, 0.02], top: [0, 1.5607] };
+function camEye() {
+  const ce = Math.cos(cam.el);
+  return [cam.target[0] + cam.dist*ce*Math.cos(cam.az), cam.target[1] + cam.dist*ce*Math.sin(cam.az), cam.target[2] + cam.dist*Math.sin(cam.el)];
+}
+let dragging = null;
+canvas.addEventListener("pointerdown", e => { dragging = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 2 }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y; dragging.x = e.clientX; dragging.y = e.clientY;
+  if (dragging.pan) {
+    const k = cam.dist / canvas.clientHeight * 0.9, right = [-Math.sin(cam.az), Math.cos(cam.az), 0];
+    const fwd = [-Math.cos(cam.el)*Math.cos(cam.az), -Math.cos(cam.el)*Math.sin(cam.az), -Math.sin(cam.el)], up = cross(right, fwd);
+    for (let i = 0; i < 3; i++) cam.target[i] += (-dx * right[i] + dy * up[i]) * k;
+  } else { cam.az -= dx * 0.008; cam.el = Math.max(-1.56, Math.min(1.56, cam.el + dy * 0.008)); }
+});
+canvas.addEventListener("pointerup", () => dragging = null);
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.max(0.15, Math.min(3, cam.dist * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+
+// ---------- UI ----------
+const deg = r => r * 180 / Math.PI;
+let selected = ROWS[0].name;
+let demo = null;
+const ui = {};
+const opt = { transp: false, all: true, labels: true, sensors: true, origin: true };
+document.getElementById("src").textContent =
+  `robot.urdf / robot yaml / motor.yaml: humanoid-controller @ ${DATA.source.controller}; meshes: humanoid-sim @ ${DATA.source.sim} (simplified)`;
+function buildRows() {
+  const host = document.getElementById("rows");
+  for (const side of ["left", "right"]) {
+    const h = document.createElement("h2"); h.className = side; h.textContent = side + " leg"; host.appendChild(h);
+    for (const r of ROWS.filter(r => r.name.startsWith(side))) {
+      const el = document.createElement("div"); el.className = "row";
+      const pct = v => (Math.max(r.lower, Math.min(r.upper, v)) - r.lower) / (r.upper - r.lower) * 100;
+      const a = pct(r.motor_min), b = pct(r.motor_max), bad = "#f3b4b4", ok = "#9fd8ab";
+      el.innerHTML = `<div class="top"><span class="nm">${r.name}</span><span class="id">id ${r.motor_id}</span>
+          <button class="dm" title="move 0 -> + slowly">&#9654; +</button><span class="val"></span></div>
+        <div class="sl"><div class="band" style="background:linear-gradient(to right, ${bad} ${a}%, ${ok} ${a}%, ${ok} ${b}%, ${bad} ${b}%)">
+          <div class="tick" style="left:${pct(0)}%;background:#111"></div>
+          <div class="tick" style="left:${pct(r.default)}%;background:#1c7ed6"></div>
+          <div class="tick" style="left:${pct(r.jig)}%;background:#9c36b5"></div></div>
+          <input type="range" min="${r.lower}" max="${r.upper}" step="0.0001" value="0"></div>
+        <div class="desc">+ : ${r.plus}</div>
+        <div class="lim">axis ${r.axis_local.join(" ")} (world ${r.axis_label} at zero) | URDF ${deg(r.lower).toFixed(1)} .. ${deg(r.upper).toFixed(1)} deg | motor ${deg(r.motor_min).toFixed(1)} .. ${deg(r.motor_max).toFixed(1)} deg</div>`;
+      const input = el.querySelector("input");
+      input.addEventListener("input", () => { stopDemo(); stopWalk(); q[r.name] = parseFloat(input.value); select(r.name); });
+      el.addEventListener("click", () => select(r.name));
+      el.querySelector(".dm").addEventListener("click", e => { e.stopPropagation(); select(r.name); startDemo(r.name); });
+      host.appendChild(el);
+      ui[r.name] = { el, input, val: el.querySelector(".val"), row: r };
+    }
+  }
+  const tb = document.getElementById("dirTable");
+  tb.innerHTML = "<tr><th>joint</th><th>world axis</th><th>+ direction</th><th>sole move at +0.2 rad (mm)</th></tr>" +
+    ROWS.map(r => `<tr><td>${r.name}</td><td>${r.axis_label}</td><td>${r.plus}</td><td>${r.d_sole_mm.join(", ")}</td></tr>`).join("");
+}
+function select(name) { selected = name; for (const k in ui) ui[k].el.classList.toggle("sel", k === name); }
+function setPose(kind) { stopDemo(); stopWalk(); for (const r of ROWS) q[r.name] = kind === "zero" ? 0 : r[kind]; }
+function refreshUI() {
+  for (const k in ui) {
+    const u = ui[k], v = q[k];
+    if (document.activeElement !== u.input || demo || walk) u.input.value = v;
+    u.val.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(4)} rad  ${v >= 0 ? "+" : ""}${deg(v).toFixed(1)} deg`;
+    u.val.classList.toggle("out", v < u.row.motor_min - 1e-6 || v > u.row.motor_max + 1e-6);
+  }
+  const r = ui[selected].row, v = q[selected];
+  document.getElementById("hud").innerHTML =
+    `<b>${r.name}</b> &nbsp;motor id ${r.motor_id}${demo ? " &nbsp;<span class='plus'>[+ demo running]</span>" : ""}
+     <div class="big">${v >= 0 ? "+" : ""}${v.toFixed(4)} rad &nbsp; ${v >= 0 ? "+" : ""}${deg(v).toFixed(1)} deg</div>
+     <div class="plus">+ : ${r.plus}</div>
+     <div>URDF axis ${r.axis_local.join(" ")} in the joint frame = world ${r.axis_label} at the zero pose</div>
+     <div>pelvis origin: ${Math.abs(floorZ * 1000).toFixed(2)} mm ${floorZ > 0 ? "below" : "above"} the floor (soles)</div>` +
+    (walkInfo ? `<div class="plus">reference walk: clip ${walkInfo.clip} (vx ${walkInfo.key[0].toFixed(3)}, vy ${walkInfo.key[1].toFixed(3)}, wz ${walkInfo.key[2].toFixed(3)}), phase ${walkInfo.phase.toFixed(2)},
+       contact L ${walkInfo.contact[0] ? "on" : "off"} / R ${walkInfo.contact[1] ? "on" : "off"}</div>` : "");
+}
+document.querySelectorAll("[data-pose]").forEach(b => b.addEventListener("click", () => setPose(b.dataset.pose)));
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { [cam.az, cam.el] = VIEWS[b.dataset.view]; }));
+document.getElementById("cTransp").addEventListener("change", e => opt.transp = e.target.checked);
+document.getElementById("cAll").addEventListener("change", e => opt.all = e.target.checked);
+document.getElementById("cLab").addEventListener("change", e => opt.labels = e.target.checked);
+document.getElementById("cSens").addEventListener("change", e => opt.sensors = e.target.checked);
+document.getElementById("cOrig").addEventListener("change", e => opt.origin = e.target.checked);
+document.getElementById("demoSel").addEventListener("click", () => startDemo(selected));
+document.getElementById("demoStop").addEventListener("click", () => stopDemo());
+
+// + direction demo: 0 -> +target slowly, hold, back to 0, three times, then restore the value before the demo
+function startDemo(name) {
+  stopDemo(); stopWalk();
+  const r = ui[name].row;
+  demo = { name, t0: performance.now(), before: q[name], target: Math.min(r.upper, r.motor_max, 0.6) };
+  document.getElementById("demoSel").classList.add("on");
+}
+function stopDemo() {
+  if (!demo) return;
+  q[demo.name] = demo.before; demo = null;
+  document.getElementById("demoSel").classList.remove("on");
+}
+function stepDemo(now) {
+  if (!demo) return;
+  const UP = 2.5, HOLD = 0.7, DOWN = 1.0, REST = 0.5, CYC = UP + HOLD + DOWN + REST;
+  const t = (now - demo.t0) / 1000;
+  if (t >= 3 * CYC) { stopDemo(); return; }
+  const u = t % CYC, s = x => x * x * (3 - 2 * x);
+  q[demo.name] = demo.target * (u < UP ? s(u / UP) : u < UP + HOLD ? 1 : u < UP + HOLD + DOWN ? 1 - s((u - UP - HOLD) / DOWN) : 0);
+}
+
+// ---------- reference walk playback ----------
+// Clips of the training reference: per phase bin the 12 joint angles (absolute, URDF zero), foot contact and the pelvis
+// pose in the path frame (ground z = 0). The clip nearest to the vx / vy / wz command is played.
+const WALK = DATA.walk;
+const WD = new Int16Array(b64(WALK.data));
+const WR = [0, 1, 2].map(i => Math.max(...WALK.keys.map(k => Math.abs(k[i]))));
+let walk = null, root = M.id(), walkInfo = null;
+function quatMat(x, y, z, w) {
+  const n = Math.hypot(x, y, z, w); x /= n; y /= n; z /= n; w /= n;
+  return new Float32Array([1 - 2*(y*y + z*z), 2*(x*y + z*w), 2*(x*z - y*w), 0,
+                           2*(x*y - z*w), 1 - 2*(x*x + z*z), 2*(y*z + x*w), 0,
+                           2*(x*z + y*w), 2*(y*z - x*w), 1 - 2*(x*x + y*y), 0, 0, 0, 0, 1]);
+}
+function walkCmd() { return ["wvx", "wvy", "wwz"].map((id, i) => parseFloat(document.getElementById(id).value) * WR[i]); }
+function nearestClip(cmd) {
+  let best = 0, bd = Infinity;
+  WALK.keys.forEach((k, i) => { const d = [0, 1, 2].reduce((a, j) => a + ((k[j] - cmd[j]) / WR[j]) ** 2, 0); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function walkRow(clip, phase) {             // linear interpolation between phase bins (the cycle is periodic)
+  const x = (((phase % 1) + 1) % 1) * WALK.bins, a = Math.floor(x) % WALK.bins, b = (a + 1) % WALK.bins, u = x - Math.floor(x), o = new Array(WALK.cols);
+  for (let c = 0; c < WALK.cols; c++) o[c] = (WD[(clip * WALK.bins + a) * WALK.cols + c] * (1 - u) + WD[(clip * WALK.bins + b) * WALK.cols + c] * u) * WALK.scale;
+  return o;
+}
+function walkPose(clip, phase, pathT) {     // -> { q, root, contact }
+  const r = walkRow(clip, phase), qq = {};
+  WALK.joints.forEach((n, i) => qq[n] = r[i]);
+  const T = M.mul(M.trans(r[14], r[15], r[16]), quatMat(r[17], r[18], r[19], r[20]));
+  return { q: qq, root: pathT ? M.mul(pathT, T) : T, contact: [r[12] > 0.5, r[13] > 0.5] };
+}
+function updateWalkKey() {
+  const i = nearestClip(walkCmd()), k = WALK.keys[i];
+  document.getElementById("walkKey").textContent = `clip ${i} of ${WALK.clips}: vx ${k[0].toFixed(3)} m/s, vy ${k[1].toFixed(3)} m/s, wz ${k[2].toFixed(3)} rad/s (period ${WALK.period} s, ${WALK.bins} bins)`;
+  if (walk) walk.clip = i;
+}
+function startWalk() { stopDemo(); walk = { clip: nearestClip(walkCmd()), last: performance.now(), phase: 0, t: 0 }; document.getElementById("walkPlay").classList.add("on"); }
+function stopWalk() {
+  if (!walk) return;
+  walk = null; walkInfo = null; root = M.id(); for (const r of ROWS) q[r.name] = r.default;
+  document.getElementById("walkPlay").classList.remove("on");
+}
+function stepWalk(now) {
+  if (!walk) return;
+  const dt = Math.min(0.1, (now - walk.last) / 1000) * parseFloat(document.getElementById("walkSpeed").value); walk.last = now;
+  walk.phase = (walk.phase + dt / WALK.period) % 1; walk.t = (walk.t + dt) % 4;   // the path restarts every 4 s
+  let pathT = null;
+  const k = WALK.keys[walk.clip];
+  if (document.getElementById("walkMove").checked) {
+    // path frame after time t at constant body velocity (vx, vy) and yaw rate wz, started 2 s "behind" the origin
+    const N = 80, h = (walk.t - 2) / N; let x = 0, y = 0, th = 0;
+    for (let i = 0; i < N; i++) { x += (k[0] * Math.cos(th) - k[1] * Math.sin(th)) * h; y += (k[0] * Math.sin(th) + k[1] * Math.cos(th)) * h; th += k[2] * h; }
+    pathT = M.mul(M.trans(x, y, 0), M.axis([0, 0, 1], th));
+  }
+  const pose = walkPose(walk.clip, walk.phase, pathT);
+  for (const n in pose.q) q[n] = pose.q[n];
+  root = pose.root; walkInfo = { clip: walk.clip, key: k, phase: walk.phase, contact: pose.contact };
+}
+["wvx", "wvy", "wwz"].forEach(id => document.getElementById(id).addEventListener("input", updateWalkKey));
+document.getElementById("walkPlay").addEventListener("click", startWalk);
+document.getElementById("walkStop").addEventListener("click", stopWalk);
+updateWalkKey();
+
+// ---------- labels ----------
+const labHost = document.getElementById("labels");
+const labs = {};
+function lab(key, text, cls) { const d = document.createElement("div"); d.className = "lab " + (cls || ""); d.textContent = text; labHost.appendChild(d); labs[key] = d; return d; }
+function place(d, p, show) {
+  const x = VP[0]*p[0] + VP[4]*p[1] + VP[8]*p[2] + VP[12], y = VP[1]*p[0] + VP[5]*p[1] + VP[9]*p[2] + VP[13], w = VP[3]*p[0] + VP[7]*p[1] + VP[11]*p[2] + VP[15];
+  if (!show || w <= 0) { d.style.display = "none"; return; }
+  d.style.display = ""; d.style.left = ((x / w * 0.5 + 0.5) * canvas.clientWidth) + "px"; d.style.top = ((0.5 - y / w * 0.5) * canvas.clientHeight) + "px";
+}
+
+// ---------- frame ----------
+const COL = { pelvis: [0.72, 0.74, 0.77], left: [0.50, 0.66, 0.85], right: [0.85, 0.56, 0.50] };
+const AXC = { x: [0.84, 0.2, 0.42, 1], y: [0.18, 0.62, 0.27, 1], z: [0.11, 0.49, 0.84, 1] };
+function frame(now) {
+  stepDemo(now); stepWalk(now);
+  const dpr = window.devicePixelRatio || 1, w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+  V = M.lookAt(camEye(), cam.target, [0, 0, 1]);
+  VP = M.mul(M.persp(0.6, w / h, 0.01, 10), V);
+  const fk = computeFK(q, root);
+
+  // standing poses: the grid follows the lowest sole point (pelvis fixed). Reference walk: the ground is world z = 0
+  // and the pelvis moves; floorZ stays "floor height seen from the pelvis origin".
+  floorZ = walk ? -root[14] : Math.min(...Object.values(soleHeights(fk)));
+  draw(G.grid, M.trans(0, 0, walk ? 0 : floorZ), [0.62, 0.66, 0.70, 1], true);
+
+  if (opt.transp) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+  for (const name in MESH) {
+    const c = COL[name.startsWith("left") ? "left" : name.startsWith("right") ? "right" : "pelvis"];
+    draw(MESH[name].geom, M.mul(fk.link[name], MESH[name].local), [c[0], c[1], c[2], opt.transp ? 0.42 : 1]);
+  }
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.clear(gl.DEPTH_BUFFER_BIT);           // joint markers always on top of the robot
+
+  if (opt.origin) {                         // pelvis origin = origin of the pelvis link and of its STL
+    const o = M.pt(root, [0, 0, 0]);
+    draw(G.ball, M.mul(root, M.scale(0.007, 0.007, 0.007)), [0.76, 0.15, 0.36, 1]);
+    drawArrow(o, M.dir(root, [1, 0, 0]), 0.14, 0.002, AXC.x); drawArrow(o, M.dir(root, [0, 1, 0]), 0.14, 0.002, AXC.y); drawArrow(o, M.dir(root, [0, 0, 1]), 0.14, 0.002, AXC.z);
+  }
+  place(labs._o, M.pt(root, [0, 0, -0.022]), opt.origin);
+  if (walkInfo) ["left_foot", "right_foot"].forEach((n, i) => {      // green ball at the sole centre while that foot is in contact
+    if (walkInfo.contact[i]) draw(G.ball, M.mul(M.trans(...M.pt(fk.link[n], [0, 0, 0])), M.scale(0.006, 0.006, 0.006)), [0.1, 0.75, 0.25, 1]);
+  });
+  for (const r of ROWS) {
+    const j = DATA.joints.find(j => j.name === r.name), Tj = fk.jointFrame[r.name], sel = r.name === selected;
+    const p = M.pt(Tj, [0, 0, 0]), a = M.dir(Tj, j.axis);
+    const tipLen = sel ? 0.085 : 0.045;
+    place(labs[r.name], [p[0] + a[0]*(tipLen + 0.012), p[1] + a[1]*(tipLen + 0.012), p[2] + a[2]*(tipLen + 0.012)], opt.labels && (sel || opt.all));
+    labs[r.name].classList.toggle("sel", sel);
+    if (!sel && !opt.all) continue;
+    const col = sel ? [0.91, 0.35, 0.05, 1] : [0.33, 0.38, 0.45, 1];
+    const rad = sel ? 0.0022 : 0.0012, back = sel ? 0.05 : 0.02;
+    drawArrow([p[0] - a[0]*back, p[1] - a[1]*back, p[2] - a[2]*back], a, tipLen + back, rad, col);
+    const ar = sel ? 0.03 : 0.014, off = sel ? 0.03 : 0.0;
+    // the arc sits in the fixed joint frame (does not turn with the joint); a white spoke turns with the child link
+    const A = M.mul(M.mul(M.trans(p[0] + a[0]*off, p[1] + a[1]*off, p[2] + a[2]*off), M.zTo(a)), M.scale(ar, ar, ar));
+    draw(G.arc, A, col);
+    if (sel) {
+      const Tc = M.mul(Tj, M.axis(j.axis, q[r.name]));
+      const z = M.zTo(j.axis), ref = M.dir(Tj, [z[0], z[1], z[2]]), cur = M.dir(Tc, [z[0], z[1], z[2]]);
+      const c0 = [p[0] + a[0]*off, p[1] + a[1]*off, p[2] + a[2]*off];
+      drawArrow(c0, ref, ar * 1.5, 0.0009, [0.1, 0.1, 0.1, 1]);       // black: 0 rad reference
+      drawArrow(c0, cur, ar * 1.5, 0.0014, [1.0, 0.82, 0.1, 1]);      // yellow: current angle
+    }
+  }
+  for (const s of DATA.sensors) {
+    const T = M.mul(fk.link[s.parent], new Float32Array(s.mat)), p = M.pt(T, [0, 0, 0]);
+    place(labs["s:" + s.name], [p[0], p[1], p[2] + 0.012], opt.sensors && opt.labels);
+    if (!opt.sensors) continue;
+    drawArrow(p, M.dir(T, [1, 0, 0]), 0.035, 0.0011, AXC.x); drawArrow(p, M.dir(T, [0, 1, 0]), 0.035, 0.0011, AXC.y); drawArrow(p, M.dir(T, [0, 0, 1]), 0.035, 0.0011, AXC.z);
+  }
+  place(labs._x, M.pt(root, [0.155, 0, 0]), opt.origin); place(labs._y, M.pt(root, [0, 0.155, 0]), opt.origin); place(labs._z, M.pt(root, [0, 0, 0.155]), opt.origin);
+  refreshUI();
+  requestAnimationFrame(frame);
+}
+buildRows();
+for (const r of ROWS) lab(r.name, (r.name.startsWith("left") ? "L " : "R ") + r.name.replace(/^(left|right)_/, "") + " +");
+lab("_x", "x forward", "ax").style.color = "#d6336c"; lab("_y", "y left", "ax").style.color = "#2f9e44"; lab("_z", "z up", "ax").style.color = "#1c7ed6";
+lab("_o", "pelvis origin", "origin");
+function sensorWorld(qq) {
+  const f = computeFK(qq || q), o = {};
+  for (const s of DATA.sensors) {
+    const T = M.mul(f.link[s.parent], new Float32Array(s.mat));
+    o[s.name] = { pos: M.pt(T, [0, 0, 0]), x: M.dir(T, [1, 0, 0]), y: M.dir(T, [0, 1, 0]), z: M.dir(T, [0, 0, 1]) };
+  }
+  return o;
+}
+(function buildSensors() {
+  const w = sensorWorld({}), nm = v => { const i = [0, 1, 2].reduce((a, b) => Math.abs(v[b]) > Math.abs(v[a]) ? b : a, 0); return (v[i] > 0 ? "+" : "-") + "xyz"[i] + (Math.abs(v[i]) > 0.999 ? "" : "~"); };
+  document.getElementById("dz").textContent = (DATA.pelvis_dz * 1000).toFixed(1);
+  document.getElementById("sensTable").innerHTML = "<tr><th>frame</th><th>source</th><th>parent link</th><th>xyz in parent (mm)</th><th>axes x / y / z</th></tr>" +
+    DATA.sensors.map(s => `<tr><td>${s.name}</td><td>${s.source.replace("controller ", "").replace("training arti_h1.urdf", "training URDF")}</td><td>${s.joint_parent || s.parent}</td><td>${s.xyz.map(v => (v * 1000).toFixed(1)).join(", ")}</td><td>${nm(w[s.name].x)} / ${nm(w[s.name].y)} / ${nm(w[s.name].z)}</td></tr>`).join("");
+  for (const s of DATA.sensors) lab("s:" + s.name, s.name, "sens" + (s.source.endsWith("urdf") ? (s.source.startsWith("controller") ? " urdf" : " train") : ""));
+})();
+select(selected); setPose("default");
+// hook for checks: joint frames and sole positions for a given pose
+window.viewer = { q, setPose, select, startDemo, stopDemo, cam, sensorWorld, startWalk, stopWalk, nearestClip, walkState: () => walkInfo,
+  // world sole centre heights (m) of a reference clip at a phase: [left, right]
+  walkSoles(clip, phase) { const p = walkPose(clip, phase), f = computeFK(p.q, p.root); return [M.pt(f.link.left_foot, [0, 0, 0])[2], M.pt(f.link.right_foot, [0, 0, 0])[2]]; }, soles: qq => soleHeights(computeFK(qq || q)), floor: () => floorZ,
+  fk(qq) { const f = computeFK(qq || q), o = {}; for (const k of ["left_foot", "right_foot"]) o[k] = M.pt(f.link[k], [0, 0, 0]);
+           for (const r of ROWS) { const j = DATA.joints.find(j => j.name === r.name); o[r.name] = { pos: M.pt(f.jointFrame[r.name], [0, 0, 0]), axis: M.dir(f.jointFrame[r.name], j.axis) }; } return o; } };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
