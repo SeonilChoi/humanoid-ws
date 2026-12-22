@@ -154,7 +154,7 @@
 <text x="904.0" y="82" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">F. 인식</text>
 <rect x="840" y="102" width="128" height="54" rx="5" fill="#ffffff" stroke="#4b7f52" stroke-width="1.2"/>
 <text x="846" y="116" font-size="10" font-weight="bold" fill="#4b7f52">F1 ✓</text>
-<text x="846" y="129" font-size="10.5" fill="#222">다리 IMU 실험</text>
+<text x="846" y="129" font-size="10.5" fill="#222">발 IMU 실험</text>
 <rect x="840" y="332" width="128" height="54" rx="5" fill="#ffffff" stroke="#2f6db5" stroke-width="1.6"/>
 <text x="846" y="346" font-size="10" font-weight="bold" fill="#2f6db5">F0</text>
 <text x="846" y="359" font-size="10.5" fill="#222">몸통 IMU</text>
