@@ -1,0 +1,122 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T10:54:50",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "safety-carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "풋프린트 'PinSocket_1x22_P2.54mm_Vertical'이(가) 라이브러리 'Connector_PinSocket_2.54mm'의 사본과 일치하지 않습니다",
+            "items": [
+                {
+                    "description": "풋프린트 J22",
+                    "pos": {
+                        "x": 161.34,
+                        "y": 90.4
+                    },
+                    "uuid": "00c759bb-6893-497f-ae32-7b9deb2485e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "JP2 의 참조 필드",
+                    "pos": {
+                        "x": 175.5,
+                        "y": 115.58
+                    },
+                    "uuid": "bff4dbec-e87c-4d13-81ef-d1e7437b2362"
+                },
+                {
+                    "description": "PCB 텍스트 'SIG' (F.Silkscreen)",
+                    "pos": {
+                        "x": 175.5,
+                        "y": 116.4
+                    },
+                    "uuid": "d7e35cd3-637d-4b90-ac17-00832edfdec0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 157.49,
+                        "y": 111.75
+                    },
+                    "uuid": "a1fdfce2-20d8-4534-bf38-927bf30c27b6"
+                },
+                {
+                    "description": "D7 의 참조 필드",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 111.83
+                    },
+                    "uuid": "c24b0a80-8601-48fe-b806-8b7eefdbb566"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "D1 의 참조 필드",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 110.9
+                    },
+                    "uuid": "824fdb4e-8957-41bc-aee9-aeb33c4a0e9b"
+                },
+                {
+                    "description": "패드 2 [/LED3]의 R9 위F.Cu",
+                    "pos": {
+                        "x": 160.425,
+                        "y": 110.4
+                    },
+                    "uuid": "5591eb82-ef83-437b-8cbb-cc750cc82a1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

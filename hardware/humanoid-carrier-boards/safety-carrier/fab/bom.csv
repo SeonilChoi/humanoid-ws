@@ -1,0 +1,28 @@
+Comment,Designator,Footprint,Quantity,LCSC,Note
+10uF 25V,C1,C_0805_2012Metric,1,C15850,
+1N4007 (M7),D1,D_SMA,1,C95872,
+BAT54S,"D2,D3,D4",SOT-23,3,C7420333,
+GREEN 12V,D5,LED_0603_1608Metric,1,C12624,
+YELLOW CHAIN,D6,LED_0603_1608Metric,1,C89811,
+BLUE COIL,D7,LED_0603_1608Metric,1,C965807,
+12V IN,J1,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+WIRED ESTOP NC,J2,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+RADIO RELAY NO,J3,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+CONTACTOR COIL,J4,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+MOSFET MODULE,J5,TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal,1,C91156,
+MOTOR V SENSE,J6,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V OUT (RADIO RX),J7,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+CHG SENSE,J8,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+TOF FRONT,J9,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,1,C160404,
+TOF REAR,J10,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,1,C160404,
+DEVKIT J1 ROW,J20,PinSocket_1x22_P2.54mm_Vertical,1,C7499337,"Female header 1x22 2.54 mm, 8.5 mm; hand solder with the DevKitC plugged in as a jig"
+DEVKIT J3 ROW 25.4,J22,PinSocket_1x22_P2.54mm_Vertical,1,C7499337,"Female header 1x22 2.54 mm, 8.5 mm; hand solder with the DevKitC plugged in as a jig. For the YD-ESP32-S3 type module (25.4 mm rows)"
+COIL DRIVE,JP1,PinHeader_1x02_P2.54mm_Vertical,1,C492401,With 2.54 mm shunt
+GATE,JP2,PinHeader_1x02_P2.54mm_Vertical,1,C492401,With 2.54 mm shunt
+AO3400A,Q1,SOT-23,1,C20917,
+100R,R1,R_0603_1608Metric,1,C22775,
+10k,"R2,R4,R11",R_0603_1608Metric,3,C25804,
+100k,"R3,R5",R_0603_1608Metric,2,C25803,
+22k,R6,R_0603_1608Metric,1,C31850,
+4.7k,"R7,R8,R9",R_0603_1608Metric,3,C23162,
+1M,R10,R_0603_1608Metric,1,C22935,

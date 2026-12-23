@@ -1,0 +1,15 @@
+(version 1)
+
+# E-stop chain: a copper bridge between these nets would bypass a button.
+(rule "e-stop chain spacing"
+  (condition "(A.NetName == '/P12' || A.NetName == '/ESTOP_OUT' || A.NetName == '/COIL_P') && (B.NetName == '/P12' || B.NetName == '/ESTOP_OUT' || B.NetName == '/COIL_P') && A.NetName != B.NetName")
+  (constraint clearance (min 1.2mm)))
+
+(rule "M3 hole washer keepout"
+  (condition "A.memberOfFootprint('MH*')")
+  (constraint hole_clearance (min 2.4mm)))
+
+# A bridge from these nets to the coil signal could turn the coil on without the MCU.
+(rule "coil signal spacing"
+  (condition "A.NetName == '/COIL_SIG' && (B.NetName == '/Q_D' || B.NetName == '/COIL_N' || B.NetName == '/COIL_P' || B.NetName == '/P12' || B.NetName == '/ESTOP_OUT' || B.NetName == '/VMOTOR' || B.NetName == '/VM_ADC' || B.NetName == '/CH_ADC')")
+  (constraint clearance (min 1mm)))

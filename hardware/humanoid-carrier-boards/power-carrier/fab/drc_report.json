@@ -1,0 +1,590 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T10:55:46",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "power-carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 234.94,
+                        "y": 149.96
+                    },
+                    "uuid": "3c4322d9-c986-4d8f-9efe-e6007ded18af"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 235.47,
+                        "y": 149.96
+                    },
+                    "uuid": "cf150ab5-b2f3-4ff6-a8f0-a2898f22bd4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 235.47,
+                        "y": 155.96
+                    },
+                    "uuid": "b9df9d48-4c03-4baa-a36f-ef1367b3652c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 244.53,
+                        "y": 155.96
+                    },
+                    "uuid": "ecdbb6cf-1bbb-4857-bfc0-383ca0792977"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 245.06,
+                        "y": 149.96
+                    },
+                    "uuid": "9f0bd716-0d13-4e66-a92b-4345f2be2486"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J11 on F.Silkscreen",
+                    "pos": {
+                        "x": 245.06,
+                        "y": 149.96
+                    },
+                    "uuid": "59058a75-5f75-4d48-a9d1-2019f8cc293e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J14 on F.Silkscreen",
+                    "pos": {
+                        "x": 260.01,
+                        "y": 106.94
+                    },
+                    "uuid": "7e9a7ec8-6afe-4f19-b499-8f808a108711"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J14 on F.Silkscreen",
+                    "pos": {
+                        "x": 260.01,
+                        "y": 106.94
+                    },
+                    "uuid": "8db3bc16-b0c7-4bb0-a82e-5277bb834b8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J14 on F.Silkscreen",
+                    "pos": {
+                        "x": 260.01,
+                        "y": 117.06
+                    },
+                    "uuid": "65fcabb2-6108-4e0e-9dbb-a504721cfe9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 198.94,
+                        "y": 50.04
+                    },
+                    "uuid": "5e00ba1a-7c66-4267-ba54-6d28926c61ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 198.94,
+                        "y": 50.04
+                    },
+                    "uuid": "3e79d59a-3d6a-4477-b9e9-9481acff8a5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 199.47,
+                        "y": 44.04
+                    },
+                    "uuid": "2e6a14e7-fdf6-4f4d-ad83-0abff9c6e94c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 208.53,
+                        "y": 44.04
+                    },
+                    "uuid": "a2bb1b9e-d503-4d8b-b85a-75f696ce48d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 208.53,
+                        "y": 50.04
+                    },
+                    "uuid": "bd7a5bf7-c4e1-42e9-b15c-229bfc645f5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 209.06,
+                        "y": 50.04
+                    },
+                    "uuid": "df7b7c45-063e-488c-9f3b-f5f3acc84343"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 216.94,
+                        "y": 50.04
+                    },
+                    "uuid": "ea03589f-c8a3-4cf3-bbb3-b1ceffb452c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 216.94,
+                        "y": 50.04
+                    },
+                    "uuid": "daa260c1-2f78-4860-a5bd-67b31f299c1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 217.47,
+                        "y": 44.04
+                    },
+                    "uuid": "37156cfe-abbe-4f2c-913b-695d31b9c229"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 226.53,
+                        "y": 44.04
+                    },
+                    "uuid": "50b2a1b7-ebd1-4058-b902-a35b385b8c30"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 226.53,
+                        "y": 50.04
+                    },
+                    "uuid": "760cac84-7cf5-4c3f-a90f-016b57829663"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "직사각형 (Edge.Cuts)",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 50.0
+                    },
+                    "uuid": "877dd9b1-6198-4c99-a8d4-2a9998f5dbad"
+                },
+                {
+                    "description": "세그먼트 of J10 on F.Silkscreen",
+                    "pos": {
+                        "x": 227.06,
+                        "y": 50.04
+                    },
+                    "uuid": "009a4a31-70c5-4855-9932-fd5d95cc0966"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "TP12 의 참조 필드",
+                    "pos": {
+                        "x": 241.85,
+                        "y": 106.352
+                    },
+                    "uuid": "2d2e7a8f-dc1e-40a5-b98f-67b8b0787059"
+                },
+                {
+                    "description": "세그먼트 of F9 on F.Silkscreen",
+                    "pos": {
+                        "x": 240.06,
+                        "y": 105.73
+                    },
+                    "uuid": "87031515-f93e-405b-8298-5ed3ec8242d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "TP12 의 참조 필드",
+                    "pos": {
+                        "x": 241.85,
+                        "y": 106.352
+                    },
+                    "uuid": "2d2e7a8f-dc1e-40a5-b98f-67b8b0787059"
+                },
+                {
+                    "description": "세그먼트 of F9 on F.Silkscreen",
+                    "pos": {
+                        "x": 240.06,
+                        "y": 112.67
+                    },
+                    "uuid": "cc6b1f51-e7f4-4b53-9392-22354ea539e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'J15 SENSE' (F.Silkscreen)",
+                    "pos": {
+                        "x": 251.0,
+                        "y": 91.9
+                    },
+                    "uuid": "9e37d98b-6d87-4d70-9152-bdc96c92d7de"
+                },
+                {
+                    "description": "세그먼트 of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 259.56,
+                        "y": 91.46
+                    },
+                    "uuid": "a8ac0a83-5caa-4b22-99a7-b8d9b6d08b82"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}
