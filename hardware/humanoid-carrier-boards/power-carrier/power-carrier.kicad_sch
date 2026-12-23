@@ -1006,7 +1006,7 @@
 	(uuid "5d64b73e-fc56-4160-ae20-2ea6f5a4794a")
 	(property "Reference" "J1" (at 25.4 45.72 0) (effects (font (size 1.27 1.27))))
 	(property "Value" "BATT IN (AFTER MAIN SWITCH)" (at 25.4 55.879999999999995 0) (effects (font (size 1.27 1.27))))
-	(property "Footprint" "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal" (at 25.4 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+	(property "Footprint" "carrier:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal" (at 25.4 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	(property "Datasheet" "" (at 25.4 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	(property "LCSC" "C98732" (at 25.4 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	(pin "1" (uuid "d0e591e6-3d75-4c50-9e87-4347eb2ab42f"))
