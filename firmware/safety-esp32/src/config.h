@@ -3,7 +3,7 @@
 #pragma once
 
 #define FW_MAJOR 0
-#define FW_MINOR 3
+#define FW_MINOR 4
 #define FW_PATCH 0
 #ifndef FW_GIT_HASH
 #define FW_GIT_HASH "unknown"
@@ -16,6 +16,12 @@
 #define PIN_I2C_SDA 8   // front ToF (STEMMA QT)
 #define PIN_I2C_SCL 9
 #define PIN_TOF_LPN -1  // not wired
+// Safety carrier board only, report and display only. On a board without them the pins are
+// left open and the inputs are reported as not fitted. GPIO6 stays unused (next to PIN_COIL).
+#define PIN_VBATT 10       // ADC1_CH9, battery-side voltage through 100k / 10k
+#define PIN_BATT_TEMP1 7   // ADC1_CH6, NTC 10k B3950 with a 10k pull-up to 3V3
+#define PIN_BATT_TEMP2 11  // ADC2_CH0: readable only because Wi-Fi is never started
+#define PIN_STATUS_LED 21  // external LED, 330R on the board
 
 #define SERIAL_BAUD 460800
 
@@ -25,6 +31,10 @@
 #define VMOTOR_GAIN 1.000f
 #define VPIN_MAX_MV 3100  // above this the bottom resistor is open: ADC fault
 
+// Battery-side voltage: same divider as the motor side. Set VBATT_GAIN from a multimeter reading.
+#define VBATT_RATIO 11.0f
+#define VBATT_GAIN 1.000f
+
 // Coil chain sense. Divider 100k (top) / 22k (bottom): V_chain = V_pin * 5.545 (12 V -> 2.16 V at the pin).
 // The chain counts as closed above CHAIN_ON_MIN_MV; a broken sense wire reads 0 V = open (coil stays off).
 #define CHAIN_RATIO 5.545f
@@ -32,6 +42,7 @@
 
 #define WDT_MS 200
 #define STATUS_PERIOD_MS 20
+#define AUX_PERIOD_MS 200
 
 #define TOF_MARGIN_MM 80      // closer than the floor baseline by this much = obstacle
 #define TOF_MAX_RANGE_MM 2000

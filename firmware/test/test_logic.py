@@ -4,6 +4,7 @@ Run:  python firmware/test/test_logic.py
 Needs clang (LLVM). No C library is needed: the modules use only stdint/stdbool/stddef.
 """
 import ctypes as C
+import math
 import os
 import platform
 import shutil
@@ -16,7 +17,7 @@ FW = os.path.dirname(HERE)
 # The frame codec has one copy, in the humanoid-interfaces submodule (arti-h1).
 FRAME = os.path.join(os.path.dirname(FW), "humanoid-interfaces", "safety_frame")
 SRC = [os.path.join(FRAME, "frame.c")] + [
-    os.path.join(FW, "safety-esp32", "lib", "safety_core", f) for f in ("safety_core.c", "tof_filter.c")
+    os.path.join(FW, "safety-esp32", "lib", "safety_core", f) for f in ("safety_core.c", "tof_filter.c", "aux_core.c")
 ] + [os.path.join(FW, "estop-wireless", "lib", "estop_link", "estop_link.c")]
 INC = [FRAME, os.path.join(FW, "safety-esp32", "lib", "safety_core"),
        os.path.join(FW, "estop-wireless", "lib", "estop_link")]
@@ -36,7 +37,8 @@ def build():
                    "safety_default_cfg", "safety_init", "safety_on_hello", "safety_on_cmd", "safety_on_tof",
                    "safety_tick", "safety_take_tof_cal", "safety_status", "tof_filter_init", "tof_zone_valid",
                    "tof_calibrate", "tof_obstacle_min", "tof_floor_ok", "estop_encode", "estop_decode", "estop_rx_init",
-                   "estop_rx_on_packet", "estop_rx_tick", "estop_tx_init", "estop_tx_tick"]
+                   "estop_rx_on_packet", "estop_rx_tick", "estop_tx_init", "estop_tx_tick",
+                   "esp_aux_pack", "esp_aux_unpack", "aux_input_fitted", "aux_ntc_dc", "aux_led"]
         cmd += ["-Wl,/export:" + e for e in exports]
     else:
         cmd += ["-fPIC"]
@@ -56,6 +58,10 @@ class HostCmd(C.Structure):
 class EspStatus(C.Structure):
     _fields_ = [("state", u8), ("trip_reason", u8), ("faults", u16), ("stop_flags", u8), ("coil", u8),
                 ("motor_mv", u16), ("tof_min_mm", u16), ("tof_age_ms", u16), ("uptime_ms", u32)]
+
+
+class EspAux(C.Structure):
+    _fields_ = [("batt_mv", u16), ("temp_dc", C.c_int16 * 2), ("flags", u8)]
 
 
 class Parser(C.Structure):
@@ -117,6 +123,12 @@ L.estop_tx_init.argtypes = [C.c_void_p, u32]
 L.estop_decode.restype = b
 L.estop_decode.argtypes = [C.c_void_p, C.c_size_t, u8, C.c_void_p]
 L.estop_encode.restype = C.c_size_t
+L.aux_input_fitted.restype = b
+L.aux_input_fitted.argtypes = [u16, u16]
+L.aux_ntc_dc.restype = b
+L.aux_ntc_dc.argtypes = [u16, C.c_void_p]
+L.aux_led.restype = b
+L.aux_led.argtypes = [u8, b, u32]
 
 ST_TRIPPED, ST_ARMING, ST_ARMED, ST_FAULT = range(4)
 TRIP = dict(NONE=0, RESET=1, HB=2, HOST_OFF=3, CHAIN=4, ARM_FAIL=5, FAULT=7)
@@ -538,6 +550,61 @@ def test_estop_rx():
     t += 20
     rx_feed(r3, t, pkt(10, 1))
     check(not L.estop_rx_tick(C.byref(r3), t), "new boot_id opens relay")
+
+
+def ntc_pin_mv(temp_c):
+    r = 10000 * math.exp(3950 * (1 / (temp_c + 273.15) - 1 / 298.15))
+    return round(3300 * r / (r + 10000))
+
+
+def test_aux_frame():
+    a = EspAux(25123, (C.c_int16 * 2)(253, -32768), 0x01 | 0x02 | 0x20)
+    o = (u8 * 7)()
+    check(L.esp_aux_pack(C.byref(a), o) == 7, "esp_aux len")
+    a2 = EspAux()
+    check(L.esp_aux_unpack(o, 7, C.byref(a2)) == 7, "esp_aux unpack")
+    check((a2.batt_mv, a2.temp_dc[0], a2.temp_dc[1], a2.flags) == (25123, 253, -32768, 0x23), "esp_aux roundtrip")
+    check(L.esp_aux_unpack(o, 6, C.byref(a2)) == 0, "esp_aux wrong len rejected")
+    got, err = parse(frame(0x83, list(o)))
+    check(got == [(0x83, bytes(o))] and err == 0, "esp_aux frame parses")
+
+
+def test_aux_ntc():
+    dc = C.c_int16()
+    for temp in (-15, 0, 25, 37.5, 60, 85, 110):
+        ok = L.aux_ntc_dc(ntc_pin_mv(temp), C.byref(dc))
+        check(ok and abs(dc.value - temp * 10) <= 7, f"ntc {temp} C reads {dc.value / 10} C")
+    check(not L.aux_ntc_dc(3100, C.byref(dc)) and not L.aux_ntc_dc(3300, C.byref(dc)), "ntc open is not a reading")
+    check(not L.aux_ntc_dc(100, C.byref(dc)) and not L.aux_ntc_dc(0, C.byref(dc)), "ntc short is not a reading")
+    check(L.aux_ntc_dc(3050, C.byref(dc)) and dc.value == -200, "ntc clamps at -20 C")
+    check(L.aux_ntc_dc(110, C.byref(dc)) and dc.value == 1200, "ntc clamps at 120 C")
+    last = 2000
+    for mv in range(101, 3100):
+        L.aux_ntc_dc(mv, C.byref(dc))
+        check(dc.value <= last, f"ntc monotonic at {mv} mV")
+        last = dc.value
+
+
+def test_aux_fitted_probe():
+    check(not L.aux_input_fitted(0, 3200), "floating pin (no such input on the board): not fitted")
+    check(L.aux_input_fitted(0, 600), "battery divider, battery off: fitted")
+    check(L.aux_input_fitted(1900, 2500), "battery divider, full pack: fitted")
+    check(L.aux_input_fitted(1240, 2060), "ntc at room temperature: fitted")
+    check(L.aux_input_fitted(2280, 3300), "ntc input with the ntc unplugged: fitted (reported as a fault)")
+    check(L.aux_input_fitted(0, 600), "ntc shorted: fitted (reported as a fault)")
+
+
+def test_aux_led():
+    def pattern(state, host_ok):
+        return [bool(L.aux_led(state, host_ok, t)) for t in range(0, 2000, 50)]
+    check(all(pattern(ST_ARMED, True)), "led on while armed")
+    slow = pattern(ST_TRIPPED, True)
+    check(slow[:10] == [True] * 10 and slow[10:20] == [False] * 10, "led slow blink when off and ready")
+    check(pattern(ST_ARMING, True) == slow, "led slow blink while arming")
+    fast = pattern(ST_FAULT, True)
+    check(fast[:8] == [True, True, False, False] * 2, "led fast blink on a latched fault")
+    check(pattern(ST_TRIPPED, False) == fast, "led fast blink without a host link")
+    check(pattern(ST_FAULT, False) == fast, "led fast blink on a fault without a host link")
 
 
 def test_estop_tx():

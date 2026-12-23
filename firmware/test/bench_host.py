@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """B2 bench host for the ESP32-S3 safety board: stands in for the controller (no ROS, no motors).
 
-Sends HOST_HELLO (1 s) and HOST_CMD (50 Hz) like the controller and prints ESP_STATUS.
+Sends HOST_HELLO (1 s) and HOST_CMD (50 Hz) like the controller and prints ESP_STATUS and ESP_AUX
+(battery-side voltage and battery temperatures of the safety carrier board; report only).
 Frame format: humanoid-interfaces safety_frame/frame.h (PROTO_MAJOR must match the firmware).
 
     pip install pyserial
@@ -22,15 +23,19 @@ import time
 
 import serial
 
-PROTO_MAJOR, PROTO_MINOR = 2, 0
+PROTO_MAJOR, PROTO_MINOR = 2, 1
 SYNC = b"\xa5\x5a"
-HOST_HELLO, HOST_CMD, ESP_HELLO, ESP_STATUS = 0x01, 0x02, 0x81, 0x82
+HOST_HELLO, HOST_CMD, ESP_HELLO, ESP_STATUS, ESP_AUX = 0x01, 0x02, 0x81, 0x82, 0x83
 CMD_POWER_REQ, CMD_TOF_CAL = 0x01, 0x08
 STATES = {0: "TRIPPED", 1: "ARMING", 2: "ARMED", 3: "FAULT"}
 TRIPS = {0: "-", 1: "reset", 2: "heartbeat lost", 3: "host power off", 4: "chain open (e-stop)",
          5: "arm failed", 7: "latched fault"}
 FAULTS = {0x0001: "WELD", 0x0002: "ADC"}
 STOPS = {0x01: "TOF_NEAR", 0x02: "TOF_FAULT", 0x04: "TOF_UNCAL", 0x08: "BATT_LOW", 0x10: "POWER_OFF"}
+
+
+def aux_text(valid: bool, fault: bool, text: str) -> str:
+    return text if valid else ("FAULT" if fault else "not fitted")
 
 
 def crc16(data: bytes) -> int:
@@ -62,6 +67,7 @@ class Bench:
         self.tof_cal_until = 0.0
         self.running = True
         self.last_line = ""
+        self.last_aux = ""
 
     def send_loop(self):
         next_cmd = next_hello = time.monotonic()
@@ -111,6 +117,14 @@ class Bench:
             if line != self.last_line:   # print changes only (voltage noise aside, a quiet bench prints little)
                 print(f"{time.strftime('%H:%M:%S')} {line}")
                 self.last_line = line
+        elif kind == ESP_AUX and len(p) == 7:
+            mv, t1, t2, fl = struct.unpack("<HhhB", p)
+            line = (f"aux: battery {aux_text(fl & 0x01, fl & 0x08, f'{mv / 1000:.1f} V')}, "
+                    f"temp1 {aux_text(fl & 0x02, fl & 0x10, f'{t1 / 10:.0f} C')}, "
+                    f"temp2 {aux_text(fl & 0x04, fl & 0x20, f'{t2 / 10:.0f} C')}")
+            if line != self.last_aux:   # rounded, so a steady bench prints once
+                print(f"{time.strftime('%H:%M:%S')} {line}")
+                self.last_aux = line
 
     def keys(self):
         for raw in sys.stdin:

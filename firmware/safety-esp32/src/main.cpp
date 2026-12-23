@@ -6,6 +6,8 @@
 #include <esp_system.h>
 #include <esp_task_wdt.h>
 
+#include "aux_core.h"
+#include "aux_hw.h"
 #include "config.h"
 #include "frame.h"
 #include "safety_core.h"
@@ -94,6 +96,7 @@ void setup() {
     safety_init(&g_s, &cfg, millis());
 
     tof_hw_begin();
+    aux_hw_begin();
     watchdog_begin();
     send_hello();
 }
@@ -128,6 +131,17 @@ void loop() {
         safety_status(&g_s, now, &st);
         uint8_t p[ESP_STATUS_LEN];
         send_frame(MSG_ESP_STATUS, p, esp_status_pack(&st, p));
+    }
+
+    // Report and display only, after the coil output and the status frame of this pass.
+    aux_hw_led(aux_led(g_s.state, g_s.hello_ok && g_s.have_cmd, now));
+    static uint32_t next_aux = 0;
+    if ((int32_t)(now - next_aux) >= 0) {
+        next_aux = now + AUX_PERIOD_MS;
+        esp_aux_t aux;
+        aux_hw_read(&aux);
+        uint8_t p[ESP_AUX_LEN];
+        send_frame(MSG_ESP_AUX, p, esp_aux_pack(&aux, p));
     }
 
     esp_task_wdt_reset();
