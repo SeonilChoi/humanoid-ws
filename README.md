@@ -6,6 +6,7 @@
 
 1. [CLAUDE.md](CLAUDE.md): 구성 요소, 단계(1~6), 규칙
 2. [docs/robot.md](docs/robot.md): ARTI-H3의 목표, 완료 기준, 요구사항, 운영 절차, 정할 것
+3. [docs/boards/README.md](docs/boards/README.md): 보드 설계의 출발점(ARTI-H2에서 쓰지 않은 보드). 설계 파일은 `hardware/`, 안전 MCU 펌웨어는 `firmware/`
 
 전체 로드맵과 공통 문서는 `main` 브랜치에 있다(`docs/roadmap.md`).
 
