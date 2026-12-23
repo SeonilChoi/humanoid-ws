@@ -116,7 +116,7 @@
 | 깊이 카메라 | ORBBEC Gemini 335Lg (H1-4). 본체 스위치를 USB 쪽에 둔다 | humanoid-perception `config/arti_h1/` |
 | 마이크 | ReSpeaker XMOS XVF3800 (H1-4) | — |
 | 스피커 | 모노 4Ω 5W 인클로저 (H1-4) | — |
-| 정책, 명령 범위 | 보행·서기 ONNX | `robot_olaf.yaml` |
+| 정책, 명령 범위 | 보행·서기 ONNX | `robot.yaml` |
 
 | 장치 | Jetson 연결 |
 |---|---|
