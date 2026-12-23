@@ -1,6 +1,6 @@
 # 안전 받침 보드
 
-H2-1 전반에 쓰는 보드의 요구 사항과 설계 결과다. 단계와 통과 조건은 [../robot.md](../robot.md) 3.7장, 전원 쪽은 [power-carrier.md](power-carrier.md)에 있다. 후반의 목표 설계는 [safety-board.md](safety-board.md)(①)다.
+ARTI-H2에 쓰는 보드의 요구 사항과 설계 결과다. 단계와 통과 조건은 [../robot.md](../robot.md) 3.7장, 전원 쪽은 [power-carrier.md](power-carrier.md)에 있다.
 
 - **상태 (2026-12-23)**: REV 1.0. ERC 0, DRC 오류 0, 미배선 0, 제조 파일 있음. **제작 전 검토를 반영했다. 주문 전이다.**
 - 설계 파일: `hardware/humanoid-carrier-boards/safety-carrier/`. 100 × 80 mm, 2층, 동박 1 oz, M3 구멍 4개(모서리에서 4 mm, 와셔 지름 7 mm 이하).
@@ -13,6 +13,10 @@ H2-1 전반에 쓰는 보드의 요구 사항과 설계 결과다. 단계와 통
 - 올리지 않는 것: CAN 감시·댐핑, 전용 안전 MCU, 외부 워치독, 출력 되읽기.
 
 ## 2. 단자
+
+![안전 받침 보드 윗면](img/safety-carrier.jpg)
+
+그림은 KiCad 설계 파일을 렌더한 것이다. 개발 보드와 점퍼 캡은 그림에 없다.
 
 단자는 모두 나사식(5.08 mm)이다. 판 아래 가장자리에 왼쪽부터 J7, J1, J2, J3, J4, J5가 있다.
 

@@ -1,6 +1,6 @@
 # 전원 받침 보드
 
-H2-1 전반에 쓰는 보드의 요구 사항과 설계 결과다. 단계와 통과 조건은 [../robot.md](../robot.md) 3.7장, 안전 쪽은 [safety-carrier.md](safety-carrier.md)에 있다. 후반의 목표 설계는 [power-board.md](power-board.md)(②)다.
+ARTI-H2에 쓰는 보드의 요구 사항과 설계 결과다. 단계와 통과 조건은 [../robot.md](../robot.md) 3.7장, 안전 쪽은 [safety-carrier.md](safety-carrier.md)에 있다.
 
 - **상태 (2026-12-23)**: REV 1.0. ERC 0, DRC 오류 0, 미배선 0, 제조 파일 있음. **제작 전 검토를 반영했다. 주문 전이다.**
 - 설계 파일: `hardware/humanoid-carrier-boards/power-carrier/`. 160 × 100 mm, 2층, 동박 2 oz, M3 구멍 4개(모서리에서 4 mm, 와셔 지름 7 mm 이하).
@@ -21,6 +21,10 @@ J11 충전 입구 ─ J12 → 이상 다이오드 모듈 → J13 ─ F9 10A ─ 
 ```
 
 ## 2. 단자
+
+![전원 받침 보드 윗면](img/power-carrier.jpg)
+
+그림은 KiCad 설계 파일을 렌더한 것이다. 퓨즈, 점퍼 캡, 시판 모듈은 그림에 없다. D4~D10은 갈래마다 퓨즈 뒤에 있는 초록 LED다.
 
 | 참조 | 이름 | 커넥터 | 퓨즈 |
 |---|---|---|---|

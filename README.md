@@ -6,7 +6,7 @@
 
 1. [CLAUDE.md](CLAUDE.md): 구성 요소, 단계, 규칙
 2. [docs/robot.md](docs/robot.md): ARTI-H2의 목표, 단계별 완료 기준, 하드웨어, 구조와 안전
-3. [docs/boards/](docs/boards/): 직접 만드는 보드(① 안전 MCU, ② 전원·제어, ③ 모터 전원). 설계 파일은 `hardware/`, 펌웨어는 `firmware/`
+3. [docs/boards/README.md](docs/boards/README.md): 직접 만드는 보드. 보드 사진에 단자 설명을 붙였다. 설계 파일은 `hardware/`, 펌웨어는 `firmware/`
 
 ## 문서 작성 규칙
 
