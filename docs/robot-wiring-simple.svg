@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 690" font-family="sans-serif">
+<title>ARTI-H1 safety and motor power wiring (simplified)</title>
+<style>.th{font-size:14px;font-weight:600}.ts{font-size:12px}</style>
+<rect width="680" height="690" fill="#FFFFFF"/>
+<rect x="40" y="40" width="100" height="70" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="90" y="60" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">12V 전원</text>
+<text class="ts" x="130" y="76" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">+</text>
+<rect x="180" y="40" width="110" height="70" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="235" y="56" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">빨간 버튼</text>
+<text class="ts" x="190" y="76" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">공통</text>
+<text class="ts" x="280" y="76" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">NC</text>
+<rect x="330" y="40" width="120" height="70" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="390" y="56" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">무선 릴레이</text>
+<text class="ts" x="340" y="76" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">공통</text>
+<text class="ts" x="440" y="76" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">NO</text>
+<rect x="330" y="126" width="70" height="28" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="ts" x="365.0" y="140" text-anchor="middle" dominant-baseline="central" fill="#633806">100 kΩ</text>
+<rect x="145" y="200" width="60" height="28" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="ts" x="175.0" y="214" text-anchor="middle" dominant-baseline="central" fill="#633806">22 kΩ</text>
+<rect x="440" y="416" width="70" height="28" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="ts" x="475.0" y="430" text-anchor="middle" dominant-baseline="central" fill="#633806">100 kΩ</text>
+<rect x="200" y="416" width="60" height="28" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="ts" x="230.0" y="430" text-anchor="middle" dominant-baseline="central" fill="#633806">10 kΩ</text>
+<rect x="360" y="180" width="170" height="110" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text class="th" x="450" y="232" text-anchor="middle" dominant-baseline="central" fill="#3C3489">MOSFET 모듈</text>
+<text class="ts" x="470" y="195" text-anchor="end" dominant-baseline="central" fill="#534AB7">DC+</text>
+<text class="ts" x="370" y="215" text-anchor="start" dominant-baseline="central" fill="#534AB7">신호</text>
+<text class="ts" x="370" y="255" text-anchor="start" dominant-baseline="central" fill="#534AB7">GND</text>
+<text class="ts" x="520" y="212" text-anchor="end" dominant-baseline="central" fill="#534AB7">OUT+</text>
+<text class="ts" x="520" y="255" text-anchor="end" dominant-baseline="central" fill="#534AB7">OUT−</text>
+<text class="ts" x="392" y="277" text-anchor="middle" dominant-baseline="central" fill="#534AB7">DC−</text>
+<rect x="560" y="110" width="80" height="40" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="600" y="130" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">다이오드</text>
+<rect x="560" y="180" width="80" height="250" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text class="th" x="600" y="300" text-anchor="middle" dominant-baseline="central" fill="#3C3489">컨택터</text>
+<rect x="570" y="190" width="60" height="80" rx="6" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="600" y="230" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">코일</text>
+<line x1="600" y1="150" x2="600" y2="190" stroke="#878787" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="150" y="330" width="180" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="ts" x="175" y="344" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">GND</text>
+<text class="ts" x="220" y="344" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">GPIO2</text>
+<text class="ts" x="268" y="344" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">GPIO5</text>
+<text class="ts" x="310" y="344" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">GND</text>
+<text class="th" x="240" y="372" text-anchor="middle" dominant-baseline="central" fill="#085041">안전 보드 (ESP32)</text>
+<text class="ts" x="290" y="397" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">GPIO1</text>
+<rect x="40" y="500" width="100" height="90" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="80" y="522" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">배터리</text>
+<text class="ts" x="130" y="540" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">−</text>
+<text class="ts" x="130" y="575" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">+</text>
+<rect x="420" y="500" width="110" height="80" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+<text class="th" x="475" y="556" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">모터 12개</text>
+<text class="ts" x="430" y="540" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">−</text>
+<text class="ts" x="520" y="520" text-anchor="end" dominant-baseline="central" fill="#5E5E5E">+</text>
+<path d="M140 75 H180" fill="none" stroke="#E24B4A" stroke-width="2.5"/>
+<path d="M290 75 H330" fill="none" stroke="#E24B4A" stroke-width="2.5"/>
+<path d="M450 75 H480 V180" fill="none" stroke="#E24B4A" stroke-width="2.5"/>
+<path d="M530 205 H570" fill="none" stroke="#E24B4A" stroke-width="2.5"/>
+<path d="M570 255 H530" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M380 290 V540" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M310 330 V255 H360" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M270 330 V215 H360" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M60 500 V110" fill="none" stroke="#E24B4A" stroke-width="2.5"/>
+<path d="M78 500 V110" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M480 140 H400" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M330 140 H220 V330" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M220 140 H175 V200" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M175 228 V330" fill="none" stroke="#378ADD" stroke-width="2"/>
+<path d="M545 430 H510" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M440 430 H388 A8 8 0 0 0 372 430 H290 V410" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M290 430 H260" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<path d="M200 430 H180 V540" fill="none" stroke="#378ADD" stroke-width="2"/>
+<path d="M140 540 H420" fill="none" stroke="#378ADD" stroke-width="5"/>
+<path d="M140 575 H170 V620 H600 V400" fill="none" stroke="#E24B4A" stroke-width="5"/>
+<path d="M600 400 L616 350" fill="none" stroke="#E24B4A" stroke-width="5" stroke-linecap="round"/>
+<path d="M600 340 H545 V520 H530" fill="none" stroke="#E24B4A" stroke-width="5"/>
+<circle cx="600" cy="340" r="5" fill="#E24B4A"/>
+<circle cx="600" cy="400" r="5" fill="#E24B4A"/>
+<circle cx="480" cy="140" r="4" fill="#1D9E75"/>
+<circle cx="220" cy="140" r="4" fill="#1D9E75"/>
+<circle cx="545" cy="430" r="4" fill="#1D9E75"/>
+<circle cx="290" cy="430" r="4" fill="#1D9E75"/>
+<circle cx="380" cy="540" r="5" fill="#378ADD"/>
+<circle cx="180" cy="540" r="5" fill="#378ADD"/>
+<line x1="40" y1="662" x2="70" y2="662" stroke="#E24B4A" stroke-width="5"/>
+<text class="ts" x="76" y="662" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">굵은 + (배터리)</text>
+<line x1="180" y1="662" x2="210" y2="662" stroke="#E24B4A" stroke-width="2.5"/>
+<text class="ts" x="216" y="662" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">가는 + (12V)</text>
+<line x1="306" y1="662" x2="336" y2="662" stroke="#378ADD" stroke-width="2.5"/>
+<text class="ts" x="342" y="662" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">− (GND)</text>
+<line x1="408" y1="662" x2="438" y2="662" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text class="ts" x="444" y="662" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">켜기 신호</text>
+<line x1="516" y1="662" x2="546" y2="662" stroke="#1D9E75" stroke-width="2"/>
+<text class="ts" x="552" y="662" text-anchor="start" dominant-baseline="central" fill="#5E5E5E">전압 재는 선</text>
+</svg>
