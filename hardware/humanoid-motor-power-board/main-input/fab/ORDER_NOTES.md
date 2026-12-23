@@ -1,4 +1,4 @@
-# 주문 메모: main-input (③-B) REV 1.0
+# 주문 메모: main-input (메인 입력 보드) REV 1.0
 
 거버 job 파일(`gerbers/*-job.gbrjob`)과 기판 파일의 스택업이 이 표와 같다. 다르면 주문하지 않는다.
 

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-17T16:42:57+09:00"
+    "CreationDate": "2026-12-23T10:59:42+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "motor-dist",
       "GUID": "6d6f746f-722d-4646-9973-742e6b696361",
-      "Revision": "1.0"
+      "Revision": "1.1"
     },
     "Size": {
       "X": 100.1,
