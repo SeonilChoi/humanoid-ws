@@ -1,4 +1,4 @@
-# 주문 메모: motor-dist (③-A) REV 1.0
+# 주문 메모: motor-dist (분배 보드) REV 1.1
 
 거버 job 파일(`gerbers/*-job.gbrjob`)과 기판 파일의 스택업이 이 표와 같다. 다르면 주문하지 않는다.
 
@@ -30,5 +30,5 @@
 ## 파일
 
 - `gerbers.zip`: 거버 11층 + 드릴(PTH/NPTH) + 드릴 맵 + job 파일
-- `bom.csv`, `positions.csv`: JLC 조립 형식. 시험점, 장착 구멍, 압입 단자, 퓨즈 홀더는 위치 파일에서 뺐다(손 조립)
+- `bom.csv`, `positions.csv`: JLC 조립 형식. 손 조립 부품(압입 단자, XT30, 퓨즈 홀더)은 위치 파일에서 뺐다
 - `drc_report.json`, `erc_report.json`, 회로도 PDF
