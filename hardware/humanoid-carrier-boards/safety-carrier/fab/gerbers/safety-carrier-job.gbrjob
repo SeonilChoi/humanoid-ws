@@ -5,16 +5,16 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-23T10:58:55+09:00"
+    "CreationDate": "2026-12-23T13:03:19+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "safety-carrier",
       "GUID": "73616665-7479-42d6-9361-72726965722e",
-      "Revision": "1.0"
+      "Revision": "1.1"
     },
     "Size": {
-      "X": 100.1,
+      "X": 160.1,
       "Y": 80.1
     },
     "LayerNumber": 2,

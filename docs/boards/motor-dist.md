@@ -1,6 +1,6 @@
 # 분배 보드
 
-모터 전원을 6갈래로 나누는 보드의 요구 사항과 설계 결과다. 로봇의 전원 구성은 [../robot.md](../robot.md) 3.7장, 다른 보드는 [README.md](README.md)에 있다.
+모터 전원을 6갈래로 나누는 보드의 요구 사항과 설계 결과다. 로봇의 전원 구성은 [../robot.md](../robot.md) 3.6장, 다른 보드는 [README.md](README.md)에 있다.
 
 - **상태 (2026-12-23)**: REV 1.1. ERC 0, DRC 오류 0, 미배선 0, 제조 파일 있음. **주문 전이다.**
 - 설계 파일: `hardware/humanoid-motor-power-board/motor-dist/`. 단자 좌표는 `PINMAP.md`, 회로와 온도 계산은 `DESIGN_NOTES.md`에 있다.
