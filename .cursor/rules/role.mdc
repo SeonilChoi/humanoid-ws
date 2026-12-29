@@ -1,0 +1,22 @@
+---
+description: Role of this tool (Build)
+alwaysApply: true
+---
+
+# Role of this tool: Build
+
+This file applies to Cursor only. The common rules are in `AGENTS.md` at the top of the repository; read them first.
+
+- Writes and changes code inside one repository (controller C++, operator web page, the gateway's tool definitions).
+- Does not change the safety scope: command arbitration, joystick priority, policy switching, the gateway's command checks, the safety MCU firmware, per-robot config, ONNX files, motor internal settings. If it seems a change is needed there, stop and tell the user.
+- Commits to the work branch and pushes only that branch. Does not merge and does not push to long-lived branches.
+- Does not touch the mechanical or circuit design tools or the design files.
+- After a change, runs the build and the tests itself and writes the commands and results in the handoff note.
+- Does not change files outside the scope of the task brief. If it is needed, writes it in the handoff note.
+
+| Group | Seat | Work |
+|---|---|---|
+| Build | Long work | Long, hard work such as a new feature |
+| Build | Quick fixes | Small fixes, build errors |
+| Page | Web page | Operator web page |
+| Page | Gateway | Tool definitions |
