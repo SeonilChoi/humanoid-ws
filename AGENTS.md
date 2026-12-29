@@ -91,6 +91,21 @@ The four tools are used at the same time. Work that changes different places and
 - Work that changes the safety scope goes through all six steps and never skips Review. If the work turns out to touch the safety scope, stop and tell the user.
 - If test failures or review findings send the work back to Write more than twice, stop and tell the user.
 
+### Writing to the notes
+
+The environment variable `HUMANOID_NOTES` points to the project folder in the notes. Every note path in this file is relative to that folder. Write the records below without being asked.
+
+| When | Where | What |
+|---|---|---|
+| After committing a change | `handoff/<task name>.md` | Files changed, commits, why, test results |
+| After an analysis, a survey or a review | `research/<topic>.md` or the handoff note | Conclusion, grounds, what was not checked |
+| At the end of a session | `sessions/<date> <tool> <task name>.md` | Request, decisions, work done, work left |
+
+- Append to the end of an existing note and add the tool name and the date. Do not change what another agent wrote.
+- The review role also writes to the notes. It does not write to the repository.
+- An agent that cannot reach the notes (one that runs in the cloud) leaves the same content as a PR comment. The lead copies it into the notes.
+- If `HUMANOID_NOTES` is missing or not writable, put the same content in the final report and say that the notes were not written.
+
 ### Handoff note
 
 When handing work over or finishing, append to `handoff/<task name>.md` in the notes. Test reading and writing the first time you use the note tool. If it is not connected, put the handoff in your final report to the user.
