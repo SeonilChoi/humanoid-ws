@@ -63,7 +63,7 @@ Commands to the robot use the same format as joystick input (continuous values, 
 
 ## Working with several agents
 
-The default is one agent. Split work only when another pair of eyes is needed, when only that tool can do it, or when the parts do not wait on each other. Agents do not talk to each other directly. They exchange work only through the repository (Git) and notes (D49 in the `main` roadmap).
+The four tools are used at the same time. Work that changes different places and does not wait on other work runs in parallel. One tool gets one task at a time. Agents do not talk to each other directly. They exchange work only through the repository (Git) and notes (D49 in the `main` roadmap).
 
 ### Roles
 
@@ -117,6 +117,13 @@ When handing work over or finishing, append to `handoff/<task name>.md` in the n
 - Records in progress go in the notes; settled content goes in the repository docs. If they differ, the repository is right.
 - A change made in a design tool is done only when the exported files are in the repository.
 - The safety rules and Git rules apply to every agent the same way, whatever its role.
+
+### Working at the same time
+
+- Each tool changes its own place: the Lead changes this repository's docs and design files, Build works inside the one submodule it was given, Research and test works in its own folder (a separate worktree), Review only reads.
+- Do not switch this repository's branch in a folder another tool is using. Use your own worktree for that. Inside a submodule, only the tool that was given that submodule switches branches.
+- Work that waits on other work (for example a message definition and the code that uses it) is done in order, not in parallel.
+- Only the Lead merges. The other tools go no further than their own work branch.
 
 ### Per-tool settings files
 
