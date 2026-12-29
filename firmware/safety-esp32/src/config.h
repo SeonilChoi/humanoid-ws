@@ -3,7 +3,7 @@
 #pragma once
 
 #define FW_MAJOR 0
-#define FW_MINOR 4
+#define FW_MINOR 5
 #define FW_PATCH 0
 #ifndef FW_GIT_HASH
 #define FW_GIT_HASH "unknown"
@@ -16,8 +16,8 @@
 #define PIN_I2C_SDA 8   // front ToF (STEMMA QT)
 #define PIN_I2C_SCL 9
 #define PIN_TOF_LPN -1  // not wired
-// Safety carrier board only, report and display only. On a board without them the pins are
-// left open and the inputs are reported as not fitted. GPIO6 stays unused (next to PIN_COIL).
+// Safety carrier board, report and display only. An input with its wire off is reported as a
+// fault of that input (never a latched fault). GPIO6 stays unused (next to PIN_COIL).
 #define PIN_VBATT 10       // ADC1_CH9, battery-side voltage through 100k / 10k
 #define PIN_BATT_TEMP1 7   // ADC1_CH6, NTC 10k B3950 with a 10k pull-up to 3V3
 #define PIN_BATT_TEMP2 11  // ADC2_CH0: readable only because Wi-Fi is never started

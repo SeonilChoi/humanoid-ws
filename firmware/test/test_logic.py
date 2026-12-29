@@ -38,7 +38,7 @@ def build():
                    "safety_tick", "safety_take_tof_cal", "safety_status", "tof_filter_init", "tof_zone_valid",
                    "tof_calibrate", "tof_obstacle_min", "tof_floor_ok", "estop_encode", "estop_decode", "estop_rx_init",
                    "estop_rx_on_packet", "estop_rx_tick", "estop_tx_init", "estop_tx_tick",
-                   "esp_aux_pack", "esp_aux_unpack", "aux_input_fitted", "aux_ntc_dc", "aux_led"]
+                   "esp_aux_pack", "esp_aux_unpack", "aux_pair_mv", "aux_batt_pin_mv", "aux_ntc_dc", "aux_led"]
         cmd += ["-Wl,/export:" + e for e in exports]
     else:
         cmd += ["-fPIC"]
@@ -61,7 +61,7 @@ class EspStatus(C.Structure):
 
 
 class EspAux(C.Structure):
-    _fields_ = [("batt_mv", u16), ("temp_dc", C.c_int16 * 2), ("flags", u8)]
+    _fields_ = [("batt_mv", u16), ("temp_dc", C.c_int16 * 2), ("flags", u8), ("loop_max_us", u16)]
 
 
 class Parser(C.Structure):
@@ -123,12 +123,18 @@ L.estop_tx_init.argtypes = [C.c_void_p, u32]
 L.estop_decode.restype = b
 L.estop_decode.argtypes = [C.c_void_p, C.c_size_t, u8, C.c_void_p]
 L.estop_encode.restype = C.c_size_t
-L.aux_input_fitted.restype = b
-L.aux_input_fitted.argtypes = [u16, u16]
+L.esp_aux_pack.restype = u8
+L.esp_aux_pack.argtypes = [C.c_void_p, C.c_void_p]
+L.esp_aux_unpack.restype = u8
+L.esp_aux_unpack.argtypes = [C.c_void_p, u8, C.c_void_p]
+L.aux_pair_mv.restype = b
+L.aux_pair_mv.argtypes = [u16, u16, u16, u16, C.c_void_p]
+L.aux_batt_pin_mv.restype = b
+L.aux_batt_pin_mv.argtypes = [u16, u16, C.c_void_p]
 L.aux_ntc_dc.restype = b
-L.aux_ntc_dc.argtypes = [u16, C.c_void_p]
+L.aux_ntc_dc.argtypes = [u16, u16, C.c_void_p]
 L.aux_led.restype = b
-L.aux_led.argtypes = [u8, b, u32]
+L.aux_led.argtypes = [b, u8, b, u32]
 
 ST_TRIPPED, ST_ARMING, ST_ARMED, ST_FAULT = range(4)
 TRIP = dict(NONE=0, RESET=1, HB=2, HOST_OFF=3, CHAIN=4, ARM_FAIL=5, FAULT=7)
@@ -558,13 +564,14 @@ def ntc_pin_mv(temp_c):
 
 
 def test_aux_frame():
-    a = EspAux(25123, (C.c_int16 * 2)(253, -32768), 0x01 | 0x02 | 0x20)
-    o = (u8 * 7)()
-    check(L.esp_aux_pack(C.byref(a), o) == 7, "esp_aux len")
+    a = EspAux(25123, (C.c_int16 * 2)(253, -32768), 0x01 | 0x02 | 0x20, 1234)
+    o = (u8 * 9)()
+    check(L.esp_aux_pack(C.byref(a), o) == 9, "esp_aux len")
     a2 = EspAux()
-    check(L.esp_aux_unpack(o, 7, C.byref(a2)) == 7, "esp_aux unpack")
-    check((a2.batt_mv, a2.temp_dc[0], a2.temp_dc[1], a2.flags) == (25123, 253, -32768, 0x23), "esp_aux roundtrip")
-    check(L.esp_aux_unpack(o, 6, C.byref(a2)) == 0, "esp_aux wrong len rejected")
+    check(L.esp_aux_unpack(o, 9, C.byref(a2)) == 9, "esp_aux unpack")
+    check((a2.batt_mv, a2.temp_dc[0], a2.temp_dc[1], a2.flags, a2.loop_max_us) == (25123, 253, -32768, 0x23, 1234),
+          "esp_aux roundtrip")
+    check(L.esp_aux_unpack(o, 7, C.byref(a2)) == 0, "esp_aux wrong len rejected")
     got, err = parse(frame(0x83, list(o)))
     check(got == [(0x83, bytes(o))] and err == 0, "esp_aux frame parses")
 
@@ -572,39 +579,63 @@ def test_aux_frame():
 def test_aux_ntc():
     dc = C.c_int16()
     for temp in (-15, 0, 25, 37.5, 60, 85, 110):
-        ok = L.aux_ntc_dc(ntc_pin_mv(temp), C.byref(dc))
+        mv = ntc_pin_mv(temp)
+        ok = L.aux_ntc_dc(mv, mv, C.byref(dc))
         check(ok and abs(dc.value - temp * 10) <= 7, f"ntc {temp} C reads {dc.value / 10} C")
-    check(not L.aux_ntc_dc(3100, C.byref(dc)) and not L.aux_ntc_dc(3300, C.byref(dc)), "ntc open is not a reading")
-    check(not L.aux_ntc_dc(100, C.byref(dc)) and not L.aux_ntc_dc(0, C.byref(dc)), "ntc short is not a reading")
-    check(L.aux_ntc_dc(3050, C.byref(dc)) and dc.value == -200, "ntc clamps at -20 C")
-    check(L.aux_ntc_dc(110, C.byref(dc)) and dc.value == 1200, "ntc clamps at 120 C")
+    check(not L.aux_ntc_dc(3100, 3100, C.byref(dc)) and not L.aux_ntc_dc(3300, 3300, C.byref(dc)),
+          "ntc wire off (pin at the pull-up): fault")
+    check(not L.aux_ntc_dc(100, 100, C.byref(dc)) and not L.aux_ntc_dc(0, 0, C.byref(dc)), "ntc short: fault")
+    check(L.aux_ntc_dc(3050, 3050, C.byref(dc)) and dc.value == -200, "ntc clamps at -20 C")
+    check(L.aux_ntc_dc(110, 110, C.byref(dc)) and dc.value == 1200, "ntc clamps at 120 C")
     last = 2000
     for mv in range(101, 3100):
-        L.aux_ntc_dc(mv, C.byref(dc))
+        L.aux_ntc_dc(mv, mv, C.byref(dc))
         check(dc.value <= last, f"ntc monotonic at {mv} mV")
         last = dc.value
 
 
-def test_aux_fitted_probe():
-    check(not L.aux_input_fitted(0, 3200), "floating pin (no such input on the board): not fitted")
-    check(L.aux_input_fitted(0, 600), "battery divider, battery off: fitted")
-    check(L.aux_input_fitted(1900, 2500), "battery divider, full pack: fitted")
-    check(L.aux_input_fitted(1240, 2060), "ntc at room temperature: fitted")
-    check(L.aux_input_fitted(2280, 3300), "ntc input with the ntc unplugged: fitted (reported as a fault)")
-    check(L.aux_input_fitted(0, 600), "ntc shorted: fitted (reported as a fault)")
+def test_aux_samples_checked_one_by_one():
+    dc = C.c_int16()
+    mv = u16()
+    room = ntc_pin_mv(25)
+    # The mean of 0 and 3100 mV looks like a normal reading; each sample alone does not.
+    check(not L.aux_ntc_dc(0, 3100, C.byref(dc)) and not L.aux_ntc_dc(3100, 0, C.byref(dc)),
+          "ntc: short and open samples do not average into a reading")
+    check(not L.aux_ntc_dc(room, 3200, C.byref(dc)) and not L.aux_ntc_dc(3200, room, C.byref(dc)),
+          "ntc: one sample open is a fault")
+    check(not L.aux_ntc_dc(room, 50, C.byref(dc)) and not L.aux_ntc_dc(50, room, C.byref(dc)),
+          "ntc: one sample shorted is a fault")
+    check(not L.aux_ntc_dc(room, room + 101, C.byref(dc)) and not L.aux_ntc_dc(room + 101, room, C.byref(dc)),
+          "ntc: samples more than 100 mV apart are a fault")
+    check(L.aux_ntc_dc(room, room + 100, C.byref(dc)) and L.aux_ntc_dc(room + 100, room, C.byref(dc)),
+          "ntc: samples 100 mV apart are a reading")
+
+    check(L.aux_batt_pin_mv(2290, 2292, C.byref(mv)) and mv.value == 2291, "battery: mean of two close samples")
+    check(not L.aux_batt_pin_mv(2290, 3100, C.byref(mv)) and not L.aux_batt_pin_mv(3200, 2290, C.byref(mv)),
+          "battery: one sample above the range is a fault")
+    check(not L.aux_batt_pin_mv(2290, 2000, C.byref(mv)) and not L.aux_batt_pin_mv(2000, 2290, C.byref(mv)),
+          "battery: samples far apart are a fault")
+    check(not L.aux_batt_pin_mv(0, 0, C.byref(mv)) and not L.aux_batt_pin_mv(100, 100, C.byref(mv)),
+          "battery: wire off (pin at 0 V) is a fault")
+    check(not L.aux_batt_pin_mv(0, 2290, C.byref(mv)), "battery: one sample at 0 V is a fault")
+    check(L.aux_batt_pin_mv(101, 101, C.byref(mv)) and L.aux_batt_pin_mv(3099, 3099, C.byref(mv)),
+          "battery: just inside the range is a reading")
+    check(L.aux_pair_mv(60000, 60050, 0, 65535, C.byref(mv)) and mv.value == 60025, "pair: mean does not overflow")
 
 
 def test_aux_led():
-    def pattern(state, host_ok):
-        return [bool(L.aux_led(state, host_ok, t)) for t in range(0, 2000, 50)]
-    check(all(pattern(ST_ARMED, True)), "led on while armed")
-    slow = pattern(ST_TRIPPED, True)
+    def pattern(coil, state, host_ok):
+        return [bool(L.aux_led(coil, state, host_ok, t)) for t in range(0, 2000, 50)]
+    check(all(pattern(True, ST_ARMED, True)), "led on while armed")
+    check(all(pattern(True, ST_ARMING, True)), "led on while arming (the coil is already on)")
+    check(all(pattern(True, ST_ARMING, False)), "led follows the coil, whatever the link says")
+    slow = pattern(False, ST_TRIPPED, True)
     check(slow[:10] == [True] * 10 and slow[10:20] == [False] * 10, "led slow blink when off and ready")
-    check(pattern(ST_ARMING, True) == slow, "led slow blink while arming")
-    fast = pattern(ST_FAULT, True)
+    fast = pattern(False, ST_FAULT, True)
     check(fast[:8] == [True, True, False, False] * 2, "led fast blink on a latched fault")
-    check(pattern(ST_TRIPPED, False) == fast, "led fast blink without a host link")
-    check(pattern(ST_FAULT, False) == fast, "led fast blink on a fault without a host link")
+    check(pattern(False, ST_TRIPPED, False) == fast, "led fast blink without a host link")
+    check(pattern(False, ST_FAULT, False) == fast, "led fast blink on a fault without a host link")
+    check(pattern(False, ST_ARMED, True) == slow, "led not solid when the coil is off")
 
 
 def test_estop_tx():

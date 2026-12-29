@@ -1,69 +1,44 @@
 #include "aux_hw.h"
 
 #include <Arduino.h>
-#include <driver/gpio.h>
 
 #include "aux_core.h"
 #include "config.h"
 #include "safety_codes.h"
 
-static const uint8_t kTempPin[2] = {PIN_BATT_TEMP1, PIN_BATT_TEMP2};
-static const uint8_t kTempValid[2] = {AUX_TEMP1_VALID, AUX_TEMP2_VALID};
-static const uint8_t kTempFault[2] = {AUX_TEMP1_FAULT, AUX_TEMP2_FAULT};
-static bool g_batt_fitted = false;
-static bool g_temp_fitted[2] = {false, false};
+static const uint8_t kPin[3] = {PIN_VBATT, PIN_BATT_TEMP1, PIN_BATT_TEMP2};
+static const uint8_t kValid[3] = {AUX_BATT_VALID, AUX_TEMP1_VALID, AUX_TEMP2_VALID};
+static const uint8_t kFault[3] = {AUX_BATT_FAULT, AUX_TEMP1_FAULT, AUX_TEMP2_FAULT};
+static uint8_t g_next = 0;
 
-static uint16_t read_mv(uint8_t pin) {
-    return (uint16_t)((analogReadMilliVolts(pin) + analogReadMilliVolts(pin)) / 2);
-}
-
-// A pin with nothing on it follows the internal pulls; a fitted input does not. The pulls are
-// only on during this probe: they would shift the readings.
-static bool probe_fitted(uint8_t pin) {
-    analogSetPinAttenuation(pin, ADC_11db);
-    analogReadMilliVolts(pin);  // the first read hands the pin to the ADC
-    gpio_set_pull_mode((gpio_num_t)pin, GPIO_PULLDOWN_ONLY);
-    delay(5);
-    uint16_t pd = read_mv(pin);
-    gpio_set_pull_mode((gpio_num_t)pin, GPIO_PULLUP_ONLY);
-    delay(5);
-    uint16_t pu = read_mv(pin);
-    gpio_set_pull_mode((gpio_num_t)pin, GPIO_FLOATING);
-    delay(5);
-    return aux_input_fitted(pd, pu);
-}
-
-void aux_hw_begin() {
+void aux_hw_begin(esp_aux_t *aux) {
     digitalWrite(PIN_STATUS_LED, LOW);
     pinMode(PIN_STATUS_LED, OUTPUT);
-    g_batt_fitted = probe_fitted(PIN_VBATT);
-    for (int i = 0; i < 2; i++) g_temp_fitted[i] = probe_fitted(kTempPin[i]);
+    for (int i = 0; i < 3; i++) analogSetPinAttenuation(kPin[i], ADC_11db);
+    aux->batt_mv = 0;
+    aux->temp_dc[0] = aux->temp_dc[1] = AUX_TEMP_NONE_DC;
+    aux->flags = 0;
+    aux->loop_max_us = 0;
 }
 
-void aux_hw_read(esp_aux_t *out) {
-    out->batt_mv = 0;
-    out->temp_dc[0] = out->temp_dc[1] = AUX_TEMP_NONE_DC;
-    out->flags = 0;
-    if (g_batt_fitted) {
-        uint16_t pin_mv = read_mv(PIN_VBATT);
-        if (pin_mv >= VPIN_MAX_MV) {
-            out->flags |= AUX_BATT_FAULT;
-        } else {
-            float v = pin_mv * VBATT_RATIO * VBATT_GAIN;
-            out->batt_mv = v > 65535.0f ? 65535 : (uint16_t)v;
-            out->flags |= AUX_BATT_VALID;
-        }
+void aux_hw_step(esp_aux_t *aux) {
+    uint8_t i = g_next;
+    g_next = (uint8_t)((g_next + 1) % 3);
+    uint16_t a = (uint16_t)analogReadMilliVolts(kPin[i]);
+    uint16_t b = (uint16_t)analogReadMilliVolts(kPin[i]);
+
+    bool ok;
+    if (i == 0) {
+        uint16_t pin_mv = 0;
+        ok = aux_batt_pin_mv(a, b, &pin_mv);
+        float v = pin_mv * VBATT_RATIO * VBATT_GAIN;
+        aux->batt_mv = !ok ? 0 : (v > 65535.0f ? 65535 : (uint16_t)v);
+    } else {
+        int16_t dc = AUX_TEMP_NONE_DC;
+        ok = aux_ntc_dc(a, b, &dc);
+        aux->temp_dc[i - 1] = ok ? dc : (int16_t)AUX_TEMP_NONE_DC;
     }
-    for (int i = 0; i < 2; i++) {
-        if (!g_temp_fitted[i]) continue;
-        int16_t dc;
-        if (aux_ntc_dc(read_mv(kTempPin[i]), &dc)) {
-            out->temp_dc[i] = dc;
-            out->flags |= kTempValid[i];
-        } else {
-            out->flags |= kTempFault[i];
-        }
-    }
+    aux->flags = (uint8_t)((aux->flags & ~(kValid[i] | kFault[i])) | (ok ? kValid[i] : kFault[i]));
 }
 
 void aux_hw_led(bool on) { digitalWrite(PIN_STATUS_LED, on ? HIGH : LOW); }

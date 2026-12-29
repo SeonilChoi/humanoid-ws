@@ -4,10 +4,11 @@
 
 #include "frame.h"
 
-// Sets up the pins and probes once which inputs are fitted. Takes about 50 ms; call before the watchdog starts.
-void aux_hw_begin();
+// Sets up the pins and clears *aux (nothing read yet). No delays.
+void aux_hw_begin(esp_aux_t *aux);
 
-// Reads the fitted inputs into an ESP_AUX payload. Inputs that are not fitted stay "not valid".
-void aux_hw_read(esp_aux_t *out);
+// Reads one input (two ADC samples) and updates its fields in *aux. The inputs take turns, so
+// every pass of the main loop adds the same small amount of work.
+void aux_hw_step(esp_aux_t *aux);
 
 void aux_hw_led(bool on);

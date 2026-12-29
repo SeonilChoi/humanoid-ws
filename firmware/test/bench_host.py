@@ -35,7 +35,7 @@ STOPS = {0x01: "TOF_NEAR", 0x02: "TOF_FAULT", 0x04: "TOF_UNCAL", 0x08: "BATT_LOW
 
 
 def aux_text(valid: bool, fault: bool, text: str) -> str:
-    return text if valid else ("FAULT" if fault else "not fitted")
+    return text if valid else ("FAULT" if fault else "not read yet")
 
 
 def crc16(data: bytes) -> int:
@@ -68,6 +68,7 @@ class Bench:
         self.running = True
         self.last_line = ""
         self.last_aux = ""
+        self.loop_max_us = 0
 
     def send_loop(self):
         next_cmd = next_hello = time.monotonic()
@@ -117,8 +118,11 @@ class Bench:
             if line != self.last_line:   # print changes only (voltage noise aside, a quiet bench prints little)
                 print(f"{time.strftime('%H:%M:%S')} {line}")
                 self.last_line = line
-        elif kind == ESP_AUX and len(p) == 7:
-            mv, t1, t2, fl = struct.unpack("<HhhB", p)
+        elif kind == ESP_AUX and len(p) == 9:
+            mv, t1, t2, fl, loop_us = struct.unpack("<HhhBH", p)
+            if loop_us > self.loop_max_us:   # longest main-loop pass seen in this run
+                self.loop_max_us = loop_us
+                print(f"{time.strftime('%H:%M:%S')} aux: longest loop pass {loop_us} us")
             line = (f"aux: battery {aux_text(fl & 0x01, fl & 0x08, f'{mv / 1000:.1f} V')}, "
                     f"temp1 {aux_text(fl & 0x02, fl & 0x10, f'{t1 / 10:.0f} C')}, "
                     f"temp2 {aux_text(fl & 0x04, fl & 0x20, f'{t2 / 10:.0f} C')}")
