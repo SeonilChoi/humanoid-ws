@@ -1,11 +1,11 @@
 # humanoid-ws
 
-이족 휴머노이드 로봇을 제어하는 작업 공간이다. 구성 요소와 규칙은 [CLAUDE.md](CLAUDE.md)에 있다. 비공개 저장소로 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록)가 있다.
+이족 휴머노이드 로봇을 제어하는 작업 공간이다. 구성 요소와 규칙은 [AGENTS.md](AGENTS.md)에 있다. 비공개 저장소로 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록)가 있다.
 
 ## 문서 읽는 순서
 
 1. [roadmap.md](docs/roadmap.md): 기준 문서. 요소별 수준, 세대(ARTI-H1 → H2 → H3), 결정 기록(D01~)
-2. [CLAUDE.md](CLAUDE.md): 구성 요소, 단계(1~6), 규칙
+2. [AGENTS.md](AGENTS.md): 구성 요소, 단계(1~6), 규칙
 3. [design.md](docs/design.md): 구조, 메시지(I1~I8), 안전 기능, 행동 관리자 상태 머신
 4. [operations.md](docs/operations.md): 시험 환경, 단계별 완료 기준, 운영 절차
 
