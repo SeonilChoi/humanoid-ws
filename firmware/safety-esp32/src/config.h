@@ -3,7 +3,7 @@
 #pragma once
 
 #define FW_MAJOR 0
-#define FW_MINOR 5
+#define FW_MINOR 6
 #define FW_PATCH 0
 #ifndef FW_GIT_HASH
 #define FW_GIT_HASH "unknown"
@@ -43,6 +43,11 @@
 #define WDT_MS 200
 #define STATUS_PERIOD_MS 20
 #define AUX_PERIOD_MS 200
+// 0 = do not read the report-only inputs (for comparing the tick gap with and without them on
+// one board). The status light and the tick gap report stay. Build with -DAUX_ENABLE=0.
+#ifndef AUX_ENABLE
+#define AUX_ENABLE 1
+#endif
 
 #define TOF_MARGIN_MM 80      // closer than the floor baseline by this much = obstacle
 #define TOF_MAX_RANGE_MM 2000

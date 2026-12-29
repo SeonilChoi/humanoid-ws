@@ -8,6 +8,7 @@ import math
 import os
 import platform
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -61,7 +62,7 @@ class EspStatus(C.Structure):
 
 
 class EspAux(C.Structure):
-    _fields_ = [("batt_mv", u16), ("temp_dc", C.c_int16 * 2), ("flags", u8), ("loop_max_us", u16)]
+    _fields_ = [("batt_mv", u16), ("temp_dc", C.c_int16 * 2), ("flags", u8), ("tick_gap_max_us", u16), ("diff_max_mv", u16 * 3)]
 
 
 class Parser(C.Structure):
@@ -564,14 +565,16 @@ def ntc_pin_mv(temp_c):
 
 
 def test_aux_frame():
-    a = EspAux(25123, (C.c_int16 * 2)(253, -32768), 0x01 | 0x02 | 0x20, 1234)
-    o = (u8 * 9)()
-    check(L.esp_aux_pack(C.byref(a), o) == 9, "esp_aux len")
+    a = EspAux(25123, (C.c_int16 * 2)(253, -32768), 0x01 | 0x02 | 0x20, 65535, (u16 * 3)(12, 345, 3300))
+    o = (u8 * 15)()
+    check(L.esp_aux_pack(C.byref(a), o) == 15, "esp_aux len")
+    check(bytes(o) == struct.pack("<HhhBH3H", 25123, 253, -32768, 0x23, 65535, 12, 345, 3300), "esp_aux byte layout")
     a2 = EspAux()
-    check(L.esp_aux_unpack(o, 9, C.byref(a2)) == 9, "esp_aux unpack")
-    check((a2.batt_mv, a2.temp_dc[0], a2.temp_dc[1], a2.flags, a2.loop_max_us) == (25123, 253, -32768, 0x23, 1234),
-          "esp_aux roundtrip")
-    check(L.esp_aux_unpack(o, 7, C.byref(a2)) == 0, "esp_aux wrong len rejected")
+    check(L.esp_aux_unpack(o, 15, C.byref(a2)) == 15, "esp_aux unpack")
+    check((a2.batt_mv, a2.temp_dc[0], a2.temp_dc[1], a2.flags, a2.tick_gap_max_us, list(a2.diff_max_mv))
+          == (25123, 253, -32768, 0x23, 65535, [12, 345, 3300]), "esp_aux roundtrip")
+    check(L.esp_aux_unpack(o, 9, C.byref(a2)) == 0 and L.esp_aux_unpack(o, 7, C.byref(a2)) == 0,
+          "esp_aux wrong len rejected")
     got, err = parse(frame(0x83, list(o)))
     check(got == [(0x83, bytes(o))] and err == 0, "esp_aux frame parses")
 

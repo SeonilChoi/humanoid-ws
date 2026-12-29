@@ -8,6 +8,10 @@ Frame format: humanoid-interfaces safety_frame/frame.h (PROTO_MAJOR must match t
     pip install pyserial
     python firmware/test/bench_host.py /dev/esp32_safety        # Windows: COM5
 
+ESP_AUX also carries the longest time between two stop-decision ticks and, per input, the largest
+difference between its two samples. Both are printed when a new maximum of this run appears, and
+once more on quit.
+
 Type a key and Enter:
     r  re-arm (one rising edge of the re-arm sequence = the joystick release combo)
     p  toggle the power request (off = the controller asks for motor power off)
@@ -68,7 +72,8 @@ class Bench:
         self.running = True
         self.last_line = ""
         self.last_aux = ""
-        self.loop_max_us = 0
+        self.gap_max_us = 0
+        self.diff_max_mv = [0, 0, 0]
 
     def send_loop(self):
         next_cmd = next_hello = time.monotonic()
@@ -118,17 +123,24 @@ class Bench:
             if line != self.last_line:   # print changes only (voltage noise aside, a quiet bench prints little)
                 print(f"{time.strftime('%H:%M:%S')} {line}")
                 self.last_line = line
-        elif kind == ESP_AUX and len(p) == 9:
-            mv, t1, t2, fl, loop_us = struct.unpack("<HhhBH", p)
-            if loop_us > self.loop_max_us:   # longest main-loop pass seen in this run
-                self.loop_max_us = loop_us
-                print(f"{time.strftime('%H:%M:%S')} aux: longest loop pass {loop_us} us")
+        elif kind == ESP_AUX and len(p) == 15:
+            mv, t1, t2, fl, gap_us, *diff = struct.unpack("<HhhBH3H", p)
+            if gap_us > self.gap_max_us or any(d > m for d, m in zip(diff, self.diff_max_mv)):
+                self.gap_max_us = max(self.gap_max_us, gap_us)
+                self.diff_max_mv = [max(d, m) for d, m in zip(diff, self.diff_max_mv)]
+                print(f"{time.strftime('%H:%M:%S')} {self.max_text()}")
             line = (f"aux: battery {aux_text(fl & 0x01, fl & 0x08, f'{mv / 1000:.1f} V')}, "
                     f"temp1 {aux_text(fl & 0x02, fl & 0x10, f'{t1 / 10:.0f} C')}, "
                     f"temp2 {aux_text(fl & 0x04, fl & 0x20, f'{t2 / 10:.0f} C')}")
             if line != self.last_aux:   # rounded, so a steady bench prints once
                 print(f"{time.strftime('%H:%M:%S')} {line}")
                 self.last_aux = line
+
+    def max_text(self) -> str:
+        gap = ">= 65535" if self.gap_max_us >= 65535 else str(self.gap_max_us)
+        d = self.diff_max_mv
+        return (f"max of this run: tick gap {gap} us, sample difference battery {d[0]} mV, "
+                f"temp1 {d[1]} mV, temp2 {d[2]} mV")
 
     def keys(self):
         for raw in sys.stdin:
@@ -161,6 +173,7 @@ def main():
         threading.Thread(target=target, daemon=True).start()
     print(__doc__.split("Type a key")[1].strip())
     bench.keys()
+    print(bench.max_text())
     time.sleep(0.05)
     bench.ser.close()
 

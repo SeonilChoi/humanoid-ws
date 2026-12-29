@@ -18,7 +18,8 @@ void aux_hw_begin(esp_aux_t *aux) {
     aux->batt_mv = 0;
     aux->temp_dc[0] = aux->temp_dc[1] = AUX_TEMP_NONE_DC;
     aux->flags = 0;
-    aux->loop_max_us = 0;
+    aux->tick_gap_max_us = 0;
+    aux->diff_max_mv[0] = aux->diff_max_mv[1] = aux->diff_max_mv[2] = 0;
 }
 
 void aux_hw_step(esp_aux_t *aux) {
@@ -26,6 +27,8 @@ void aux_hw_step(esp_aux_t *aux) {
     g_next = (uint8_t)((g_next + 1) % 3);
     uint16_t a = (uint16_t)analogReadMilliVolts(kPin[i]);
     uint16_t b = (uint16_t)analogReadMilliVolts(kPin[i]);
+    uint16_t diff = a > b ? (uint16_t)(a - b) : (uint16_t)(b - a);
+    if (diff > aux->diff_max_mv[i]) aux->diff_max_mv[i] = diff;
 
     bool ok;
     if (i == 0) {

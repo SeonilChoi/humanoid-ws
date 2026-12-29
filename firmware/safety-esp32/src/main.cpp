@@ -17,7 +17,7 @@ static safety_t g_s;
 static frame_parser_t g_parser;
 static uint32_t g_last_tof_frame = 0;
 static esp_aux_t g_aux;            // report only
-static uint32_t g_loop_max_us = 0;  // report only
+static uint32_t g_tick_gap_max_us = 0;  // report only: longest time between two safety_tick() calls
 
 static void send_frame(uint8_t type, const uint8_t *payload, uint8_t len) {
     uint8_t buf[FRAME_MAX_PAYLOAD + FRAME_OVERHEAD];
@@ -104,7 +104,6 @@ void setup() {
 }
 
 void loop() {
-    uint32_t t0_us = micros();
     uint32_t now = millis();
 
     while (Serial.available() > 0) {
@@ -124,6 +123,12 @@ void loop() {
     bool chain_ok = false;
     bool adc_ok = read_vmotor(&mv);
     adc_ok = read_chain(&chain_ok) && adc_ok;
+    static uint32_t last_tick_us = 0;
+    static bool have_tick = false;
+    uint32_t tick_us = micros();
+    if (have_tick && tick_us - last_tick_us > g_tick_gap_max_us) g_tick_gap_max_us = tick_us - last_tick_us;
+    last_tick_us = tick_us;
+    have_tick = true;
     bool coil = safety_tick(&g_s, now, mv, adc_ok, chain_ok);
     digitalWrite(PIN_COIL, coil ? HIGH : LOW);
 
@@ -139,20 +144,21 @@ void loop() {
     // Report and display only, after the coil output and the status frame of this pass.
     // One input per pass, and the frame goes out only if it fits the UART buffer without waiting.
     aux_hw_led(aux_led(coil, g_s.state, g_s.hello_ok && g_s.have_cmd, now));
+#if AUX_ENABLE
     aux_hw_step(&g_aux);
+#endif
     static uint32_t next_aux = 0;
     if ((int32_t)(now - next_aux) >= 0) {
         next_aux = now + AUX_PERIOD_MS;
         if (Serial.availableForWrite() >= ESP_AUX_LEN + FRAME_OVERHEAD) {
-            g_aux.loop_max_us = g_loop_max_us > 65535u ? 65535 : (uint16_t)g_loop_max_us;
-            g_loop_max_us = 0;
+            g_aux.tick_gap_max_us = g_tick_gap_max_us > 65535u ? 65535 : (uint16_t)g_tick_gap_max_us;
             uint8_t p[ESP_AUX_LEN];
             send_frame(MSG_ESP_AUX, p, esp_aux_pack(&g_aux, p));
+            g_tick_gap_max_us = 0;
+            g_aux.diff_max_mv[0] = g_aux.diff_max_mv[1] = g_aux.diff_max_mv[2] = 0;
         }
     }
 
     esp_task_wdt_reset();
-    uint32_t pass_us = micros() - t0_us;  // this pass without the delay below
-    if (pass_us > g_loop_max_us) g_loop_max_us = pass_us;
     delay(1);
 }
