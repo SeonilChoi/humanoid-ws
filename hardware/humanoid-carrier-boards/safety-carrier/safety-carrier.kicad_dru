@@ -21,5 +21,5 @@
 
 # A bridge from these nets to the coil signal could turn the coil on without the MCU.
 (rule "coil signal spacing"
-  (condition "A.NetName == '/COIL_SIG' && (B.NetName == '/Q_D' || B.NetName == '/COIL_N' || B.NetName == '/COIL_P' || B.NetName == '/P12' || B.NetName == '/ESTOP_OUT' || B.NetName == '/VMOTOR' || B.NetName == '/VM_ADC' || B.NetName == '/CH_ADC' || B.NetName == '/VBATT' || B.NetName == '/BATT_ADC' || B.NetName == '/STATUS')")
+  (condition "A.NetName == '/COIL_SIG' && (B.NetName == '/Q_D' || B.NetName == '/COIL_N' || B.NetName == '/COIL_P' || B.NetName == '/P12' || B.NetName == '/ESTOP_OUT' || B.NetName == '/VMOTOR' || B.NetName == '/VM_ADC' || B.NetName == '/CH_ADC' || B.NetName == '/VBATT' || B.NetName == '/BATT_ADC' || B.NetName == '/STATUS' || B.NetName == '/NTC1' || B.NetName == '/NTC2' || B.NetName == '/NTC1_ADC' || B.NetName == '/NTC2_ADC' || B.NetName == '/LED_OUT')")
   (constraint clearance (min 1mm)))
