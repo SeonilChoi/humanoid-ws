@@ -13,8 +13,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FW = os.path.dirname(HERE)
-# The frame codec has one copy, in the humanoid-interfaces submodule (arti-h1).
-FRAME = os.path.join(os.path.dirname(FW), "humanoid-interfaces", "safety_frame")
+# The frame codec has one copy, in the humanoid-interfaces folder at the top of this repository.
+FRAME = os.path.join(os.path.dirname(os.path.dirname(FW)), "humanoid-interfaces", "safety_frame")
 SRC = [os.path.join(FRAME, "frame.c")] + [
     os.path.join(FW, "safety-esp32", "lib", "safety_core", f) for f in ("safety_core.c", "tof_filter.c")
 ] + [os.path.join(FW, "estop-wireless", "lib", "estop_link", "estop_link.c")]
