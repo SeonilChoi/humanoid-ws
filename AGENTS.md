@@ -93,35 +93,30 @@ The four tools are used at the same time. Work that changes different places and
 
 ### Writing to the notes
 
-The environment variable `HUMANOID_NOTES` points to the project folder in the notes. Every note path in this file is relative to that folder. Write the records below without being asked.
+The environment variable `HUMANOID_NOTES` points to the project folder in the notes. Each tool writes only in its own folder `agents/<tool>/`, with one file per task: `agents/<tool>/<task name>.md`. Write the records below without being asked.
 
-| When | Where | What |
-|---|---|---|
-| After committing a change | `handoff/<task name>.md` | Files changed, commits, why, test results |
-| After an analysis, a survey or a review | `research/<topic>.md` or the handoff note | Conclusion, grounds, what was not checked |
-| At the end of a session | `sessions/<date> <tool> <task name>.md` | Request, decisions, work done, work left |
+| When | What |
+|---|---|
+| After committing a change | Files changed, commits, why, test results |
+| After an analysis, a survey or a review | Conclusion, grounds, what was not checked |
+| At the end of a session | Request, decisions (only what the user decided), work done, work left |
 
-- Append to the end of an existing note and add the tool name and the date. Do not change what another agent wrote.
+- The tool folder names are `claude-code`, `grok-build`, `antigravity`, `codex`.
+- At the top of the file write the task name, the branch or PR, and the completion criteria. Below that, append by date (like `2026-01-31`).
+- Do not write in another tool's folder. Link another tool's note of the same task with `[[agents/<tool>/<task name>]]`.
+- Keep long survey results in `research/<topic>.md` and link them from the task note.
 - The review role also writes to the notes. It does not write to the repository.
-- An agent that cannot reach the notes (one that runs in the cloud) leaves the same content as a PR comment. The lead copies it into the notes.
+- An agent that cannot reach the notes (one that runs in the cloud) leaves the same content as a PR comment. The lead copies it into that tool's folder and marks it as copied.
 - If `HUMANOID_NOTES` is missing or not writable, put the same content in the final report and say that the notes were not written.
 
 ### Handoff note
 
-When handing work over or finishing, append to `handoff/<task name>.md` in the notes. Test reading and writing the first time you use the note tool. If it is not connected, put the handoff in your final report to the user.
+When handing work over or finishing, write the following in your own task note. Test reading and writing the first time you write to the notes.
 
 - Completion criteria: what must be true to be done.
 - What was done: changed files and commits. For design tools, the changed parts or boards and the exported files.
 - Test results: the commands or checks that were run and whether they passed. Say so when something could not be run.
 - What is left and what needs checking. How many times the work went back to Write.
-
-### Session note
-
-At the end of a session, write one page in the notes at `sessions/<date> <tool> <task name>.md`. The date looks like `2026-01-31`. It is a record for finding the conversation later.
-
-- At the top: tool, date, task name, branch or PR.
-- Request, decisions (only what the user decided), work done, work left. Do not repeat what the handoff note says; link to it.
-- Link related notes with `[[...]]`: the handoff note, the decision log, other session notes of the same task.
 
 ### Reports and replies
 
@@ -164,6 +159,6 @@ At the end of a session, write one page in the notes at `sessions/<date> <tool> 
 |---|---|---|
 | `AGENTS.md` | Every agent | Common rules (this file) |
 | `CLAUDE.md` | Claude Code | Imports this file and sets the Lead role |
-| `.cursor/rules/role.mdc` | Cursor | Sets the Build role |
+| `.cursor/rules/role.mdc` | Grok Build (Cursor family) | Sets the Build role |
 | `.agents/rules/role.md` | Antigravity | Sets the Research and test role |
 | (none) | Codex | Reads `AGENTS.md` only. Review role |
