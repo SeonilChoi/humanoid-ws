@@ -136,8 +136,8 @@ each policy's control input g** instead of joint targets. Keep this structure wh
 
 | Key | Value | Must match |
 |---|---|---|
-| `model_file` | `agent_olaf_walk_19.onnx` (walk_19, −45/90/−45 zero; the old `agent_olaf_walk_smooth_480000.onnx` is for the −20/40/−20 zero and must not be used) | the joint zero of the config |
-| `olaf.stand_model_file` | `agent_olaf_stand_stage8.onnx` (stand stage 8, −45/90/−45 zero; `agent_olaf_stand_smooth_72000.onnx` is for the old zero) | the joint zero of the config |
+| `model_file` | `agent_olaf_walk_22.onnx` (walk_22, −45/90/−45 zero; the old `agent_olaf_walk_smooth_480000.onnx` is for the −20/40/−20 zero and must not be used) | the joint zero of the config |
+| `olaf.stand_model_file` | `agent_olaf_stand_stage9.onnx` (stand stage 9, −45/90/−45 zero; `agent_olaf_stand_smooth_72000.onnx` is for the old zero) | the joint zero of the config |
 | `olaf.walk_keys_file` | `olaf_walk_keys.yaml` | `export_onnx.py --keys_out` (reference clip keys) |
 | `policy.control_dt` | 0.02 | decimation 12 at 600 Hz |
 | `policy.default_pose` | standing pose (hip_pitch −0.10078, knee 0.20157, ankle_pitch 0.10078; −45/90/−45 joint zero) | env init joint_pos, and the ONNX export |
