@@ -23,7 +23,7 @@ extern "C" {
 #define FRAME_OVERHEAD 6 /* sync x2, type, len, crc x2 */
 
 #define PROTO_MAJOR 2
-#define PROTO_MINOR 0
+#define PROTO_MINOR 1
 
 /* host -> ESP32 */
 #define MSG_HOST_HELLO 0x01  /* proto_major u8, proto_minor u8 */
@@ -36,6 +36,8 @@ extern "C" {
 #define MSG_ESP_STATUS 0x82  /* see esp_status_t */
 #define ESP_HELLO_LEN 14
 #define ESP_STATUS_LEN 16
+#define MSG_ESP_AUX 0x83     /* see esp_aux_t; since 2.1, report only */
+#define ESP_AUX_LEN 15
 
 /* HOST_CMD flags */
 #define CMD_POWER_REQ 0x01   /* host wants motor power on */
@@ -71,6 +73,16 @@ typedef struct {
     uint32_t uptime_ms;
 } esp_status_t;
 
+/* Report-only values of the safety carrier board. They take no part in the stop decisions. */
+typedef struct {
+    uint16_t batt_mv;    /* battery-side voltage; 0 unless AUX_BATT_VALID */
+    int16_t temp_dc[2];  /* battery temperatures in 0.1 C; AUX_TEMP_NONE_DC unless AUX_TEMPn_VALID */
+    uint8_t flags;       /* AUX_* bits */
+    /* Since the last ESP_AUX frame: */
+    uint16_t tick_gap_max_us; /* longest time between two stop-decision ticks; 65535 = that or longer */
+    uint16_t diff_max_mv[3];  /* largest difference between the two samples of battery, temp 1, temp 2 */
+} esp_aux_t;
+
 uint16_t frame_crc16(const uint8_t *data, size_t len);
 
 /* Writes a whole frame into out (size >= len + FRAME_OVERHEAD). Returns bytes written, 0 on error. */
@@ -98,6 +110,8 @@ uint8_t esp_hello_pack(const esp_hello_t *h, uint8_t *out);
 uint8_t esp_hello_unpack(const uint8_t *in, uint8_t len, esp_hello_t *h);
 uint8_t esp_status_pack(const esp_status_t *s, uint8_t *out);
 uint8_t esp_status_unpack(const uint8_t *in, uint8_t len, esp_status_t *s);
+uint8_t esp_aux_pack(const esp_aux_t *a, uint8_t *out);
+uint8_t esp_aux_unpack(const uint8_t *in, uint8_t len, esp_aux_t *a);
 
 #ifdef __cplusplus
 }

@@ -45,6 +45,20 @@ enum {
 /* tof_min_mm: nothing valid in range */
 enum { TOF_NONE_MM = 0xFFFF };
 
+/* ESP_AUX flags (u8). Each input is VALID or FAULT; neither is set only until its first read after boot.
+ * FAULT means no usable reading: wire off, open, shorted, or the two samples disagree. */
+enum {
+    AUX_BATT_VALID = 0x01,
+    AUX_TEMP1_VALID = 0x02,
+    AUX_TEMP2_VALID = 0x04,
+    AUX_BATT_FAULT = 0x08,
+    AUX_TEMP1_FAULT = 0x10,
+    AUX_TEMP2_FAULT = 0x20
+};
+
+/* ESP_AUX temp_dc: no valid reading */
+enum { AUX_TEMP_NONE_DC = -32768 };
+
 #ifdef __cplusplus
 }
 #endif

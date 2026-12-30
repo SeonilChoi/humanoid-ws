@@ -144,3 +144,24 @@ uint8_t esp_status_unpack(const uint8_t *i, uint8_t len, esp_status_t *s) {
     s->uptime_ms = get32(i + 12);
     return ESP_STATUS_LEN;
 }
+
+uint8_t esp_aux_pack(const esp_aux_t *a, uint8_t *o) {
+    put16(o, a->batt_mv);
+    put16(o + 2, (uint16_t)a->temp_dc[0]);
+    put16(o + 4, (uint16_t)a->temp_dc[1]);
+    o[6] = a->flags;
+    put16(o + 7, a->tick_gap_max_us);
+    for (int k = 0; k < 3; k++) put16(o + 9 + 2 * k, a->diff_max_mv[k]);
+    return ESP_AUX_LEN;
+}
+
+uint8_t esp_aux_unpack(const uint8_t *i, uint8_t len, esp_aux_t *a) {
+    if (len != ESP_AUX_LEN) return 0;
+    a->batt_mv = get16(i);
+    a->temp_dc[0] = (int16_t)get16(i + 2);
+    a->temp_dc[1] = (int16_t)get16(i + 4);
+    a->flags = i[6];
+    a->tick_gap_max_us = get16(i + 7);
+    for (int k = 0; k < 3; k++) a->diff_max_mv[k] = get16(i + 9 + 2 * k);
+    return ESP_AUX_LEN;
+}
