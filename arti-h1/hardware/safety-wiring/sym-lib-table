@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "wiring")(type "KiCad")(uri "${KIPRJMOD}/wiring.kicad_sym")(options "")(descr "Bought modules on ARTI-H1"))
+)

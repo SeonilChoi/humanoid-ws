@@ -1,0 +1,52 @@
+# Map making (external package fast_lio, executable fastlio_mapping). Keys are that program's own.
+# Input: the LiDAR cloud (fields x y z intensity ring time; time in seconds from the cloud stamp, ring always 1) and
+# the LiDAR's built-in IMU. Use another IMU only after the built-in one failed the interval check; then extrinsic_T,
+# extrinsic_R and time_offset_lidar_to_imu must be measured for that pair.
+/**:
+  ros__parameters:
+    feature_extract_enable: false
+    point_filter_num: 1                 # keep every point: the cloud is small
+    max_iteration: 3
+    filter_size_surf: 0.1               # m; small room
+    filter_size_map: 0.1
+    cube_side_length: 200.0
+    runtime_pos_log_enable: false
+    map_file_path: "./maps/arti_h1_map.pcd"   # written by the map_save service, relative to where the launch runs
+
+    common:
+      lid_topic: /unilidar/cloud
+      imu_topic: /unilidar/imu
+      time_sync_en: false
+      time_offset_lidar_to_imu: 0.0
+
+    preprocess:
+      lidar_type: 2                     # PointCloud2 with float time and uint16 ring
+      scan_line: 18                     # points with ring >= scan_line are dropped; the driver sends ring 1
+      scan_rate: 12                     # Hz; only used when the cloud has no point times (not measured yet)
+      timestamp_unit: 0                 # the time field is in seconds
+      blind: 0.3                        # m; hides the person or cart carrying the sensor
+
+    mapping:
+      acc_cov: 0.1
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      fov_degree: 360.0
+      det_range: 30.0
+      extrinsic_est_en: false
+      extrinsic_T: [0.007698, 0.014655, -0.00667]   # LiDAR origin in the built-in IMU frame (vendor value)
+      extrinsic_R: [1.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0,
+                    0.0, 0.0, 1.0]
+
+    publish:
+      path_en: false
+      effect_map_en: false
+      map_en: true                      # needed by map_save
+      scan_publish_en: true
+      dense_publish_en: true
+      scan_bodyframe_pub_en: false
+
+    pcd_save:
+      pcd_save_en: true                 # needed by map_save
+      interval: -1

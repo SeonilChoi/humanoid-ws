@@ -1,0 +1,17 @@
+/build/
+
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.d
+*.lo
+*.la
+*.out
+
+.vscode/
+
+# colcon
+/install/
+/log/

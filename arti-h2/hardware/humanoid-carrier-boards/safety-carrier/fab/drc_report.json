@@ -1,0 +1,260 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T18:30:04",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "safety-carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "풋프린트 'PinSocket_1x22_P2.54mm_Vertical'이(가) 라이브러리 'Connector_PinSocket_2.54mm'의 사본과 일치하지 않습니다",
+            "items": [
+                {
+                    "description": "풋프린트 J22",
+                    "pos": {
+                        "x": 161.34,
+                        "y": 90.4
+                    },
+                    "uuid": "25c65a67-4465-40fd-a098-051092a79d14"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "TP13 의 참조 필드",
+                    "pos": {
+                        "x": 49.6,
+                        "y": 71.352
+                    },
+                    "uuid": "904edbe0-7a30-488b-b772-412de07b23e4"
+                },
+                {
+                    "description": "세그먼트 of J23 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.05,
+                        "y": 55.65
+                    },
+                    "uuid": "bd313066-3d09-45bd-9114-7e2578071107"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "TP13 의 참조 필드",
+                    "pos": {
+                        "x": 49.6,
+                        "y": 71.352
+                    },
+                    "uuid": "904edbe0-7a30-488b-b772-412de07b23e4"
+                },
+                {
+                    "description": "세그먼트 of J23 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.05,
+                        "y": 70.95
+                    },
+                    "uuid": "d2f6a626-2b66-4cc1-87b3-9fa4421b213c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 157.49,
+                        "y": 111.75
+                    },
+                    "uuid": "2a17c58c-64ab-42ba-9141-75081958d4b0"
+                },
+                {
+                    "description": "D7 의 참조 필드",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 111.83
+                    },
+                    "uuid": "e42b3db4-5246-490c-91f1-1c752064a8d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'SIG' (F.Silkscreen)",
+                    "pos": {
+                        "x": 175.5,
+                        "y": 116.4
+                    },
+                    "uuid": "481d4dd1-815e-4e9d-ae7e-4ae981fd14e9"
+                },
+                {
+                    "description": "JP2 의 참조 필드",
+                    "pos": {
+                        "x": 175.5,
+                        "y": 115.58
+                    },
+                    "uuid": "ad0d82d4-868c-43d4-a6db-583642af2e59"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "D2 의 참조 필드",
+                    "pos": {
+                        "x": 171.5,
+                        "y": 71.6
+                    },
+                    "uuid": "9307a6c1-2123-4e46-bb4d-91fa50da8259"
+                },
+                {
+                    "description": "세그먼트 of D10 on F.Silkscreen",
+                    "pos": {
+                        "x": 173.16,
+                        "y": 71.16
+                    },
+                    "uuid": "e6f4076c-c349-4fc2-b3e9-d0f3e11364ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "D2 의 참조 필드",
+                    "pos": {
+                        "x": 171.5,
+                        "y": 71.6
+                    },
+                    "uuid": "9307a6c1-2123-4e46-bb4d-91fa50da8259"
+                },
+                {
+                    "description": "세그먼트 of D10 on F.Silkscreen",
+                    "pos": {
+                        "x": 171.64,
+                        "y": 71.16
+                    },
+                    "uuid": "fde95338-6532-467e-8575-1c982648bb1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R13 on F.Silkscreen",
+                    "pos": {
+                        "x": 186.637258,
+                        "y": 63.8775
+                    },
+                    "uuid": "53d12f59-abd7-4659-b938-6f3d42cd2046"
+                },
+                {
+                    "description": "PCB 텍스트 'J11 BATT V (1k 1W)' (F.Silkscreen)",
+                    "pos": {
+                        "x": 185.0,
+                        "y": 63.2
+                    },
+                    "uuid": "b19fc7d9-2523-46f9-894d-35ce31d16305"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "TP14 의 참조 필드",
+                    "pos": {
+                        "x": 181.2,
+                        "y": 70.352
+                    },
+                    "uuid": "f33cde82-051e-44c0-af4d-812bf15f25aa"
+                },
+                {
+                    "description": "패드 3 [/NTC1_ADC]의 D9 위F.Cu",
+                    "pos": {
+                        "x": 178.9375,
+                        "y": 69.6
+                    },
+                    "uuid": "e0581210-a3c7-4a04-b7d7-e6251f8e4c8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "D1 의 참조 필드",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 110.9
+                    },
+                    "uuid": "4bc26c70-212b-4ba1-ad43-910002ece6b3"
+                },
+                {
+                    "description": "패드 2 [/LED3]의 R9 위F.Cu",
+                    "pos": {
+                        "x": 160.425,
+                        "y": 110.4
+                    },
+                    "uuid": "c6f28c86-4796-435d-b936-110d3af6d39b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

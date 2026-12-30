@@ -1,0 +1,26 @@
+# LiDAR driver (external package unitree_lidar_ros2, node unitree_lidar_ros2_node). Keys are the driver's own.
+# The addresses are the factory ones; changing them on the LiDAR needs its serial port and the vendor tool.
+unitree_lidar_ros2_node:
+  ros__parameters:
+    initialize_type: 2                  # 2 = network (UDP), 1 = serial
+    # 0 = standard FOV, 3D, built-in IMU on (bit 2 = 1 would turn it off), Ethernet, start at power-on.
+    # The LiDAR stores this value and applies it at its next power-on: after the first run of the driver, power the
+    # LiDAR off and on once, then the IMU topic has data (about 250 Hz).
+    work_mode: 0
+    use_system_timestamp: true          # stamp with this computer's clock (the LiDAR has no time sync)
+    range_min: 0.0
+    range_max: 100.0
+    cloud_scan_num: 18
+
+    serial_port: /dev/ttyACM0           # used only with initialize_type 1
+    baudrate: 4000000
+
+    lidar_port: 6101
+    lidar_ip: "192.168.1.62"
+    local_port: 6201
+    local_ip: "192.168.1.2"             # this computer's address on the LiDAR network port
+
+    cloud_frame: unilidar_lidar
+    cloud_topic: unilidar/cloud
+    imu_frame: unilidar_imu
+    imu_topic: unilidar/imu

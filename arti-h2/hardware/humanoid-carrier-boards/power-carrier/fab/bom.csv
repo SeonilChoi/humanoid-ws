@@ -1,0 +1,42 @@
+Comment,Designator,Footprint,Quantity,LCSC,Note
+5.0SMDJ30A,D1,D_SMC,1,C2763589,
+GREEN VBATT,D2,LED_0603_1608Metric,1,C12624,
+GREEN 12V A,D3,LED_0603_1608Metric,1,C12624,
+GREEN PC,D4,LED_0603_1608Metric,1,C12624,
+GREEN LIDAR,D5,LED_0603_1608Metric,1,C12624,
+GREEN CAPTURE,D6,LED_0603_1608Metric,1,C12624,
+GREEN SAFETY,D7,LED_0603_1608Metric,1,C12624,
+GREEN SPARE,D8,LED_0603_1608Metric,1,C12624,
+GREEN BV HUB,D9,LED_0603_1608Metric,1,C12624,
+GREEN BV SPARE,D10,LED_0603_1608Metric,1,C12624,
+YELLOW CHARGER,D12,LED_0603_1608Metric,1,C89811,
+GREEN 12V B,D13,LED_0603_1608Metric,1,C12624,
+MINI 58V 15A,F1,Fuseholder_Blade_Mini_Keystone_3568,1,,Keystone 3568 holder hand-solder; fuse Littelfuse 0997 MINI 58V 15A (LCSC C207027) inserted by hand
+MINI 58V 3A,"F2,F3,F5,F6,F7,F8",Fuseholder_Blade_Mini_Keystone_3568,6,,Keystone 3568 holder hand-solder; fuse Littelfuse 0997 MINI 58V 3A (LCSC C3661685) inserted by hand
+MINI 58V 2A,F4,Fuseholder_Blade_Mini_Keystone_3568,1,,Keystone 3568 holder hand-solder; fuse Littelfuse 0997 MINI 58V 2A (LCSC C3661386) inserted by hand
+MINI 58V 10A,F9,Fuseholder_Blade_Mini_Keystone_3568,1,,Keystone 3568 holder hand-solder; fuse Littelfuse 0997 MINI 58V 10A (LCSC C207026) inserted by hand
+BATT IN (AFTER MAIN SWITCH),J1,AMASS_XT60PW-M_1x02_P7.20mm_Horizontal,1,C98732,
+DCDC A IN,J2,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+DCDC A OUT 12V,J3,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V PC,J4,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V LIDAR,J5,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V CAPTURE,J6,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V SAFETY,J7,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+12V SPARE,J8,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+BATT V HUB,J9,AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,1,C2913282,
+BATT V SPARE,J10,AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,1,C2913282,
+CHARGE INLET,J11,AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,1,C2913282,
+IDEAL DIODE IN,J12,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+IDEAL DIODE OUT,J13,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+CHARGE TO BATTERY,J14,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,1,C431092,
+CHG SENSE TO SAFETY,J15,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+DCDC B IN,J16,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+DCDC B OUT 12V,J17,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,C89120,
+LIDAR A/B,JP1,PinHeader_1x03_P2.54mm_Vertical,1,C49257,"One 2.54 mm 3 A shunt: 1-2 = module A, 2-3 = module B"
+CAPTURE A/B,JP2,PinHeader_1x03_P2.54mm_Vertical,1,C49257,"One 2.54 mm 3 A shunt: 1-2 = module A, 2-3 = module B"
+SAFETY A/B,JP3,PinHeader_1x03_P2.54mm_Vertical,1,C49257,"One 2.54 mm 3 A shunt: 1-2 = module A, 2-3 = module B"
+SPARE A/B,JP4,PinHeader_1x03_P2.54mm_Vertical,1,C49257,"One 2.54 mm 3 A shunt: 1-2 = module A, 2-3 = module B"
+15k 1206,"R1,R8,R9,R10,R11",R_1206_3216Metric,5,C2930338,
+4.7k,"R2,R3,R4,R5,R6,R7,R14",R_0603_1608Metric,7,C23162,
+100k,R12,R_0603_1608Metric,1,C25803,
+10k,R13,R_0603_1608Metric,1,C25804,

@@ -1,0 +1,20 @@
+# Recording for ARTI-H1 (tools/record). Record only in the closed test area with nobody in it.
+storage: mcap
+preset: zstd_fast
+sets:
+  camera:
+    - /camera/depth/image_raw
+    - /camera/depth/camera_info
+    - /camera/color/image_raw
+    - /camera/color/camera_info
+  lidar:
+    - /unilidar/cloud
+    - /unilidar/imu
+  localization:
+    - /unilidar/cloud
+    - /unilidar/imu
+    - /pcl_pose
+    - /alignment_status
+    - /diagnostics
+    - /perception/pose_known
+    - /perception/pose_state

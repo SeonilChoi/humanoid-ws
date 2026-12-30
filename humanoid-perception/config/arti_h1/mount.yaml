@@ -1,0 +1,12 @@
+# Where the sensors sit on the robot: pose of each sensor frame in base_link (m, rad).
+# All zero = the sensor is the robot (hand-held and cart pre-tests). Set from the body drawing once the sensors are
+# mounted on the new body, then make the map again.
+base_frame: base_link
+lidar:
+  frame: unilidar_lidar
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0

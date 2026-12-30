@@ -1,0 +1,23 @@
+# pose_judge for ARTI-H1. First values: set them again from the pre-tests (docs/arti_h1_pretests.md, tests 6 and 7).
+pose_judge:
+  ros__parameters:
+    cloud_topic: /unilidar/cloud
+    pose_topic: /pcl_pose
+    rate_hz: 10.0
+
+    cloud_timeout: 0.5                  # s; the LiDAR sends about 12 clouds a second
+    pose_timeout: 1.0                   # s; a pose comes only for an accepted scan match
+    max_position_std: 0.10              # m; the H1-3 goal is 0.10 m at the marked points
+    max_yaw_std: 0.10                   # rad
+    min_points: 1000                    # an open cloud has about 5000 points
+    max_speed: 1.0                      # m/s; hand-held tests. The robot walks far slower
+    jump_margin: 0.10                   # m
+    recover_time: 2.0                   # s
+
+    health_topic: /diagnostics
+    health_name: "lidar_localization: localization"
+    health_fail_level: 2                # ERROR
+    alignment_topic: /alignment_status
+    alignment_name: "lidar_localization_ros2/alignment"
+    alignment_key: failure_category
+    alignment_ok_values: ["healthy"]

@@ -1,0 +1,7 @@
+# Limits of the check tools for ARTI-H1.
+stream_intervals:
+  max_irregular: 0.05                   # share of IMU arrival intervals more than 50 % off the median
+  max_clock_error: 0.01                 # |device clock speed - 1|
+markers:
+  max_error: 0.10                       # m (H1-3: within 10 cm at the marked points)
+  min_markers: 5

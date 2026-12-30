@@ -1,0 +1,9 @@
+{
+  "name": "safety_frame",
+  "version": "1.0.0",
+  "description": "Frame codec and status codes shared by the controller and the safety board firmware",
+  "build": {
+    "srcDir": ".",
+    "includeDir": "."
+  }
+}

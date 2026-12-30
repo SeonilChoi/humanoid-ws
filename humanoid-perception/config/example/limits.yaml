@@ -1,0 +1,7 @@
+# Limits the check tools read: EXAMPLE values to copy into config/<robot>/limits.yaml.
+stream_intervals:                       # tools/stream_intervals --limits
+  max_irregular: 0.05                   # share of arrival intervals more than 50 % off the median
+  max_clock_error: 0.01                 # |device clock speed - 1|
+markers:                                # tools/marker_sheet check --limits
+  max_error: 0.10                       # m between the marked point and the estimate
+  min_markers: 5

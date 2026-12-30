@@ -1,0 +1,31 @@
+# Localization in the saved map (external package lidar_localization_ros2, node lidar_localization). Keys are that
+# program's own; keys not listed keep its built-in values. The start pose is the map origin: start the localizer
+# with the sensor where map making started, or send /initialpose.
+/**:
+  ros__parameters:
+    registration_method: "NDT_OMP"
+    ndt_resolution: 0.5                 # m; small room
+    ndt_num_threads: 2                  # leave cores for the control loop
+    voxel_leaf_size: 0.1
+    scan_max_range: 30.0
+    scan_min_range: 0.3
+    use_pcd_map: true
+    map_path: "./maps/arti_h1_map.pcd"  # relative to where the launch runs
+    set_initial_pose: true
+    initial_pose_x: 0.0
+    initial_pose_y: 0.0
+    initial_pose_z: 0.0
+    initial_pose_qx: 0.0
+    initial_pose_qy: 0.0
+    initial_pose_qz: 0.0
+    initial_pose_qw: 1.0
+    use_odom: false
+    use_imu_preintegration: false       # LiDAR only until the IMU choice is made
+    reject_above_score_threshold: true
+    publish_tf: true
+    enable_map_odom_tf: false
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    health_diagnostics_period_sec: 1.0
+    health_cloud_timeout_sec: 1.0

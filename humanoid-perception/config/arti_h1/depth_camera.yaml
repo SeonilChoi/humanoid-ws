@@ -1,0 +1,19 @@
+# Depth camera: launch arguments passed to the external package orbbec_camera (gemini_330_series.launch.py).
+# Names are that launch file's own; values are strings. Chosen for low CPU load next to the control loop.
+camera_name: camera
+uvc_backend: v4l2
+enable_point_cloud: "false"             # the cloud is made from the depth picture when needed
+enable_colored_point_cloud: "false"
+depth_width: "848"
+depth_height: "480"
+depth_fps: "30"
+color_width: "848"
+color_height: "480"
+color_fps: "30"
+color_format: RGB                       # not MJPG: decoding costs CPU
+enable_accel: "false"
+enable_gyro: "false"
+enable_spatial_filter: "false"
+enable_temporal_filter: "false"
+enable_hole_filling_filter: "false"
+time_domain: global
