@@ -63,6 +63,8 @@ function showNotes() {
 function pill(text, cls) { const s = document.createElement("span"); s.className = `pill ${cls}`; s.textContent = text; return s; }
 function setField(id, node) { const el = $(id); el.replaceChildren(typeof node === "string" ? document.createTextNode(node) : node); }
 const fmt3 = (v) => v.map((x) => x.toFixed(2).padStart(6)).join(" ");
+const NO_VALUE = "no value";
+function auxText(v) { return (v === null || v === undefined || v === "") ? NO_VALUE : String(v); }
 
 function onStatus(m) {
   robotAge = m.age;
@@ -85,6 +87,10 @@ function onStatus(m) {
     setField("s-cmd", fmt3(r.cmd));
     setField("s-meas", fmt3(r.meas));
     setField("s-battery", r.battery_soc === null ? "unknown" : `${Math.round(r.battery_soc * 100)} %`);
+    setField("s-battery-voltage", auxText(r.battery_voltage));
+    setField("s-battery-temp-1", auxText(r.battery_temp_1));
+    setField("s-battery-temp-2", auxText(r.battery_temp_2));
+    setField("s-indicator", auxText(r.indicator));
   }
   const warns = [];
   if (m.commanders > 1) warns.push("More than one commander is sending heartbeats to this robot. Use one at a time (this screen or another LLM client session).");
@@ -105,6 +111,7 @@ function checkStale() {
     detail += ` Last robot status at ${new Date(lastRobotWall * 1000).toLocaleTimeString()}.`;
   }
   $("lost").hidden = !lost;
+  $("lost-aux").hidden = lastRobotWall !== null;  // shown only before the first robot status; stale data stays covered
   $("lost-detail").textContent = detail.trim();
 }
 setInterval(checkStale, 200);

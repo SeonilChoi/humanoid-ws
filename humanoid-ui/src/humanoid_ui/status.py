@@ -59,6 +59,16 @@ def _enum(table: dict, v: int) -> str:
     return e.value if e is not None else f"unknown({v})"
 
 
+def _optional(st: ros2.RobotStatus, name: str):
+    """Value of a status field that the current message may not carry yet. Missing or empty = None."""
+    if not hasattr(st, name):
+        return None
+    v = getattr(st, name)
+    if v is None or v == "":
+        return None
+    return v
+
+
 def robot_dict(st: ros2.RobotStatus) -> dict:
     return {
         "mode": _enum(ros2.MODE_OF, st.mode),
@@ -71,6 +81,10 @@ def robot_dict(st: ros2.RobotStatus) -> dict:
         "cmd": [st.cmd_vx, st.cmd_vy, st.cmd_wz],
         "meas": [st.meas_vx, st.meas_vy, st.meas_wz],
         "battery_soc": st.battery_soc if st.battery_soc >= 0 else None,
+        "battery_voltage": _optional(st, "battery_voltage"),  # pack / battery-side voltage
+        "battery_temp_1": _optional(st, "battery_temp_1"),
+        "battery_temp_2": _optional(st, "battery_temp_2"),
+        "indicator": _optional(st, "indicator"),  # body indicator light state
         "seq": st.seq,
         "last_command_seq": st.last_command_seq,
         "version": f"{st.major}.{st.minor}",

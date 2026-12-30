@@ -21,7 +21,12 @@ def test_websocket_sends_info_then_status_and_runs_chat():
     app = create_app(settings(), start_link=False, port=FakePort(),
                      client=FakeClient([msg([text("hello")], "end_turn")]))
     with TestClient(app) as c:
-        assert c.get("/").status_code == 200
+        page = c.get("/")
+        assert page.status_code == 200
+        assert 'id="s-battery-voltage"' in page.text
+        assert 'id="s-battery-temp-1"' in page.text
+        assert 'id="s-battery-temp-2"' in page.text
+        assert 'id="s-indicator"' in page.text
         assert c.get("/api/status").json()["link"] == "never"
         with c.websocket_connect("/ws") as ws:
             info = ws.receive_json()
