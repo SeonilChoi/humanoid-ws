@@ -1,6 +1,16 @@
 # humanoid-ws
 
-이족 휴머노이드 로봇을 제어하는 작업 공간이다. 구성 요소와 규칙은 [AGENTS.md](AGENTS.md)에 있다. 비공개 저장소로 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록)가 있다.
+이족 휴머노이드 로봇을 제어하는 작업 공간이다. 구성 요소와 규칙은 [AGENTS.md](AGENTS.md)에 있다.
+
+## 폴더
+
+| 폴더 | 내용 |
+|---|---|
+| `docs/` | 로드맵과 공통 문서 |
+| `humanoid-*/` | 공통 코드 (구성 요소마다 폴더 하나) |
+| `arti-h1/`, `arti-h2/`, `arti-h3/` | 그 세대의 문서, 보드, 펌웨어, 컨트롤러 |
+
+별도 저장소는 셋이다: `humanoid-sim`(학습과 시뮬레이션), 비공개 `humanoid-journals`(논문)와 `humanoid-people`(등록 인물과 동의 기록). 필요한 PC에서만 이 폴더 안에 받는다.
 
 ## 문서 읽는 순서
 
@@ -22,7 +32,7 @@
 | 하드웨어 | design.md 8장 |
 | 실물 시험, 전시 운영 | operations.md 2장(R 단계), 4장 |
 | 얼굴 인식, 개인정보 | design.md 9장 |
-| 로봇별 문서, 보드, 펌웨어 | 세대 브랜치의 `docs/robot.md`, `docs/boards/`, `hardware/`, `firmware/` |
+| 로봇별 문서, 보드, 펌웨어 | 세대 폴더의 `docs/robot.md`, `docs/boards/`, `hardware/`, `firmware/` |
 
 ## 문서 작성 규칙
 

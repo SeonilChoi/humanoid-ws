@@ -19,7 +19,7 @@
 
 ## 1. 분배 보드
 
-ARTI-H2의 분배 보드(REV 1.1)를 그대로 쓰는 것이 출발점이다. 문서와 설계 파일은 `arti-h2` 브랜치에 있다(`docs/boards/motor-dist.md`, `hardware/humanoid-motor-power-board/motor-dist/`).
+ARTI-H2의 분배 보드(REV 1.1)를 그대로 쓰는 것이 출발점이다. 문서와 설계 파일은 `arti-h2/` 폴더에 있다(`docs/boards/motor-dist.md`, `hardware/humanoid-motor-power-board/motor-dist/`).
 
 ## 2. 메인 입력 보드
 

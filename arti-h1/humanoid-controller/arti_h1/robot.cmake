@@ -11,7 +11,7 @@ find_package(humanoid_interfaces QUIET)
 if(TARGET humanoid_interfaces::safety_frame)
     set(SAFETY_FRAME_TARGET humanoid_interfaces::safety_frame)
 else()
-    set(HUMANOID_INTERFACES_DIR "${PROJECT_SOURCE_DIR}/../humanoid-interfaces" CACHE PATH
+    set(HUMANOID_INTERFACES_DIR "${PROJECT_SOURCE_DIR}/../../humanoid-interfaces" CACHE PATH
         "humanoid-interfaces checkout (arti-h1), used when humanoid_interfaces::safety_frame is not found")
     if(NOT EXISTS "${HUMANOID_INTERFACES_DIR}/safety_frame/frame.c")
         message(FATAL_ERROR "safety_frame not found: build humanoid_interfaces (arti-h1) in the colcon workspace and "

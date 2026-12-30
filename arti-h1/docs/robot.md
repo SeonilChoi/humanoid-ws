@@ -99,7 +99,7 @@
 
 ## 2. 구성
 
-값은 설정 파일에 두고 이 문서에 옮겨 적지 않는다. 로봇 설정은 humanoid-controller `arti-h1` 브랜치의 `config/arti_h1/`, ESP32 설정은 [`firmware/safety-esp32/src/config.h`](../firmware/safety-esp32/src/config.h)에 있다. 시험 코드와 게이트웨이는 제한값을 이 설정에서 읽는다.
+값은 설정 파일에 두고 이 문서에 옮겨 적지 않는다. 로봇 설정은 `arti-h1/humanoid-controller`의 `config/arti_h1/`, ESP32 설정은 [`firmware/safety-esp32/src/config.h`](../firmware/safety-esp32/src/config.h)에 있다. 시험 코드와 게이트웨이는 제한값을 이 설정에서 읽는다.
 
 | 항목 | 내용 | 설정 |
 |---|---|---|

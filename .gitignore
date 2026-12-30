@@ -1,4 +1,10 @@
 .humanoid-llm-gateway/
+
+# separate repositories, cloned here only where needed
+/humanoid-sim/
+/humanoid-journals/
+/humanoid-people/
+
 logs/
 
 # KiCad local state and tool backups
