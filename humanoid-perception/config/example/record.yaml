@@ -1,5 +1,0 @@
-# Recording settings: EXAMPLE to copy into config/<robot>/record.yaml (tools/record --config).
-storage: mcap
-preset: zstd_fast                       # chunk compression of the storage itself; the file stays indexable
-sets:
-  camera: [/camera/depth/image_raw, /camera/color/image_raw]
