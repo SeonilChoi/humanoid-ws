@@ -1,1 +1,0 @@
-# Banned words, one per line.
